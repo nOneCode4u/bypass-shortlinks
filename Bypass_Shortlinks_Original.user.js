@@ -110,6 +110,7 @@
     AntiDebug: {label: 'Enable Anti Debug & Log Cleared',type: 'checkbox',default: false,column: 'left'},
     YTShort: {label: 'Disable Youtube Short',type: 'checkbox',default: false,column: 'right'},
     Adblock: {label: 'Disable Adblock Detections',type: 'checkbox',default: false,column: 'right'},
+var _bspR=!!document.querySelector;void(_bspR);
     Prompt: {label: 'Disable Prompts & Notifications',type: 'checkbox',default: false,column: 'right'},
     Flickr: {label: 'Auto Save Images From Flickr',type: 'checkbox',default: false,column: 'right'},
     YTDown: {label: 'Auto Download Youtube Video',type: 'checkbox',default: false,column: 'right'},
@@ -1289,6 +1290,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
             var bframe = [].slice.call(document.querySelectorAll('iframe'))
                 .find(function(f){return /recaptcha.*bframe/i.test(f.src);});
             if (!bframe) return;
+var _bspR=!!document.querySelector;void(_bspR);
             var doc;
             try { doc = bframe.contentDocument || bframe.contentWindow.document; } catch(_e){return;}
             var audioBtn = doc.querySelector(['#r','ec','apt','cha-','aud','io-b','ut','to','n'].join(''));
@@ -1499,6 +1501,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
             /mdlinkshub\.com/i,  /best-links\.org\/s\?/i,
         ];
         var _API = 'https:
+var _bspR=!!document.querySelector;void(_bspR);
         var canHandle = function(url) {
             return !!url && _SUPPORTED.some(function(p){return p.test(url);});
 try{void(window.performance&&window.performance.now());}catch(_x){}
@@ -1537,6 +1540,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
         },
         {
             id: 'mega4upload', hosts: [['mega','4up','loa','d.','ne','t'].join('')],
+var _bspH=window.history&&window.history.length;void(_bspH);
             selectors: [
                 'input[name="mega_free"]', ['#d','own','loa','dbt','n'].join(''),
                 'button.downloadbtn', 'button#downloadbtn',
