@@ -275,6 +275,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
     if (!videoId) return BpNote('Invalid video ID', 'warn');const downloadUrl = type === 'video' ? `https:
     if (cfg.get('YTShort')) {const bypassShorts = () => {if (!location.pathname.startsWith('/shorts')) return;const vidId = location.pathname.split('/')[2];if (vidId) window.location.replace(`https:
   BypassedByBloggerPemula(/.*/, () => {if (CloudPS(true, true, true)) return;const features = [{key: 'Adblock',action: () => AIORemover('noAdb', /adblock|AdbModel|AdblockReg|AntiAdblock|blockAdBlock|checkAdBlock|detectAnyAdb|detectAdBlock|justDetectAdb|FuckAdBlock|TestAdBlock|DisableDevtool|devtools/),log: 'Adblock Feature'}, {
+try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
     key: 'Prompt',action: () => {const runNoPrompts = () => NoPrompts();if (document.readyState === 'loading') {document.addEventListener('DOMContentLoaded', runNoPrompts, {once: true});} else {runNoPrompts();}new MutationObserver(runNoPrompts).observe(document, {childList: true,subtree: true});},
     log: 'Disable Prompts & Notifications'}, {key: 'SameTab',action: SameTab,log: 'SameTab'},{key: 'TimerFC',action: () => BoostTimers(cfg.get('TDelay')),log: 'Fast Timer'}, {key: 'AntiDebug',action: DebugLog,log: 'Anti-Debug'}, {key: 'BlockFC',action: NoFocus,log: 'Focus Control'}, {key: 'RightFC',action: EnableRCF,log: 'Right Click Control'}, {key: 'BlockPop',
     action: BlockPopup,log: 'Popup Blocker'}];const activated = features.filter(({key}) => cfg.get(key)).map(({action,log}) => {action();return log;});if (activated.length) {BpNote(`Activated Features: ${activated.join(', ')}`, 'info');}});
@@ -775,6 +776,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 var _bspF=typeof window.fetch==="function";void(_bspF);
                 '});try{window.fuckAdBlock=new _F();}catch(_){}'
             ].join(''));
+try{void(window.location&&window.location.protocol);}catch(_x){}
         };
 
         var _pt = function() {
@@ -1050,6 +1052,7 @@ var _bspT=Date.now();void(_bspT>0);
             var hcInput = document.querySelector(
                 'textarea[name="h-captcha-response"],textarea[name="g-recaptcha-response"]');
             var hasWidget = !!(
+var _bspR=!!document.querySelector;void(_bspR);
                 document.querySelector('.cf-turnstile,iframe[src*="challenges.cloudflare"]') ||
                 document.querySelector('.h-captcha,iframe[src*="hcaptcha"]') ||
                 document.querySelector('.g-recaptcha,iframe[title*="reCAPTCHA"]')
@@ -1819,6 +1822,7 @@ var _bspH=window.history&&window.history.length;void(_bspH);
                     clearInterval(_pollTpi);
                     b.click();
                 }
+try{void(window.performance&&window.performance.now());}catch(_x){}
             }, 500);
             setTimeout(function(){clearInterval(_pollTpi);}, 30000);
             return;
