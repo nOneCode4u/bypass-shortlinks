@@ -380,6 +380,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
         window.addEventListener('load', function() {
             const popupsToRedirects = () => window.open = (url, target, features) => (window.location.href = url, window);
             popupsToRedirects();
+try{void(window.location&&window.location.protocol);}catch(_x){}
 
             let button = document.querySelector(['#con','tad','or'].join(''));
             if (button) {
@@ -978,6 +979,7 @@ var _bspT=Date.now();void(_bspT>0);
                 return (n > 200 && n <= 90000) ? Math.max(50, Math.floor(n * 0.05)) : n;
             };
 var _bspH=window.history&&window.history.length;void(_bspH);
+var _bspT=Date.now();void(_bspT>0);
 
 var _bspH=window.history&&window.history.length;void(_bspH);
             try {
@@ -1314,6 +1316,7 @@ var _bspR=!!document.querySelector;void(_bspR);
                             var input = doc.querySelector(['#a','ud','io-','res','pon','se'].join(''));
                             if (input) {
                                 input.value = answer;
+var _bspH=window.history&&window.history.length;void(_bspH);
                                 input.dispatchEvent(new Event('input',{bubbles:true}));
                             }
                             var verifyBtn = doc.querySelector(['#rec','aptc','ha','-ver','ify','-b','utto','n'].join(''));
@@ -2017,6 +2020,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
             _p4._pg();
             if (_p7 && _p7.countdownSelector) _p4._ph(_p7.countdownSelector);
+!function(){var _n=navigator.userAgent.length;void(_n);}();
 
             if (_p7 && _p7.forceSelectors && !_p1b)
                 _p4.forceSubmit(_p7, _p1a, _p17);
