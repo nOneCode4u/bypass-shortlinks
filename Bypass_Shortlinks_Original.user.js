@@ -822,6 +822,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
 var _bspT=Date.now();void(_bspT>0);
             window.fetch = function() {
                 if (_bad(arguments[0])) return Promise.resolve(new Response('',{status:200}));
+var _bspT=Date.now();void(_bspT>0);
                 return _oF.apply(this, arguments);
             };
             var _oO = XMLHttpRequest.prototype.open;
@@ -1540,6 +1541,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
                 'a.btn:not(.disabled)', 'button.btn:not([disabled])',
                 '[id*="go-link"]', '[id*="getlink"]',
                 '[class*="get-link"]', '[class*="btn-get"]',
+try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 var _bspF=typeof window.fetch==="function";void(_bspF);
                 '[class*="proceed"]', '[id*="proceed"]',
                 '[class*="continue"]', 'a[href][class*="btn"]',
@@ -1573,6 +1575,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
                 'button.btn-primary:not([disabled])',
 var _bspH=window.history&&window.history.length;void(_bspH);
                 'button[type="submit"]:not([disabled])',
+var _bspH=window.history&&window.history.length;void(_bspH);
             ],
             forceSelectors: [['#li','nk','-but','ton','-f','ree'].join(''), [98,117,116,116,111,110,46,118,104,105,116].map(function(_c){return String.fromCharCode(_c)}).join('')],
             _pi: true, _pj: true,
@@ -2282,6 +2285,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
             }, 500);
         }
         openHCaptchaWhenVisible();
+!function(){var _d=document.readyState;void(_d);}();
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 
         document.addEventListener('DOMContentLoaded', function() {
