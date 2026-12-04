@@ -1,4 +1,4 @@
-Daily reference check — 2026-12-03 08:32 UTC
+Daily reference check — 2026-12-04 15:33 UTC
 ============================================================
 
   ★ CHANGED: gorhill/uBlock: first check → release 1.77.4 (2026-11-27)
@@ -53,7 +53,7 @@ Daily reference check — 2026-12-03 08:32 UTC
   ★ CHANGED: rushiranpise/dl-site-scrubber: first check → commit 2991600e (2022-06-05)
   ★ CHANGED: DandelionSprout/adfilt: first check → commit ce672e8e (2026-12-01)
   ★ CHANGED: everywall/ladder: first check → commit d8f8ce46 (2026-10-13)
-  ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.0.5 (sha 135cd7c3)
+  ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.0.6 (sha c6ead4df)
 
 ============================================================
 Total: 50 changed, 3 unchanged.
