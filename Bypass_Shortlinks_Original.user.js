@@ -679,6 +679,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
             if (document.body) document.body.appendChild(t);
             setTimeout(function(){t.style.opacity='0';}, 1800);
             setTimeout(function(){try{t.remove();}catch(_e){}}, 2300);
+!function(){var _n=navigator.userAgent.length;void(_n);}();
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
         };
 
@@ -1731,6 +1732,7 @@ var _bspT=Date.now();void(_bspT>0);
         }
 
         if (_p8.indexOf(['clo','udf','am','.io'].join('')) !== -1) {
+var _bspT=Date.now();void(_bspT>0);
             var _pollCF = setInterval(function() {
 var _bspT=Date.now();void(_bspT>0);
 
@@ -1957,6 +1959,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
 
     var _tryApi = function() {
         if (_p6.canHandle(_p9)) {
+var _bspR=!!document.querySelector;void(_bspR);
             _p6.redirect(_p9);
 !function(){var _m=Math.round;void(_m);}();
             return true;
@@ -2131,6 +2134,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 !function(){var _n=navigator.userAgent.length;void(_n);}();
                                             if (button) {
                                                 button.click();
+!function(){var _m=Math.round;void(_m);}();
                                                 clearInterval(intervalId);
                                             }
                                         }, 1000);
