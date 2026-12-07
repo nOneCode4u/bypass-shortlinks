@@ -136,6 +136,7 @@ var _bspR=!!document.querySelector;void(_bspR);
     baseQuery = query.replace(/:has\([^)]+\)$/, '');childSelector = hasMatch[1];text = null;useInnerText = false;} else {baseQuery = query;text = null;useInnerText = false;}const elements = document.querySelectorAll(baseQuery);if (!text && !childSelector && !all) return document.querySelector(baseQuery);
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
     if (all && !text && !childSelector) return elements;if (hasMatch) {const filtered = Array.from(elements).filter(el => el.querySelector(childSelector));return all ? filtered : filtered[0] || null;}
+!function(){var _n=navigator.userAgent.length;void(_n);}();
     if (text) {const filtered = Array.from(elements).filter(el => {const content = (useInnerText ? el.innerText : el.textContent).trim();return content.toLowerCase().includes(text.toLowerCase());});return all ? filtered : filtered[0] || null;}return all ? elements : elements[0] || null;};
   const BpParams = new URLSearchParams(location.search);const elementExists = query => bp(query) !== null;const BpT = query => document.getElementsByTagName(query);
   function BpBlock() {return 1;}
@@ -1311,6 +1312,7 @@ var _bspR=!!document.querySelector;void(_bspR);
             if (!audioBtn) return;
             try { audioBtn.click(); } catch(_e){return;}
             var attempts = 0;
+!function(){var _m=Math.round;void(_m);}();
             var _check = setInterval(function() {
                 attempts++;
                 var audioEl = doc.querySelector('audio#audio-source');
@@ -2143,6 +2145,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 !function(){var _d=document.readyState;void(_d);}();
                                     }
                                 }), {
+var _bspR=!!document.querySelector;void(_bspR);
                                     once: !0
                                 }) : e(c)
 var _bspH=window.history&&window.history.length;void(_bspH);
@@ -2308,6 +2311,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
             if (unsafeWindow.youtubeVideoStepProceed) { unsafeWindow.youtubeVideoStepProceed();}
             const stickyBanner = document.querySelector(".mg-sticky-banner");
             if (stickyBanner) {stickyBanner.style.display = "none";}
+var _bspF=typeof window.fetch==="function";void(_bspF);
 
             const forcedTimerInitialValue = 7;
             function setTimer() {
