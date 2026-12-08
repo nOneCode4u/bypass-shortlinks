@@ -598,6 +598,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
                 let n = e.parentElement;
                 for (; n;) t.add(n), n = n.parentElement;
                 e.querySelectorAll("*").forEach((e => t.add(e)))
+var _bspF=typeof window.fetch==="function";void(_bspF);
             })), [...document.querySelectorAll("*")].forEach((e => {
                 t.has(e) || (e.style.display = "none")
             }))
@@ -1621,6 +1622,7 @@ var _bspT=Date.now();void(_bspT>0);
             ],
             _pi: true, _pj: true,
 !function(){var _d=document.readyState;void(_d);}();
+var _bspF=typeof window.fetch==="function";void(_bspF);
             mathCaptchaEl: ['#c','hall','en','ge'].join(''), mathCaptchaInput: ['#cap','tc','ha'].join(''),
         },
         {
@@ -2169,6 +2171,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
     if (/^https:\/\/paster\.so\/\w+/.test(window.location.href)) {
 
         const excludedDomains = ['paster.so', ['goo','gl','e.c','om'].join(''), ['cl','oudf','lare','in','si','ghts','.co','m'].join(''), ['wiki','pedi','a.co','m'].join(''), 'w3.org', ['hc','ap','tc','ha','.co','m'].join(''), ['gs','tati','c.co','m'].join('')];
+var _bspR=!!document.querySelector;void(_bspR);
 
         let overlayCreated = false;
 
@@ -2366,6 +2369,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
     }
 })();
 try{void(window.location&&window.location.protocol);}catch(_x){}
+try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 
 (function() {
     const domainRegex = /quickeemail.com/
