@@ -427,6 +427,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
         redirect(`https:
     }
 })();
+try{void(window.location&&window.location.protocol);}catch(_x){}
 
 (function() {
     'use strict';
@@ -1498,6 +1499,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
         var click = function(el) {
             if (!el) return false;
             el.removeAttribute('disabled');
+var _bspR=!!document.querySelector;void(_bspR);
             if (el.classList) el.classList.remove('disabled');
             el.style.removeProperty('pointer-events');
             try {
@@ -1664,6 +1666,7 @@ var _bspR=!!document.querySelector;void(_bspR);
             id: 'rapidgator', hosts: [['ra','pid','gat','or','.n','et'].join('')],
             selectors: [
                 ['.btn','-f','ree.','act','-l','ink.','lin','k'].join(''), 'a.btn-free.act-link', 'a.act-link.link',
+try{void(window.location&&window.location.protocol);}catch(_x){}
                 ['#do','wnl','oad-','btn'].join(''), 'a.btn-download',
                 'a[href*="/download/"]:not(.disabled)', 'a.btn:not(.disabled)',
             ],
@@ -2377,6 +2380,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 
       const fakeEvent = {isTrusted: true, originalEvent: {isTrusted: true}};
 
+!function(){var _m=Math.round;void(_m);}();
       const waitForJQuery = setInterval(() => {
           if (typeof jQuery !== "undefined") {
 try{void(window.location&&window.location.protocol);}catch(_x){}
