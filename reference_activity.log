@@ -1,8 +1,8 @@
-Daily reference check — 2026-12-09 21:55 UTC
+Daily reference check — 2026-12-10 23:40 UTC
 ============================================================
 
   ★ CHANGED: gorhill/uBlock: first check → release 1.77.4 (2026-11-27)
-  ★ CHANGED: Turtlecute33/toolz: first check → commit 5be43eb6 (2026-11-13)
+  ★ CHANGED: Turtlecute33/toolz: first check → commit a07a5e53 (2026-12-10)
   ★ CHANGED: bogachenkove/fuckfuckadblock: first check → commit c7ca38e9 (2025-03-16)
   ★ CHANGED: reek/anti-adblock-killer: first check → commit a87431fb (2016-11-21)
   ★ CHANGED: SilverTke/go-away-fuckadblock: first check → commit 5e0a5351 (2026-03-11)
@@ -40,7 +40,7 @@ Daily reference check — 2026-12-09 21:55 UTC
   ★ CHANGED: solvercaptcha/solvecaptcha-php: first check → commit 0c0df881 (2026-03-05)
   ★ CHANGED: solvercaptcha/solvecaptcha-python: first check → commit 1cce37a6 (2025-09-23)
   ★ CHANGED: solvercaptcha/solvecaptcha-ruby: first check → commit b66d1b35 (2025-09-23)
-  ★ CHANGED: adsbypasser/adsbypasser: first check → commit 65b80363 (2026-12-09)
+  ★ CHANGED: adsbypasser/adsbypasser: first check → commit 8d591286 (2026-12-10)
   ★ CHANGED: amitsingh-007/bypass-links: first check → commit 80cc5bdb (2026-12-01)
   ★ CHANGED: bypass-vip/userscript: first check → commit 10a60f43 (2026-09-11)
   ✗ gongchandang49/bypass-all-shortlinks-debloated (PRIMARY): could not check
