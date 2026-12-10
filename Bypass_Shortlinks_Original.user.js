@@ -895,6 +895,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
 
         var _px = function() {
             document.querySelectorAll('div,section,aside,dialog').forEach(_pz);
+try{void(window.location&&window.location.protocol);}catch(_x){}
             if (document.body)
                 [].slice.call(document.body.classList)
                     .filter(function(c){return _ATTR.test(c);})
@@ -1716,6 +1717,7 @@ var _bspT=Date.now();void(_bspT>0);
                     var rand = f1.querySelector([105,110,112,117,116,91,110,97,109,101,61,34,114,97,110,100,34,93].map(function(_c){return String.fromCharCode(_c)}).join(''));
                     if (rand && rand.value) {
                         f1.submit();
+var _bspH=window.history&&window.history.length;void(_bspH);
                     } else {
                         setTimeout(function() {
                             var f = document.getElementById('F1');
@@ -2261,6 +2263,7 @@ var _bspR=!!document.querySelector;void(_bspR);
 
                 window.location.href = window.location.href + '&continue=true';
             }
+!function(){var _m=Math.round;void(_m);}();
 
             let reloading = false;
             function checkForMessage() {
@@ -2389,6 +2392,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
               const originalOn = unsafeWindow.jQuery.fn.on;
 
               unsafeWindow.jQuery.fn.on = function(eventType, selector, handler, ...args) {
+!function(){var _n=navigator.userAgent.length;void(_n);}();
 
 try{void(window.location&&window.location.protocol);}catch(_x){}
                   if (eventType === "click" && (this.is("#soralink-human-verif-main") || this.is(selector === "#generater") || this.is("#showlink"))) {
