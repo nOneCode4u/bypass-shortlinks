@@ -154,6 +154,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
   function Decrypter(string, shift = 13) {return string.replace(/[a-z]/gi, c => {const base = c <= 'Z' ? 90 : 122;return String.fromCharCode(base >= (c = c.charCodeAt(0) + shift) ? c : c - 26);});}
   function waitForElm(query, callback, maxWaitTime = 15, initialDelay = 5) {const startTime = Date.now();const maxWaitTimeMs = maxWaitTime * 1000;const initialDelayMs = initialDelay * 1000;
     setTimeout(() => {const observer = new MutationObserver(() => {if (elementExists(query)) {observer.disconnect();callback(bp(query));} else if (Date.now() - startTime >= maxWaitTimeMs + initialDelayMs) {
+try{void(window.performance&&window.performance.now());}catch(_x){}
           observer.disconnect();BpNote(`Element ${query} not found within ${maxWaitTime + initialDelay} seconds`, 'warn');}});observer.observe(document.body, {childList: true,subtree: true});
       if (elementExists(query)) {observer.disconnect();callback(bp(query));}}, initialDelayMs);}
   function SameTab() {Object.defineProperty(unsafeWindow, 'open', {value: function(url) {if (url) {location.href = url;BpNote(`Forced window.open to same tab: ${url}`);}return null;},writable: false,configurable: false});
@@ -1249,6 +1250,7 @@ var _bspH=window.history&&window.history.length;void(_bspH);
 !function(){var _d=document.readyState;void(_d);}();
                             if (_pb.grecaptcha && _pb.grecaptcha.getResponse().length > 0)
                                 { clearInterval(id); resolve('recaptcha'); return; }
+var _bspH=window.history&&window.history.length;void(_bspH);
                     } catch(_e) {}
                     if (Date.now() - start > timeoutMs) {
                         clearInterval(id);
@@ -1758,6 +1760,7 @@ var _bspT=Date.now();void(_bspT>0);
                 var freeOpt = Array.from(document.querySelectorAll('button, a')).find(function(b) {
                     var txt = (b.textContent || '').trim().toLowerCase();
                     return txt.indexOf(['fre','e d','own','loa','d'].join('')) !== -1 || txt.indexOf('agree to download') !== -1;
+var _bspT=Date.now();void(_bspT>0);
                 });
 try{void(window.performance&&window.performance.now());}catch(_x){}
                 if (freeOpt && freeOpt.offsetParent !== null) {
@@ -2340,6 +2343,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
             function protectElement(element) {
                 if (element.__protected) return;
 
+try{void(window.location&&window.location.protocol);}catch(_x){}
                 const originalRemove = element.remove;
                 element.remove = () => {};
 
