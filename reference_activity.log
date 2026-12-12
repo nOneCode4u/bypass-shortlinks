@@ -1,4 +1,4 @@
-Daily reference check — 2026-12-10 23:40 UTC
+Daily reference check — 2026-12-12 00:01 UTC
 ============================================================
 
   ★ CHANGED: gorhill/uBlock: first check → release 1.77.4 (2026-11-27)
@@ -6,7 +6,7 @@ Daily reference check — 2026-12-10 23:40 UTC
   ★ CHANGED: bogachenkove/fuckfuckadblock: first check → commit c7ca38e9 (2025-03-16)
   ★ CHANGED: reek/anti-adblock-killer: first check → commit a87431fb (2016-11-21)
   ★ CHANGED: SilverTke/go-away-fuckadblock: first check → commit 5e0a5351 (2026-03-11)
-  ★ CHANGED: altcha-org/altcha: first check → release v3.8.0 (2026-12-02)
+  ★ CHANGED: altcha-org/altcha: first check → release v3.9.0 (2026-12-11)
   ★ CHANGED: altcha-org/altcha-lib: first check → release v2.10.0 (2026-11-21)
   ★ CHANGED: altcha-org/altcha-lib-ex: first check → commit 08722d64 (2026-11-21)
   ★ CHANGED: altcha-org/altcha-lib-go: first check → commit 884e792a (2026-11-17)
@@ -53,7 +53,7 @@ Daily reference check — 2026-12-10 23:40 UTC
   ★ CHANGED: rushiranpise/dl-site-scrubber: first check → commit 2991600e (2022-06-05)
   ★ CHANGED: DandelionSprout/adfilt: first check → commit 1668337f (2026-12-09)
   ★ CHANGED: everywall/ladder: first check → commit d8f8ce46 (2026-10-13)
-  ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.1.0 (sha 364630c3)
+  ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.1.1 (sha 7adac852)
 
 ============================================================
 Total: 50 changed, 3 unchanged.
