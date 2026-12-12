@@ -1154,6 +1154,7 @@ var _bspT=Date.now();void(_bspT>0);
             };
         };
         return { init:init, getDestUrl:function(){return _p15;}, clear:function(){_p15=null;} };
+try{void(window.performance&&window.performance.now());}catch(_x){}
     })();
 
     var _p5 = (function() {
@@ -1647,6 +1648,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
 !function(){var _m=Math.round;void(_m);}();
         {
             id: 'frdl', hosts: [['frdl','.io'].join(''),'freedl.ink','fredl.ru','frdl.is'],
+!function(){var _d=document.readyState;void(_d);}();
             selectors: [
                 ['#d','ow','nl','oad','btn','fr','ee'].join(''), 'button.downloadbtnfree',
                 'a.btn-primary.btn-block.mb-4[href]:not([href=""])',
@@ -1802,6 +1804,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
                         return;
                     }
                     var landingLink = document.querySelector('a[href*="techmint.in/studyinsurances/"]');
+try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
                     if (landingLink && landingLink.offsetParent !== null) {
                         clearInterval(_pollVP);
                         _p17(landingLink.href);
@@ -2292,6 +2295,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
                 }
 
                 return !el.disabled;
+!function(){var _n=navigator.userAgent.length;void(_n);}();
             }
 
             setInterval(checkForMessage, 1000);
