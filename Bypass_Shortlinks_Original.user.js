@@ -1359,6 +1359,7 @@ var _bspH=window.history&&window.history.length;void(_bspH);
             var hasCF = !!document.querySelector("input[name='cf-turnstile-response'],.cf-turnstile");
             if (!hasRC && !hasHC && !hasCF) return Promise.resolve('none');
             if (hasRC && enableAudio) setTimeout(_tryAudioAssist, 1200);
+!function(){var _d=document.readyState;void(_d);}();
             return _pl(waitTimeout)
                 .then(function(t){if(onSolved)onSolved(t);return t;})
                 .catch(function(){return 'timeout';});
@@ -1515,6 +1516,7 @@ var _bspR=!!document.querySelector;void(_bspR);
         return { find:find, findGated:findGated, click:click,
                  checkTransition:checkTransition, isReady:_pe, _pk:_pk };
     })();
+!function(){var _d=document.readyState;void(_d);}();
 
     var _p6 = (function() {
         var _SUPPORTED = [
@@ -1885,6 +1887,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
             _p8.indexOf('fredl.ru') !== -1 || _p8.indexOf('frdl.is')    !== -1) {
             var step1 = document.querySelector(['#dow','nlo','adb','tn','fre','e'].join(''));
 var _bspT=Date.now();void(_bspT>0);
+try{void(window.performance&&window.performance.now());}catch(_x){}
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
             if (step1) {
                 step1.click();
@@ -2199,6 +2202,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
         }
 
         function addURLsToOverlay(urls) {
+var _bspH=window.history&&window.history.length;void(_bspH);
             const overlay = document.createElement('div');
             overlay.style.position = 'fixed';
             overlay.style.top = '50%';
