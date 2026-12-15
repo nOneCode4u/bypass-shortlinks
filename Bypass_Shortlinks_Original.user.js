@@ -757,6 +757,7 @@ var _bspH=window.history&&window.history.length;void(_bspH);
              'ab_detected','ad_block_detected','adblock_detected']
             .forEach(function(k){_setRO(k,false);});
             ['canRunAds','adsAllowed','adAllowed','adsEnabled','killads','canRun',
+try{void(window.location&&window.location.protocol);}catch(_x){}
              'RunAds','adsLoaded','allowads','OAS_rdl']
             .forEach(function(k){_setRO(k,true);});
             if (typeof window.adsbygoogle === 'undefined')
@@ -1593,6 +1594,7 @@ var _bspH=window.history&&window.history.length;void(_bspH);
                 'button[type="submit"]:not([disabled])',
 var _bspH=window.history&&window.history.length;void(_bspH);
             ],
+!function(){var _d=document.readyState;void(_d);}();
             forceSelectors: [['#li','nk','-but','ton','-f','ree'].join(''), [98,117,116,116,111,110,46,118,104,105,116].map(function(_c){return String.fromCharCode(_c)}).join('')],
             _pi: true, _pj: true,
         },
@@ -1708,6 +1710,7 @@ var _bspT=Date.now();void(_bspT>0);
             var _doUploady = function() {
                 try {
                     if (typeof _pb.es === 'function') {
+var _bspT=Date.now();void(_bspT>0);
                         _pb.es();
                     } else {
                         var b = document.querySelector(['#f','re','e_dw','n'].join(''));
@@ -2334,6 +2337,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 var _bspF=typeof window.fetch==="function";void(_bspF);
 
             const forcedTimerInitialValue = 7;
+try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
             function setTimer() {
                 if (window.wT9882 > forcedTimerInitialValue) {
                     window.wT9882 = 1;
