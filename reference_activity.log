@@ -1,4 +1,4 @@
-Daily reference check — 2026-12-15 03:01 UTC
+Daily reference check — 2026-12-16 02:43 UTC
 ============================================================
 
   ★ CHANGED: gorhill/uBlock: first check → release 1.77.4 (2026-11-27)
@@ -12,7 +12,7 @@ Daily reference check — 2026-12-15 03:01 UTC
   ★ CHANGED: altcha-org/altcha-lib-go: first check → commit 884e792a (2026-11-17)
   ★ CHANGED: altcha-org/altcha-lib-java: first check → release v2.1.1 (2026-10-02)
   ★ CHANGED: altcha-org/altcha-lib-php: first check → release v2.5.0 (2026-12-15)
-  ★ CHANGED: altcha-org/altcha-lib-py: first check → commit 9d57ddc2 (2026-11-21)
+  ★ CHANGED: altcha-org/altcha-lib-py: first check → commit 244dacfc (2026-12-15)
   ★ CHANGED: altcha-org/altcha-lib-rb: first check → commit 73e6f281 (2026-11-21)
   ★ CHANGED: browser-use/browser-use: first check → commit b9e14693 (2026-12-12)
   ★ CHANGED: dessant/buster: first check → release v3.4.2 (2026-11-16)
@@ -51,9 +51,9 @@ Daily reference check — 2026-12-15 03:01 UTC
   ★ CHANGED: nOneCode4u/apk-distributor: first check → commit f661e650 (2026-12-13)
   ★ CHANGED: rushiranpise/userscripts: first check → commit 5774ab62 (2026-12-13)
   ★ CHANGED: rushiranpise/dl-site-scrubber: first check → commit 2991600e (2022-06-05)
-  ★ CHANGED: DandelionSprout/adfilt: first check → commit 3e72db16 (2026-12-14)
+  ★ CHANGED: DandelionSprout/adfilt: first check → commit 5c5c07ff (2026-12-15)
   ★ CHANGED: everywall/ladder: first check → commit d8f8ce46 (2026-10-13)
-  ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.1.3 (sha 2d7a8e34)
+  ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.1.4 (sha c6de433c)
 
 ============================================================
 Total: 51 changed, 2 unchanged.
