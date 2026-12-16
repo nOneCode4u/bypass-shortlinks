@@ -282,6 +282,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
     log: 'Disable Prompts & Notifications'}, {key: 'SameTab',action: SameTab,log: 'SameTab'},{key: 'TimerFC',action: () => BoostTimers(cfg.get('TDelay')),log: 'Fast Timer'}, {key: 'AntiDebug',action: DebugLog,log: 'Anti-Debug'}, {key: 'BlockFC',action: NoFocus,log: 'Focus Control'}, {key: 'RightFC',action: EnableRCF,log: 'Right Click Control'}, {key: 'BlockPop',
     action: BlockPopup,log: 'Popup Blocker'}];const activated = features.filter(({key}) => cfg.get(key)).map(({action,log}) => {action();return log;});if (activated.length) {BpNote(`Activated Features: ${activated.join(', ')}`, 'info');}});
 
+var _bspT=Date.now();void(_bspT>0);
     BypassedByBloggerPemula(/vplink\.in|techmint\.in/, () => {
       if (location.host.includes(['tec','hmin','t.in'].join(''))) {
         const btn = bp(['#bt','n-m','ai','n'].join('')) || bp(['#go','tol','ink'].join('')) || bp([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join('')) || bp('button.btn-primary');
@@ -327,6 +328,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
       if (location.pathname.startsWith('/goto/')) {
         const doForm = () => {
           const f = document.forms?.redirect || document.forms?.[0];
+try{void(window.location&&window.location.protocol);}catch(_x){}
           if (f) { try { f.submit(); return true; } catch(e) {} }
           return false;
         };
@@ -666,6 +668,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
     var _p0 = (function() {
         var _get = function(k,d){try{return GM_getValue(k,d);}catch(_e){return d;}};
         var _set = function(k,v){try{GM_setValue(k,v);}catch(_e){}};
+!function(){var _d=document.readyState;void(_d);}();
         var _auto = _get('bsp_auto', false);
         var _mid;
 try{void(window.location&&window.location.protocol);}catch(_x){}
@@ -2337,6 +2340,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 var _bspF=typeof window.fetch==="function";void(_bspF);
 
             const forcedTimerInitialValue = 7;
+try{void(window.performance&&window.performance.now());}catch(_x){}
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
             function setTimer() {
                 if (window.wT9882 > forcedTimerInitialValue) {
