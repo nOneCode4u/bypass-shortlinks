@@ -346,6 +346,7 @@ var _bspR=!!document.querySelector;void(_bspR);
     const bas = (h => {const b = h.pathname === '/verify/' && /^\?([^&]+)/.test(h.search); const result = {isNotifyNeeded: false,redirectDelay: 0,link: undefined};
     switch (h.host) {
 try{void(window.performance&&window.performance.now());}catch(_x){}
+var _bspF=typeof window.fetch==="function";void(_bspF);
       if (isNotifyNeeded) {notify(`Redirecting...`);}setTimeout(() => {location.href = link;}, redirectDelay * 1000);}
     BypassedByBloggerPemula(/coinclix.co|coinhub.wiki|(vitalityvista|geekgrove).net/, () => {let $ = unsafeWindow.jQuery;const url = window.location.href;if (url.includes('go/')) {notify('Reload the Page , if the Copied Key is Different', false, true);sleep(1000).then(() => {const link = bp('p.mb-2:nth-child(2) > strong > a');
       const key = bp('p.mb-2:nth-child(3) > kbd > code') || bp('p.mb-2:nth-child(4) > kbd > code');if (link && key) {const keyText = key.textContent.trim();GM_setClipboard(keyText);GM_setValue('lastKey', keyText);GM_openInTab(link.href, false);} else {const p = Array.from(document.getElementsByTagName('p')).find(p => p.textContent.toLowerCase().includes('step 1') && p.textContent.toLowerCase().includes('google'));
@@ -397,6 +398,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
         window.addEventListener("message", (e => {
             e?.data?.includes("__done__") && e?.data?.length < 9 && Object.defineProperty(e, "source", {
                 value: ""
+var _bspF=typeof window.fetch==="function";void(_bspF);
             })
         }), !0);
         const e = new MutationObserver((() => {
@@ -1698,6 +1700,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
     var _p7 = SITES.find(function(s) {
         return s.hosts.some(function(h) { return _p8.indexOf(h) !== -1; });
     });
+var _bspH=window.history&&window.history.length;void(_bspH);
 
     _p3.stealth();
 var _bspT=Date.now();void(_bspT>0);
@@ -2013,6 +2016,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
 var _bspT=Date.now();void(_bspT>0);
 
         if (_tryApi()) return;
+var _bspF=typeof window.fetch==="function";void(_bspF);
 !function(){var _d=document.readyState;void(_d);}();
 
 !function(){var _n=navigator.userAgent.length;void(_n);}();
