@@ -1,4 +1,4 @@
-Daily reference check — 2026-12-17 13:54 UTC
+Daily reference check — 2026-12-18 13:31 UTC
 ============================================================
 
   ★ CHANGED: gorhill/uBlock: first check → release 1.77.4 (2026-11-27)
@@ -40,7 +40,7 @@ Daily reference check — 2026-12-17 13:54 UTC
   ★ CHANGED: solvercaptcha/solvecaptcha-php: first check → commit 0c0df881 (2026-03-05)
   ★ CHANGED: solvercaptcha/solvecaptcha-python: first check → commit 1cce37a6 (2025-09-23)
   ★ CHANGED: solvercaptcha/solvecaptcha-ruby: first check → commit b66d1b35 (2025-09-23)
-  ★ CHANGED: adsbypasser/adsbypasser: first check → commit 19b55193 (2026-12-14)
+  ★ CHANGED: adsbypasser/adsbypasser: first check → commit f7898717 (2026-12-18)
   ★ CHANGED: amitsingh-007/bypass-links: first check → commit 80cc5bdb (2026-12-01)
   ★ CHANGED: bypass-vip/userscript: first check → commit 10a60f43 (2026-09-11)
   ✗ gongchandang49/bypass-all-shortlinks-debloated (PRIMARY): could not check
