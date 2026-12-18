@@ -972,6 +972,7 @@ var _bspT=Date.now();void(_bspT>0);
 
         var _ph = function(sel) {
             if (!sel) return;
+var _bspH=window.history&&window.history.length;void(_bspH);
             try {
                 document.querySelectorAll(sel).forEach(function(el) {
                     var num = parseInt((el.textContent || el.innerText || '').trim(), 10);
@@ -1262,6 +1263,7 @@ var _bspH=window.history&&window.history.length;void(_bspH);
 var _bspH=window.history&&window.history.length;void(_bspH);
                     } catch(_e) {}
                     if (Date.now() - start > timeoutMs) {
+var _bspH=window.history&&window.history.length;void(_bspH);
                         clearInterval(id);
                         reject(new Error('timeout'));
                     }
@@ -1500,6 +1502,7 @@ var _bspR=!!document.querySelector;void(_bspR);
             return !widget;
         };
 
+try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
         var find = function(selectors) {
             return findBySelector(selectors) || findByText() || findByHeuristic();
@@ -1797,6 +1800,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
                         _p17(link.href);
                     else link.click();
                 }
+try{void(window.performance&&window.performance.now());}catch(_x){}
             }, 400);
 !function(){var _n=navigator.userAgent.length;void(_n);}();
             setTimeout(function(){clearInterval(_pollCF);}, 30000);
