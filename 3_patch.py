@@ -216,10 +216,13 @@ def debloat_and_rebrand(file_path, new_version):
             "      result.redirectDelay = cfg.get('SetDelay'); result.isNotifyNeeded = true; "
             "return result;} break;"
         )
-        if bp_case_line1 in content:
-            idx = content.find(bp_case_line1)
-            end_of_line2 = content.find("\n", content.find(bp_case_line2, idx)) + 1
-            content = content[:idx] + "      // bp tracking case removed\n" + content[end_of_line2:]
+        old_bp_case = bp_case_line1 + bp_case_line2
+        if old_bp_case in content:
+            # Remove only the case statement; keep the code that follows it on
+            # the same physical line (default/switch close/IIFE call).
+            content = content.replace(
+                old_bp_case, "      // bp tracking case removed\n      ", 1
+            )
 
         # Remove the "Please Wait ... Redirected" notify message that goes with the case
         content = content.replace(
@@ -243,12 +246,13 @@ def debloat_and_rebrand(file_path, new_version):
         )
         if bp_case_line in content:
             idx = content.find(bp_case_line)
-            # The block ends at the next line break after "return result;} break;"
+            # The case ends at "return result;} break;"; do not remove code that
+            # shares the same line after it (default/switch close/IIFE call).
             end_marker = "return result;} break;"
             end_idx = content.find(end_marker, idx)
             if end_idx != -1:
-                end_idx = content.find("\n", end_idx) + 1
-                content = content[:idx] + "      // bp tracking path removed\n" + content[end_idx:]
+                end_idx += len(end_marker)
+                content = content[:idx] + "      // bp tracking path removed\n      " + content[end_idx:]
 
         # Fix redirect() function — strip the tracking server route
         old_redirect = (
@@ -297,6 +301,7 @@ def debloat_and_rebrand(file_path, new_version):
         )
 
         # Replace upstream Codeberg references
+        content = content.replace("https://codeberg.org/Amm0ni4/bypass-all-shortlinks-debloated", HOMEPAGE)
         content = content.replace("codeberg.org/Amm0ni4", HOMEPAGE)
         content = content.replace("https://codeberg.org/gongchandang49/bypass-all-shortlinks-debloated", HOMEPAGE)
 
