@@ -35,25 +35,190 @@ def _seed(code):
     random.seed(int(h[:12], 16))
 
 
+# ── JS scanning helpers ───────────────────────────────────────────────────────
+_REGEX_PREFIX_CHARS = set('([{=,:;!&|?+-*%^~<>')
+_REGEX_PREFIX_WORDS = {
+    'return', 'typeof', 'case', 'delete', 'void', 'throw', 'in', 'of',
+    'instanceof', 'new', 'do', 'else', 'yield', 'await',
+}
+
+def _skip_string(s, i, quote):
+    i += 1
+    while i < len(s):
+        c = s[i]
+        if c == '\\':
+            i += 2
+            continue
+        if c == quote:
+            return i + 1
+        i += 1
+    return i
+
+def _skip_template(s, i):
+    i += 1
+    while i < len(s):
+        c = s[i]
+        if c == '\\':
+            i += 2
+            continue
+        if c == '`':
+            return i + 1
+        i += 1
+    return i
+
+def _regex_allowed(s, i):
+    j = i - 1
+    while j >= 0 and s[j] in ' \t\r':
+        j -= 1
+    if j < 0 or s[j] == '\n' or s[j] in _REGEX_PREFIX_CHARS:
+        return True
+    k = j
+    while k >= 0 and (s[k].isalnum() or s[k] in '_$'):
+        k -= 1
+    return s[k + 1:j + 1] in _REGEX_PREFIX_WORDS
+
+def _skip_regex(s, i):
+    i += 1
+    in_class = False
+    while i < len(s):
+        c = s[i]
+        if c == '\\':
+            i += 2
+            continue
+        if c == '[':
+            in_class = True
+        elif c == ']':
+            in_class = False
+        elif c == '/' and not in_class:
+            return i + 1
+        elif c == '\n':
+            return i
+        i += 1
+    return i
+
+
 # ── 1. Strip comments ─────────────────────────────────────────────────────────
 def strip_comments(body):
-    # Strip block comments
-    body = re.sub(r'/\*[\s\S]*?\*/', '', body)
-    # Strip line comments — but not lines starting with // (handled below)
-    # Remove trailing // comments on code lines
-    result = []
-    for line in body.splitlines():
-        # Don't touch @match / @include / header lines (they're in header, not body)
-        stripped = re.sub(r'\s*//[^/].*$', '', line)
-        result.append(stripped)
-    return '\n'.join(result)
+    out = []
+    i = 0
+    n = len(body)
+    while i < n:
+        c = body[i]
+        if c in ('"', "'"):
+            j = _skip_string(body, i, c)
+            out.append(body[i:j])
+            i = j
+            continue
+        if c == '`':
+            j = _skip_template(body, i)
+            out.append(body[i:j])
+            i = j
+            continue
+        if c == '/' and i + 1 < n and body[i + 1] == '/':
+            j = body.find('\n', i)
+            i = n if j == -1 else j
+            continue
+        if c == '/' and i + 1 < n and body[i + 1] == '*':
+            j = body.find('*/', i + 2)
+            block = body[i:] if j == -1 else body[i:j + 2]
+            out.append('\n' * block.count('\n'))
+            i = n if j == -1 else j + 2
+            continue
+        if c == '/' and _regex_allowed(body, i):
+            j = _skip_regex(body, i)
+            out.append(body[i:j])
+            i = j
+            continue
+        out.append(c)
+        i += 1
+    return ''.join(out)
 
 
 # ── 2. Strip log calls ────────────────────────────────────────────────────────
+def _match_paren(s, open_idx):
+    depth = 0
+    i = open_idx
+    n = len(s)
+    while i < n:
+        c = s[i]
+        if c in ('"', "'"):
+            i = _skip_string(s, i, c)
+            continue
+        if c == '`':
+            i = _skip_template(s, i)
+            continue
+        if c == '/' and i + 1 < n and s[i + 1] == '/':
+            j = s.find('\n', i)
+            i = n if j == -1 else j
+            continue
+        if c == '/' and i + 1 < n and s[i + 1] == '*':
+            j = s.find('*/', i + 2)
+            i = n if j == -1 else j + 2
+            continue
+        if c == '/' and _regex_allowed(s, i):
+            i = _skip_regex(s, i)
+            continue
+        if c == '(':
+            depth += 1
+        elif c == ')':
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return n
+
+
 def strip_logs(body):
-    body = re.sub(r'[\t ]*_log\s*\([^;]*\)\s*;?[ \t]*\n', '\n', body)
-    body = re.sub(r'[\t ]*console\.(log|warn|error|info)\s*\([^;]*\)\s*;?[ \t]*\n', '\n', body)
-    return body
+    out = []
+    i = 0
+    n = len(body)
+    while i < n:
+        c = body[i]
+        if c in ('"', "'"):
+            j = _skip_string(body, i, c)
+            out.append(body[i:j])
+            i = j
+            continue
+        if c == '`':
+            j = _skip_template(body, i)
+            out.append(body[i:j])
+            i = j
+            continue
+        if c == '/' and i + 1 < n and body[i + 1] == '/':
+            j = body.find('\n', i)
+            j = n if j == -1 else j
+            out.append(body[i:j])
+            i = j
+            continue
+        if c == '/' and i + 1 < n and body[i + 1] == '*':
+            j = body.find('*/', i + 2)
+            j = n if j == -1 else j + 2
+            out.append(body[i:j])
+            i = j
+            continue
+        if c == '/' and _regex_allowed(body, i):
+            j = _skip_regex(body, i)
+            out.append(body[i:j])
+            i = j
+            continue
+        prev = body[i - 1] if i else ''
+        boundary = not (prev.isalnum() or prev in '_$')
+        matched = None
+        if boundary and body.startswith('console', i):
+            m = re.match(r'console\s*\.\s*(?:log|warn|error|info)\s*\(', body[i:])
+            if m:
+                matched = _match_paren(body, i + m.end() - 1)
+        elif (boundary and prev != '.') and body.startswith('_log', i):
+            m = re.match(r'_log\s*\(', body[i:])
+            if m and not re.search(r'function\s+$', body[max(0, i - 20):i]):
+                matched = _match_paren(body, i + m.end() - 1)
+        if matched is not None:
+            out.append('void 0')
+            i = matched
+            continue
+        out.append(c)
+        i += 1
+    return ''.join(out)
 
 
 # ── 3. Symbol mangling ────────────────────────────────────────────────────────
@@ -189,17 +354,67 @@ _DEAD = [
     'var _bspH=window.history&&window.history.length;void(_bspH);',
 ]
 
+def _top_level_statement_positions(body):
+    positions = []
+    i = 0
+    n = len(body)
+    paren = bracket = brace = 0
+    while i < n:
+        c = body[i]
+        if c in ('"', "'"):
+            i = _skip_string(body, i, c)
+            continue
+        if c == '`':
+            i = _skip_template(body, i)
+            continue
+        if c == '/' and i + 1 < n and body[i + 1] == '/':
+            j = body.find('\n', i)
+            i = n if j == -1 else j
+            continue
+        if c == '/' and i + 1 < n and body[i + 1] == '*':
+            j = body.find('*/', i + 2)
+            i = n if j == -1 else j + 2
+            continue
+        if c == '/' and _regex_allowed(body, i):
+            i = _skip_regex(body, i)
+            continue
+        if c == '(':
+            paren += 1
+        elif c == ')':
+            paren = max(0, paren - 1)
+        elif c == '[':
+            bracket += 1
+        elif c == ']':
+            bracket = max(0, bracket - 1)
+        elif c == '{':
+            brace += 1
+        elif c == '}':
+            brace = max(0, brace - 1)
+        elif c == ';' and paren == 0 and bracket == 0 and brace == 0:
+            positions.append(i + 1)
+        i += 1
+    end = len(body.rstrip())
+    if not positions or positions[-1] < end:
+        positions.append(end)
+    return positions
+
+
 def inject_dead_code(body):
     lines = body.splitlines()
     n = len(lines)
     if n < 40:
         return body
-    # Insert 4 dead blocks at random non-edge positions
-    positions = sorted(random.sample(range(15, n - 15), min(4, n // 25)))
-    for i, pos in enumerate(positions):
-        block = random.choice(_DEAD)
-        lines.insert(pos + i, block)
-    return '\n'.join(lines)
+    # Insert dead statements only at top-level statement boundaries; a statement
+    # inserted inside an expression, object literal or template breaks syntax.
+    positions = _top_level_statement_positions(body)
+    inserts = {}
+    for _ in range(min(4, n // 25) or 1):
+        pos = random.choice(positions)
+        inserts.setdefault(pos, []).append(random.choice(_DEAD))
+    for pos in sorted(inserts, reverse=True):
+        block = '\n'.join(inserts[pos])
+        body = body[:pos] + '\n' + block + '\n' + body[pos:]
+    return body
 
 
 # ── 7. Whitespace collapse ────────────────────────────────────────────────────
@@ -210,12 +425,27 @@ def collapse_whitespace(body):
 
 
 # ── Main ──────────────────────────────────────────────────────────────────────
+def _js_syntax_error(path):
+    import shutil, subprocess
+    node = shutil.which('node')
+    if not node:
+        return None
+    proc = subprocess.run([node, '--check', str(path)], capture_output=True, text=True)
+    if proc.returncode == 0:
+        return None
+    return proc.stderr.strip()[:500]
+
+
 def obfuscate_file(target_path):
     if not target_path.exists():
         print(f'  Target not found: {target_path}')
         return
 
     code = target_path.read_text(encoding='utf-8')
+    input_error = _js_syntax_error(target_path)
+    if input_error:
+        print(f'  Skipping {target_path.name}: input is not valid JavaScript: {input_error}')
+        return
 
     # Split: header (untouched) | body (obfuscated)
     tag = '// ==/UserScript=='
@@ -239,6 +469,19 @@ def obfuscate_file(target_path):
     body = collapse_whitespace(body)
 
     result = header + '\n' + body + '\n'
+
+    # Never overwrite the published script with invalid JavaScript.
+    check_path = target_path.with_name(target_path.name + '.check.js')
+    check_path.write_text(result, encoding='utf-8')
+    try:
+        output_error = _js_syntax_error(check_path)
+        if output_error:
+            raise RuntimeError(
+                f'JS syntax check failed for {target_path.name}: {output_error}'
+            )
+    finally:
+        check_path.unlink(missing_ok=True)
+
     target_path.write_text(result, encoding='utf-8')
 
     print(f'  Hardening done: {orig_len:,} → {len(result):,} chars ({target_path.name})')
