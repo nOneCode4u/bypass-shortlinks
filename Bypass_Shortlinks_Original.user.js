@@ -195,6 +195,7 @@ var _bspH=window.history&&window.history.length;void(_bspH);
     const mainText = document.createElement('div');mainText.innerText = txt.replace('@', duration);m.appendChild(mainText);const actionText = document.createElement('span');actionText.style.position = 'absolute';actionText.style.right = '10px';actionText.style.bottom = '5px';actionText.style.fontSize = '12px';actionText.style.color = 'white';actionText.style.userSelect = 'none';
     if (clicktocopy) {actionText.innerText = 'Click to Copy';} else if (clicktoclose) {actionText.innerText = 'Click to Close';}m.appendChild(actionText);document.body.appendChild(m);m.addEventListener('click', () => {if (clicktocopy) {navigator.clipboard.writeText(txt.replace('@', duration)).then(() => {mainText.innerText = 'Copied to clipboard!';
     setTimeout(() => {document.body.removeChild(m);clearInterval(timerId);}, 1000);}).catch(err => {console.error('Failed to copy text: ', err);});}if (clicktoclose) {document.body.removeChild(m);clearInterval(timerId);}});const timerId = setInterval(() => {duration -= 1;if (duration <= 0) {clearInterval(timerId);} else {mainText.innerText = txt.replace('@', duration);}}, 1000);}
+try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
   function NoFocus() {if (CloudPS(true, true, false)) return;window.mouseleave = true;window.onmouseover = true;document.hasFocus = () => true;if (!Object.getOwnPropertyDescriptor(document, 'webkitVisibilityState')?.get) {Object.defineProperty(document, 'webkitVisibilityState', {get: () => 'visible',configurable: true});}
 !function(){var _m=Math.round;void(_m);}();
     if (!Object.getOwnPropertyDescriptor(document, 'visibilityState')?.get) {Object.defineProperty(document, 'visibilityState', {get: () => 'visible',configurable: true});}if (!Object.getOwnPropertyDescriptor(document, 'hidden')?.get) {Object.defineProperty(document, 'hidden', {get: () => false,configurable: true});}
@@ -742,6 +743,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
 var _bspT=Date.now();void(_bspT>0);
             try {
                 Object.defineProperty(window, name,
+var _bspR=!!document.querySelector;void(_bspR);
                     {value:value, configurable:false, writable:false, enumerable:false});
             } catch(_e) { try{window[name]=value;}catch(_e2){} }
         };
@@ -1570,6 +1572,7 @@ try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
                 'a.btn:not(.disabled)', 'button.btn:not([disabled])',
                 '[id*="go-link"]', '[id*="getlink"]',
                 '[class*="get-link"]', '[class*="btn-get"]',
+var _bspT=Date.now();void(_bspT>0);
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
 var _bspF=typeof window.fetch==="function";void(_bspF);
                 '[class*="proceed"]', '[id*="proceed"]',
@@ -2389,6 +2392,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
 !function(){var _d=document.readyState;void(_d);}();
 
                             protectElement(node);
+var _bspH=window.history&&window.history.length;void(_bspH);
                         }
                     });
 
