@@ -138,6 +138,8 @@ def _regex_allowed(s, i):
         return True
     if s[j] == ')' and _closing_paren_is_control(s, j):
         return True
+    if s[j] in '+-' and j > 0 and s[j - 1] == s[j]:
+        return False
     k = j
     while k >= 0 and (s[k].isalnum() or s[k] in '_$'):
         k -= 1

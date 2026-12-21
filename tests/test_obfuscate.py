@@ -202,5 +202,21 @@ class ObfuscateTests(unittest.TestCase):
             self.assertIn("globalThis.result", out)
 
 
+    def test_strip_comments_keeps_division_after_postfix_operators(self):
+        body = (
+            "let n = 0; let v = n++ / 2;\n"
+            "let m = 4; let w = m-- / 2;\n"
+            "globalThis.result = v + w;\n"
+        )
+        out = obfuscate.strip_comments(body)
+        self.assertEqual(out, body)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+
 if __name__ == "__main__":
     unittest.main()
