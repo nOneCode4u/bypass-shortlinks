@@ -37,6 +37,35 @@ def _seed(code):
 
 # ── JS scanning helpers ───────────────────────────────────────────────────────
 _REGEX_PREFIX_CHARS = set('([{=,:;!&|?+-*%^~<>')
+_LINE_TERMINATORS = '\n\r\u2028\u2029'
+
+def _line_end(s, i):
+    """Index of the next JavaScript line terminator at or after i."""
+    n = len(s)
+    while i < n and s[i] not in _LINE_TERMINATORS:
+        i += 1
+    return i
+
+def _closing_paren_is_control(s, close_idx):
+    """True when the matching '(' belongs to if/while/for/with (...)."""
+    depth = 0
+    j = close_idx
+    while j >= 0:
+        c = s[j]
+        if c == ')':
+            depth += 1
+        elif c == '(':
+            depth -= 1
+            if depth == 0:
+                k = j - 1
+                while k >= 0 and s[k] in ' \t':
+                    k -= 1
+                end = k + 1
+                while k >= 0 and (s[k].isalnum() or s[k] in '_$'):
+                    k -= 1
+                return s[k + 1:end] in ('if', 'while', 'for', 'with')
+        j -= 1
+    return False
 _REGEX_PREFIX_WORDS = {
     'return', 'typeof', 'case', 'delete', 'void', 'throw', 'in', 'of',
     'instanceof', 'new', 'do', 'else', 'yield', 'await',
@@ -82,7 +111,7 @@ def _skip_template_expr(s, i):
             i = _skip_template(s, i)
             continue
         if c == '/' and i + 1 < n and s[i + 1] == '/':
-            j = s.find('\n', i)
+            j = _line_end(s, i)
             i = n if j == -1 else j
             continue
         if c == '/' and i + 1 < n and s[i + 1] == '*':
@@ -103,9 +132,11 @@ def _skip_template_expr(s, i):
 
 def _regex_allowed(s, i):
     j = i - 1
-    while j >= 0 and s[j] in ' \t\r':
+    while j >= 0 and s[j] in ' \t':
         j -= 1
-    if j < 0 or s[j] == '\n' or s[j] in _REGEX_PREFIX_CHARS:
+    if j < 0 or s[j] in _LINE_TERMINATORS or s[j] in _REGEX_PREFIX_CHARS:
+        return True
+    if s[j] == ')' and _closing_paren_is_control(s, j):
         return True
     k = j
     while k >= 0 and (s[k].isalnum() or s[k] in '_$'):
@@ -126,7 +157,7 @@ def _skip_regex(s, i):
             in_class = False
         elif c == '/' and not in_class:
             return i + 1
-        elif c == '\n':
+        elif c in _LINE_TERMINATORS:
             return i
         i += 1
     return i
@@ -150,7 +181,7 @@ def strip_comments(body):
             i = j
             continue
         if c == '/' and i + 1 < n and body[i + 1] == '/':
-            j = body.find('\n', i)
+            j = _line_end(body, i)
             i = n if j == -1 else j
             continue
         if c == '/' and i + 1 < n and body[i + 1] == '*':
@@ -183,7 +214,7 @@ def _match_paren(s, open_idx):
             i = _skip_template(s, i)
             continue
         if c == '/' and i + 1 < n and s[i + 1] == '/':
-            j = s.find('\n', i)
+            j = _line_end(s, i)
             i = n if j == -1 else j
             continue
         if c == '/' and i + 1 < n and s[i + 1] == '*':
@@ -220,7 +251,7 @@ def strip_logs(body):
             i = j
             continue
         if c == '/' and i + 1 < n and body[i + 1] == '/':
-            j = body.find('\n', i)
+            j = _line_end(body, i)
             j = n if j == -1 else j
             out.append(body[i:j])
             i = j
@@ -239,14 +270,19 @@ def strip_logs(body):
         prev = body[i - 1] if i else ''
         boundary = not (prev.isalnum() or prev in '_$')
         matched = None
-        if boundary and body.startswith('console', i):
+        if boundary and prev != '.' and body.startswith('console', i):
             m = re.match(r'console\s*\.\s*(?:log|warn|error|info)\s*\(', body[i:])
             if m:
                 matched = _match_paren(body, i + m.end() - 1)
         elif (boundary and prev != '.') and body.startswith('_log', i):
             m = re.match(r'_log\s*\(', body[i:])
             if m and not re.search(r'function\s+$', body[max(0, i - 20):i]):
-                matched = _match_paren(body, i + m.end() - 1)
+                end = _match_paren(body, i + m.end() - 1)
+                k = end
+                while k < len(body) and body[k] in ' \t\r\n':
+                    k += 1
+                if not (k < len(body) and body[k] == '{'):
+                    matched = end
         if matched is not None:
             out.append('void 0')
             i = matched
@@ -396,7 +432,7 @@ def _next_word(s, i):
             i += 1
             continue
         if s[i] == '/' and i + 1 < n and s[i + 1] == '/':
-            j = s.find('\n', i)
+            j = _line_end(s, i)
             i = n if j == -1 else j + 1
             continue
         if s[i] == '/' and i + 1 < n and s[i + 1] == '*':
@@ -426,7 +462,7 @@ def _top_level_statement_positions(body):
             i = _skip_template(body, i)
             continue
         if c == '/' and i + 1 < n and body[i + 1] == '/':
-            j = body.find('\n', i)
+            j = _line_end(body, i)
             i = n if j == -1 else j
             continue
         if c == '/' and i + 1 < n and body[i + 1] == '*':

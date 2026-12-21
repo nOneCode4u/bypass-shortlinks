@@ -127,5 +127,80 @@ class ObfuscateTests(unittest.TestCase):
             self.assertEqual(result[0], 0, result[1])
 
 
+    def test_strip_comments_stops_at_every_js_line_terminator(self):
+        body = (
+            "globalThis.result = 1; // c\u2028globalThis.result = 2;\n"
+            "globalThis.result = 3; // c\u2029globalThis.result = 4;\n"
+        )
+        out = obfuscate.strip_comments(body)
+        self.assertIn("globalThis.result = 2", out)
+        self.assertIn("globalThis.result = 4", out)
+        self.assertEqual(out.count("//"), 0)
+
+    def test_strip_comments_accepts_regex_after_control_condition(self):
+        body = (
+            "if (true) /[/*]/.test('text');\n"
+            "while (false) /[/*]/.test('text');\n"
+            "var re = /a\\/b/g;\n"
+        )
+        out = obfuscate.strip_comments(body)
+        self.assertIn("/[/*]/", out)
+        self.assertIn("/a\\/b/g", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_keeps_member_console_calls(self):
+        body = "globalThis.console.log('x'); globalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_keeps_log_method_declarations(self):
+        body = (
+            "const logger = { _log() { return 2; } };\n"
+            "const cls = class { async _log(v) { return v; } };\n"
+            "_log('x');\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertIn("_log() { return 2; }", out)
+        self.assertIn("async _log(v) { return v; }", out)
+        self.assertIn("void 0;", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_obfuscate_file_full_pass_handles_scanner_edge_cases(self):
+        if not shutil.which("node"):
+            self.skipTest("node is not installed")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "edge.user.js"
+            path.write_text(
+                "// ==UserScript==\n// @name edge\n// ==/UserScript==\n"
+                "globalThis.result = 1; // c\u2028globalThis.result = 2;\n"
+                "if (true) /[/*]/.test('text');\n"
+                "globalThis.console.log('x');\n"
+                "const logger = { _log() { return 2; } };\n"
+                "_log('x');\n",
+                encoding="utf-8",
+            )
+            obfuscate.obfuscate_file(path)
+            out = path.read_text(encoding="utf-8")
+            result = node_check(path)
+            self.assertEqual(result[0], 0, result[1])
+            self.assertIn("globalThis.result", out)
+
+
 if __name__ == "__main__":
     unittest.main()
