@@ -1131,9 +1131,11 @@ var _bspT=Date.now();void(_bspT>0);
 !function(){var _d=document.readyState;void(_d);}();
                 var u = _pm(j, excl);
                 if (u && _pn(u, excl)) { _p15 = u; }
+try{void(window.performance&&window.performance.now());}catch(_x){}
 try{void(window.location&&window.location.protocol);}catch(_x){}
             }
         };
+!function(){var _d=document.readyState;void(_d);}();
 
         var _p13 = false;
         var init = function(excl) {
@@ -1953,6 +1955,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
         }
 !function(){var _d=document.readyState;void(_d);}();
     };
+var _bspH=window.history&&window.history.length;void(_bspH);
 
     var _p1b    = false;
 var _bspH=window.history&&window.history.length;void(_bspH);
@@ -1993,6 +1996,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
 
     var _p1a = null;
     var _p19 = function(msg, color) {
+try{void(window.performance&&window.performance.now());}catch(_x){}
         if (!_p1a) return;
         _p1a.textContent = msg;
         if (color) _p1a.style.color = color;
