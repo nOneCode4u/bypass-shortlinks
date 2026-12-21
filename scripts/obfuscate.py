@@ -63,6 +63,41 @@ def _skip_template(s, i):
             continue
         if c == '`':
             return i + 1
+        if c == '$' and i + 1 < len(s) and s[i + 1] == '{':
+            i = _skip_template_expr(s, i + 2)
+            continue
+        i += 1
+    return i
+
+def _skip_template_expr(s, i):
+    """Skip a ${...} interpolation, including nested templates and strings."""
+    depth = 1
+    n = len(s)
+    while i < n:
+        c = s[i]
+        if c in ('"', "'"):
+            i = _skip_string(s, i, c)
+            continue
+        if c == '`':
+            i = _skip_template(s, i)
+            continue
+        if c == '/' and i + 1 < n and s[i + 1] == '/':
+            j = s.find('\n', i)
+            i = n if j == -1 else j
+            continue
+        if c == '/' and i + 1 < n and s[i + 1] == '*':
+            j = s.find('*/', i + 2)
+            i = n if j == -1 else j + 2
+            continue
+        if c == '/' and _regex_allowed(s, i):
+            i = _skip_regex(s, i)
+            continue
+        if c == '{':
+            depth += 1
+        elif c == '}':
+            depth -= 1
+            if depth == 0:
+                return i + 1
         i += 1
     return i
 
@@ -354,6 +389,29 @@ _DEAD = [
     'var _bspH=window.history&&window.history.length;void(_bspH);',
 ]
 
+def _next_word(s, i):
+    n = len(s)
+    while i < n:
+        if s[i] in ' \t\r\n':
+            i += 1
+            continue
+        if s[i] == '/' and i + 1 < n and s[i + 1] == '/':
+            j = s.find('\n', i)
+            i = n if j == -1 else j + 1
+            continue
+        if s[i] == '/' and i + 1 < n and s[i + 1] == '*':
+            j = s.find('*/', i + 2)
+            i = n if j == -1 else j + 2
+            continue
+        break
+    if i >= n or not (s[i].isalpha() or s[i] in '_$'):
+        return ''
+    j = i
+    while j < n and (s[j].isalnum() or s[j] in '_$'):
+        j += 1
+    return s[i:j]
+
+
 def _top_level_statement_positions(body):
     positions = []
     i = 0
@@ -391,7 +449,10 @@ def _top_level_statement_positions(body):
         elif c == '}':
             brace = max(0, brace - 1)
         elif c == ';' and paren == 0 and bracket == 0 and brace == 0:
-            positions.append(i + 1)
+            # A semicolon before 'else', 'catch', 'finally' or the 'while'
+            # of do...while is not a complete top-level boundary.
+            if _next_word(body, i + 1) not in ('while', 'else', 'catch', 'finally'):
+                positions.append(i + 1)
         i += 1
     end = len(body.rstrip())
     if not positions or positions[-1] < end:

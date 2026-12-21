@@ -51,6 +51,43 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_preserves_nested_template_literal_text(self):
+        body = (
+            "const text = `${`console.log(1)`}`;\n"
+            "console.log('outer');\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertIn("`${`console.log(1)`}`", out)
+        self.assertEqual(out.count("void 0"), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_inject_dead_code_does_not_split_do_while(self):
+        body = "\n".join(["do work(); while (cond);" for _ in range(60)])
+        obfuscate.random.seed(7)
+        out = obfuscate.inject_dead_code(body)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_inject_dead_code_does_not_split_if_else(self):
+        body = "\n".join(["if (cond) work(); else other();" for _ in range(60)])
+        obfuscate.random.seed(7)
+        out = obfuscate.inject_dead_code(body)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
     def test_inject_dead_code_stays_out_of_object_literals(self):
         body = "\n".join([f"var value{i} = {i};" for i in range(60)]) + (
             "\nvar config = {\n  first: 1,\n  second: 2\n};\n"
