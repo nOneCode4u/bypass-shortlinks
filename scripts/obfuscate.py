@@ -132,8 +132,16 @@ def _skip_template_expr(s, i):
 
 def _regex_allowed(s, i):
     j = i - 1
-    while j >= 0 and s[j] in ' \t':
-        j -= 1
+    while j >= 0:
+        if s[j] in ' \t':
+            j -= 1
+            continue
+        if s[j] == '/' and j > 0 and s[j - 1] == '*':
+            start = s.rfind('/*', 0, j - 1)
+            if start != -1:
+                j = start - 1
+                continue
+        break
     if j < 0 or s[j] in _LINE_TERMINATORS or s[j] in _REGEX_PREFIX_CHARS:
         return True
     if s[j] == ')' and _closing_paren_is_control(s, j):
@@ -286,7 +294,7 @@ def strip_logs(body):
                 if not (k < len(body) and body[k] == '{'):
                     matched = end
         if matched is not None:
-            out.append('void 0')
+            out.append('(void 0)')
             i = matched
             continue
         out.append(c)

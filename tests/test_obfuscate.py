@@ -173,7 +173,7 @@ class ObfuscateTests(unittest.TestCase):
         out = obfuscate.strip_logs(body)
         self.assertIn("_log() { return 2; }", out)
         self.assertIn("async _log(v) { return v; }", out)
-        self.assertIn("void 0;", out)
+        self.assertIn("(void 0);", out)
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "sample.js"
             path.write_text(out, encoding="utf-8")
@@ -201,6 +201,28 @@ class ObfuscateTests(unittest.TestCase):
             self.assertEqual(result[0], 0, result[1])
             self.assertIn("globalThis.result", out)
 
+
+    def test_strip_comments_accepts_regex_after_block_comment(self):
+        body = "globalThis.result = /* explanation */ /[/*]/.test('/');\n"
+        out = obfuscate.strip_comments(body)
+        self.assertIn("/[/*]/.test('/')", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_parenthesizes_replacement_before_optional_chain(self):
+        body = "const value = console.log('x')?.missing.value;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, "const value = (void 0)?.missing.value;\n")
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
 
     def test_strip_comments_keeps_division_after_postfix_operators(self):
         body = (
