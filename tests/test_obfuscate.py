@@ -312,6 +312,47 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_preserves_division_after_class_expression(self):
+        body = "0; console.log(class X {} / 2); globalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result = 2;", out)
+        self.assertNotIn("console.log", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_regex_after_block_with_literal_braces(self):
+        for body in (
+            "if (true) { const re = /}/; } /console.log(1)/.test('consoleXlog1');\n",
+            "if (true) { const re = `}`; } /console.log(1)/.test('consoleXlog1');\n",
+        ):
+            out = obfuscate.strip_logs(body)
+            self.assertIn("/console.log(1)/", out)
+            self.assertNotIn("(void 0)", out)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "sample.js"
+                path.write_text(out, encoding="utf-8")
+                result = node_check(path)
+                if result is not None:
+                    self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_regex_after_unicode_whitespace(self):
+        body = "const re =\u00a0/console.log(1)/; globalThis.result = re.test('consoleXlog1');\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+        comments = obfuscate.strip_comments(body)
+        self.assertEqual(comments, body)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
 
 if __name__ == "__main__":
     unittest.main()

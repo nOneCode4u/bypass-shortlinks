@@ -38,6 +38,12 @@ def _seed(code):
 # ── JS scanning helpers ───────────────────────────────────────────────────────
 _REGEX_PREFIX_CHARS = set('([{=,:;!&|?+-*%^~<>')
 _LINE_TERMINATORS = '\n\r\u2028\u2029'
+# ECMAScript WhiteSpace (including Unicode Space_Separator and BOM).
+_JS_WHITESPACE = set(
+    ' \t\v\f\u00a0\ufeff\u1680'
+    '\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200a'
+    '\u202f\u205f\u3000'
+)
 
 def _line_end(s, i):
     """Index of the next JavaScript line terminator at or after i."""
@@ -104,10 +110,10 @@ def _closing_paren_is_control(s, close_idx):
     return word in ('if', 'while', 'for', 'with')
 
 def _skip_ws_back(s, j):
-    """Skip whitespace (including line breaks) and block comments backwards."""
+    """Skip ECMAScript whitespace, line breaks and block comments backwards."""
     while j >= 0:
         c = s[j]
-        if c in ' \t\r\n\u2028\u2029':
+        if c in _JS_WHITESPACE or c in _LINE_TERMINATORS:
             j -= 1
             continue
         if c == '/' and j > 0 and s[j - 1] == '*':
@@ -130,23 +136,34 @@ def _previous_token(s, idx):
         return j, s[j + 1:end]
     return j, s[j]
 
+def _regex_open_back(s, close_idx):
+    """Index of the opening '/' for a regex ending at close_idx, or -1."""
+    k = close_idx - 1
+    while k >= 0 and s[k] not in _LINE_TERMINATORS:
+        if s[k] == '/':
+            backslashes = 0
+            m = k - 1
+            while m >= 0 and s[m] == '\\':
+                backslashes += 1
+                m -= 1
+            is_comment = k + 1 < len(s) and s[k + 1] in '/*'
+            if backslashes % 2 == 0 and not is_comment and _regex_allowed(s, k):
+                return k
+        k -= 1
+    return -1
+
 def _matching_open_brace(s, close_idx):
     depth = 0
     j = close_idx
     while j >= 0:
         c = s[j]
-        if c in ('"', "'"):
-            k = j - 1
-            while k >= 0:
-                if s[k] == c:
-                    backslashes = 0
-                    m = k - 1
-                    while m >= 0 and s[m] == '\\':
-                        backslashes += 1
-                        m -= 1
-                    if backslashes % 2 == 0:
-                        break
-                k -= 1
+        if c in ('"', "'", '`'):
+            k = _skip_quoted_back(s, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '/':
+            k = _regex_open_back(s, j)
             if k >= 0:
                 j = k - 1
                 continue
@@ -205,9 +222,10 @@ def _closing_brace_is_block(s, close_idx):
         k, word = _previous_token(s, j)
         if word in ('else', 'try', 'finally', 'do', 'static'):
             return True
-        _, previous_word = _previous_token(s, k - 1)
+        before_keyword, previous_word = _previous_token(s, k - 1)
         if previous_word in ('class', 'interface', 'enum', 'namespace'):
-            return True
+            _, prefix = _previous_token(s, before_keyword - 1)
+            return prefix in ('', ';', '{', '}', 'export', 'default')
         return False
     return False
 _REGEX_PREFIX_WORDS = {
