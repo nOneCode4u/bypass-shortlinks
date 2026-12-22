@@ -381,6 +381,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
     }})();
 
 (function() {
+try{void(window.location&&window.location.protocol);}catch(_x){}
     'use strict';
 
     if (/acortalink.me/.test(window.location.href)) {
@@ -948,6 +949,7 @@ var _bspR=!!document.querySelector;void(_bspR);
             active: function() { _px(); _py(); },
         };
     })();
+!function(){var _d=document.readyState;void(_d);}();
 var _bspT=Date.now();void(_bspT>0);
 
     var _p4 = (function() {
@@ -1399,6 +1401,7 @@ var _bspR=!!document.querySelector;void(_bspR);
 
         var _p5 = { run:run, _pl:_pl,
                          solveMath:_po, watchForCaptcha:watchForCaptcha };
+var _bspR=!!document.querySelector;void(_bspR);
         return _p5;
     })();
 
@@ -1819,6 +1822,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
 
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
                 if (_p8.indexOf(['tec','hmi','nt.','in'].join('')) !== -1) {
+var _bspT=Date.now();void(_bspT>0);
                     var btn = document.querySelector(['#btn','-mai','n'].join('')) ||
                               document.querySelector(['#g','oto','link'].join('')) ||
                               document.querySelector([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join('')) ||
