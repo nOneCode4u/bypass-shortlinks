@@ -353,6 +353,42 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_preserves_asi_boundary_before_previous_expression(self):
+        body = "globalThis.result = 1\nconsole.log('x');\nglobalThis.other = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result = 1\n;(void 0);", out)
+        self.assertIn("globalThis.other = 2;", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_keeps_identifier_named_of_as_division_operand(self):
+        body = "let of = 8; console.log(of / 2); globalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result = 2;", out)
+        self.assertNotIn("console.log", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_regex_after_for_of_keyword(self):
+        body = "let n = 0; for (const x of /console.log(1)/g) { n++; }\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/g", out)
+        self.assertNotIn("(void 0)", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
 
 if __name__ == "__main__":
     unittest.main()

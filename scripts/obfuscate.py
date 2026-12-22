@@ -229,9 +229,43 @@ def _closing_brace_is_block(s, close_idx):
         return False
     return False
 _REGEX_PREFIX_WORDS = {
-    'return', 'typeof', 'case', 'delete', 'void', 'throw', 'in', 'of',
+    'return', 'typeof', 'case', 'delete', 'void', 'throw', 'in',
     'instanceof', 'new', 'do', 'else', 'yield', 'await',
 }
+
+def _inside_for_head(s, idx):
+    """True when idx is inside the (...) condition/head of a for statement."""
+    depth = 0
+    j = idx
+    while j >= 0:
+        c = s[j]
+        if c in ('"', "'"):
+            k = _skip_quoted_back(s, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '`':
+            k = s.rfind('`', 0, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '/' and j > 0 and s[j - 1] == '*':
+            k = s.rfind('/*', 0, j - 1)
+            j = (k - 1) if k >= 0 else -1
+            continue
+        if c == '/' and j > 0 and s[j - 1] == '/':
+            k = max(s.rfind(ch, 0, j - 1) for ch in _LINE_TERMINATORS)
+            j = k if k >= 0 else -1
+            continue
+        if c == ')':
+            depth += 1
+        elif c == '(':
+            if depth == 0:
+                _, word = _previous_token(s, j - 1)
+                return word == 'for'
+            depth -= 1
+        j -= 1
+    return False
 
 def _skip_string(s, i, quote):
     i += 1
@@ -307,7 +341,15 @@ def _regex_allowed(s, i):
     k = j
     while k >= 0 and (s[k].isalnum() or s[k] in '_$'):
         k -= 1
-    if s[k + 1:j + 1] in _REGEX_PREFIX_WORDS:
+    word = s[k + 1:j + 1]
+    if word == 'of':
+        if not _inside_for_head(s, k):
+            return False
+        p = _skip_ws_back(s, k)
+        if p >= 0 and s[p] == '.':
+            return False
+        return True
+    if word in _REGEX_PREFIX_WORDS:
         p = _skip_ws_back(s, k)
         if p >= 0 and s[p] == '.':
             return False
@@ -405,6 +447,19 @@ def _match_paren(s, open_idx):
     return n
 
 
+def _needs_asi_guard(s, idx):
+    """True when a replacement at idx could join the previous line's expression."""
+    j = idx - 1
+    saw_newline = False
+    while j >= 0 and s[j] in ' \t\v\f\r\n\u2028\u2029':
+        if s[j] in _LINE_TERMINATORS:
+            saw_newline = True
+        j -= 1
+    if not saw_newline or j < 0:
+        return False
+    return s[j] not in ';{}([,:=?&|+-*/%<>!~'
+
+
 def strip_logs(body):
     out = []
     i = 0
@@ -455,7 +510,7 @@ def strip_logs(body):
                 if not (k < len(body) and body[k] == '{'):
                     matched = end
         if matched is not None:
-            out.append('(void 0)')
+            out.append((';' if _needs_asi_guard(body, i) else '') + '(void 0)')
             i = matched
             continue
         out.append(c)
