@@ -46,8 +46,8 @@ def _line_end(s, i):
         i += 1
     return i
 
-def _closing_paren_is_control(s, close_idx):
-    """True when the matching '(' belongs to if/while/for/with (...)."""
+def _matching_open_paren(s, close_idx):
+    """Index of the '(' matching the ')' at close_idx, or -1."""
     depth = 0
     j = close_idx
     while j >= 0:
@@ -57,14 +57,102 @@ def _closing_paren_is_control(s, close_idx):
         elif c == '(':
             depth -= 1
             if depth == 0:
-                k = j - 1
-                while k >= 0 and s[k] in ' \t':
-                    k -= 1
-                end = k + 1
-                while k >= 0 and (s[k].isalnum() or s[k] in '_$'):
-                    k -= 1
-                return s[k + 1:end] in ('if', 'while', 'for', 'with')
+                return j
         j -= 1
+    return -1
+
+def _closing_paren_is_control(s, close_idx):
+    """True when the matching '(' belongs to if/while/for/with (...)."""
+    open_idx = _matching_open_paren(s, close_idx)
+    if open_idx < 0:
+        return False
+    _, word = _previous_token(s, open_idx - 1)
+    return word in ('if', 'while', 'for', 'with')
+
+def _skip_ws_back(s, j):
+    """Skip whitespace (including line breaks) and block comments backwards."""
+    while j >= 0:
+        c = s[j]
+        if c in ' \t\r\n\u2028\u2029':
+            j -= 1
+            continue
+        if c == '/' and j > 0 and s[j - 1] == '*':
+            start = s.rfind('/*', 0, j - 1)
+            if start != -1:
+                j = start - 1
+                continue
+        break
+    return j
+
+def _previous_token(s, idx):
+    """Return (start_index, token_text) of the token ending at or before idx."""
+    j = _skip_ws_back(s, idx)
+    if j < 0:
+        return -1, ''
+    if s[j].isalnum() or s[j] in '_$':
+        end = j + 1
+        while j >= 0 and (s[j].isalnum() or s[j] in '_$'):
+            j -= 1
+        return j, s[j + 1:end]
+    return j, s[j]
+
+def _matching_open_brace(s, close_idx):
+    depth = 0
+    j = close_idx
+    while j >= 0:
+        c = s[j]
+        if c in ('"', "'"):
+            k = j - 1
+            while k >= 0:
+                if s[k] == c:
+                    backslashes = 0
+                    m = k - 1
+                    while m >= 0 and s[m] == '\\':
+                        backslashes += 1
+                        m -= 1
+                    if backslashes % 2 == 0:
+                        break
+                k -= 1
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '}':
+            depth += 1
+        elif c == '{':
+            depth -= 1
+            if depth == 0:
+                return j
+        j -= 1
+    return -1
+
+def _closing_brace_is_block(s, close_idx):
+    """True when '}' at close_idx ends a statement block, not an object literal."""
+    open_idx = _matching_open_brace(s, close_idx)
+    if open_idx < 0:
+        return False
+    j = _skip_ws_back(s, open_idx - 1)
+    if j < 0:
+        return True
+    c = s[j]
+    if c in ';{}':
+        return True
+    if c == ')':
+        # Covers if/while/for/switch/catch conditions, function declarations
+        # and class/object method bodies. An arrow function body is preceded
+        # by '=>', not directly by ')'.
+        return True
+    if c == '>':
+        # An arrow function body is an expression, not a statement block.
+        if j > 0 and s[j - 1] == '=':
+            return False
+    if c.isalnum() or c in '_$':
+        k, word = _previous_token(s, j)
+        if word in ('else', 'try', 'finally', 'do', 'static'):
+            return True
+        _, previous_word = _previous_token(s, k - 1)
+        if previous_word in ('class', 'interface', 'enum', 'namespace'):
+            return True
+        return False
     return False
 _REGEX_PREFIX_WORDS = {
     'return', 'typeof', 'case', 'delete', 'void', 'throw', 'in', 'of',
@@ -131,23 +219,17 @@ def _skip_template_expr(s, i):
     return i
 
 def _regex_allowed(s, i):
-    j = i - 1
-    while j >= 0:
-        if s[j] in ' \t':
-            j -= 1
-            continue
-        if s[j] == '/' and j > 0 and s[j - 1] == '*':
-            start = s.rfind('/*', 0, j - 1)
-            if start != -1:
-                j = start - 1
-                continue
-        break
-    if j < 0 or s[j] in _LINE_TERMINATORS or s[j] in _REGEX_PREFIX_CHARS:
-        return True
-    if s[j] == ')' and _closing_paren_is_control(s, j):
+    j = _skip_ws_back(s, i - 1)
+    if j < 0:
         return True
     if s[j] in '+-' and j > 0 and s[j - 1] == s[j]:
         return False
+    if s[j] in _REGEX_PREFIX_CHARS:
+        return True
+    if s[j] == ')' and _closing_paren_is_control(s, j):
+        return True
+    if s[j] == '}':
+        return _closing_brace_is_block(s, j)
     k = j
     while k >= 0 and (s[k].isalnum() or s[k] in '_$'):
         k -= 1

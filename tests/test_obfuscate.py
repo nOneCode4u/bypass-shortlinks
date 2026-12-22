@@ -213,6 +213,43 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+
+    def test_strip_logs_preserves_division_continuation_across_newline(self):
+        body = (
+            "let n = 1; console.log(n\n"
+            " / 2); globalThis.result = 2;\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result = 2;", out)
+        self.assertNotIn("console.log", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_regex_after_statement_block(self):
+        body = "if (true) {} /console.log(1)/.test('consoleXlog1');\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertEqual(out.count("void 0"), 0)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_comments_recognizes_regex_after_statement_block(self):
+        body = (
+            "if (true) {} /[/*]/.test('text');\n"
+            "var re = /a\\/b/g;\n"
+        )
+        out = obfuscate.strip_comments(body)
+        self.assertIn("/[/*]/", out)
+        self.assertIn("/a\\/b/g", out)
+
     def test_strip_logs_parenthesizes_replacement_before_optional_chain(self):
         body = "const value = console.log('x')?.missing.value;\n"
         out = obfuscate.strip_logs(body)
