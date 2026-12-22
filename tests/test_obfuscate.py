@@ -229,6 +229,42 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_preserves_division_after_function_expression(self):
+        body = "0; console.log(function() {} / 2); globalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result = 2;", out)
+        self.assertNotIn("console.log", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_handles_quoted_paren_in_control_condition(self):
+        body = 'if (")") /console.log(1)/.test("consoleXlog1");\n'
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_preserves_division_after_keyword_property(self):
+        body = "const config = {in: 8}; console.log(config.in / 2); globalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result = 2;", out)
+        self.assertNotIn("console.log", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
     def test_strip_logs_recognizes_regex_after_statement_block(self):
         body = "if (true) {} /console.log(1)/.test('consoleXlog1');\n"
         out = obfuscate.strip_logs(body)

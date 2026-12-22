@@ -46,12 +46,46 @@ def _line_end(s, i):
         i += 1
     return i
 
+def _skip_quoted_back(s, j):
+    """Index of the opening quote matching the closing quote at j, or -1."""
+    quote = s[j]
+    k = j - 1
+    while k >= 0:
+        if s[k] == quote:
+            backslashes = 0
+            m = k - 1
+            while m >= 0 and s[m] == '\\':
+                backslashes += 1
+                m -= 1
+            if backslashes % 2 == 0:
+                return k
+        k -= 1
+    return -1
+
 def _matching_open_paren(s, close_idx):
     """Index of the '(' matching the ')' at close_idx, or -1."""
     depth = 0
     j = close_idx
     while j >= 0:
         c = s[j]
+        if c in ('"', "'"):
+            k = _skip_quoted_back(s, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '`':
+            k = s.rfind('`', 0, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '/' and j > 0 and s[j - 1] == '*':
+            k = s.rfind('/*', 0, j - 1)
+            j = (k - 1) if k >= 0 else -1
+            continue
+        if c == '/' and j > 0 and s[j - 1] == '/':
+            k = max(s.rfind(ch, 0, j - 1) for ch in _LINE_TERMINATORS)
+            j = k if k >= 0 else -1
+            continue
         if c == ')':
             depth += 1
         elif c == '(':
@@ -138,8 +172,30 @@ def _closing_brace_is_block(s, close_idx):
         return True
     if c == ')':
         # Covers if/while/for/switch/catch conditions, function declarations
-        # and class/object method bodies. An arrow function body is preceded
-        # by '=>', not directly by ')'.
+        # and class/object method bodies. Function expressions end an
+        # expression, so a following '/' starts division, not a regex.
+        open_paren = _matching_open_paren(s, j)
+        if open_paren < 0:
+            return True
+        before_paren, word = _previous_token(s, open_paren - 1)
+        if word == 'function':
+            return False
+        if word not in ('if', 'while', 'for', 'with', 'switch', 'catch'):
+            before_name, name_word = _previous_token(s, open_paren - 1)
+            if name_word and name_word not in ('if', 'while', 'for', 'with', 'switch', 'catch'):
+                before_function, function_word = _previous_token(s, before_name)
+                if function_word == 'function':
+                    before_function_word = ''
+                    if before_function >= 0:
+                        _, before_function_word = _previous_token(s, before_function)
+                    if before_function_word == 'async' and before_function >= 0:
+                        # Check what precedes async in `x = async function f() {}`.
+                        # before_function is index before 'async'; find its start.
+                        j0 = before_function
+                        while j0 >= 0 and (s[j0].isalnum() or s[j0] in '_$'):
+                            j0 -= 1
+                        _, before_function_word = _previous_token(s, j0)
+                    return before_function_word in ('', ';', '{', '}')
         return True
     if c == '>':
         # An arrow function body is an expression, not a statement block.
@@ -233,7 +289,12 @@ def _regex_allowed(s, i):
     k = j
     while k >= 0 and (s[k].isalnum() or s[k] in '_$'):
         k -= 1
-    return s[k + 1:j + 1] in _REGEX_PREFIX_WORDS
+    if s[k + 1:j + 1] in _REGEX_PREFIX_WORDS:
+        p = _skip_ws_back(s, k)
+        if p >= 0 and s[p] == '.':
+            return False
+        return True
+    return False
 
 def _skip_regex(s, i):
     i += 1
