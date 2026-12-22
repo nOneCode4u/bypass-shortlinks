@@ -1,4 +1,4 @@
-Daily reference check — 2026-12-21 16:28 UTC
+Daily reference check — 2026-12-22 14:43 UTC
 ============================================================
 
   ★ CHANGED: gorhill/uBlock: first check → release 1.78.0 (2026-12-20)
@@ -18,7 +18,7 @@ Daily reference check — 2026-12-21 16:28 UTC
   ★ CHANGED: dessant/buster: first check → release v3.4.2 (2026-11-16)
   ★ CHANGED: NopeCHALLC/nopecha-extension: first check → release 0.6.1 (2026-06-11)
   ★ CHANGED: QIN2DIM/hcaptcha-challenger: first check → commit 28ee79b8 (2026-08-15)
-  ★ CHANGED: sarperavci/GoogleRecaptchaBypass: first check → commit 83b48efe (2026-10-22)
+  ★ CHANGED: sarperavci/GoogleRecaptchaBypass: first check → commit b44ea474 (2026-12-21)
   ★ CHANGED: Vinyzu/recognizer: first check → commit 8a002c45 (2026-03-29)
   ★ CHANGED: cloudflyer-project/cloudflyer-oss: first check → commit 2b372b14 (2025-07-06)
   ★ CHANGED: 2captcha/2captcha-cpp: first check → commit 7bec6ed2 (2026-10-15)
@@ -48,12 +48,12 @@ Daily reference check — 2026-12-21 16:28 UTC
   ★ CHANGED: greasyfork #431691 — Bypass All Shortlinks: first check → v96.8 (updated 2026-07-07)
   ✗ greasyfork #442019 — UploadHEaven: could not check
   ★ CHANGED: greasyfork #522735 — Bypass FREEdlink countdown: first check → v1.4.3 (updated 2025-09-03)
-  ✗ nOneCode4u/apk-distributor: could not check
+  ★ CHANGED: nOneCode4u/apk-distributor: first check → commit 493f8799 (2026-12-22)
   ★ CHANGED: rushiranpise/userscripts: first check → commit ec8e8c05 (2026-12-20)
   ★ CHANGED: rushiranpise/dl-site-scrubber: first check → commit 2991600e (2022-06-05)
-  ★ CHANGED: DandelionSprout/adfilt: first check → commit 6e29ea21 (2026-12-20)
+  ★ CHANGED: DandelionSprout/adfilt: first check → commit 1b03fe8d (2026-12-21)
   ★ CHANGED: everywall/ladder: first check → commit d8f8ce46 (2026-10-13)
   ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.1.6 (sha dff521cb)
 
 ============================================================
-Total: 50 changed, 3 unchanged.
+Total: 51 changed, 2 unchanged.
