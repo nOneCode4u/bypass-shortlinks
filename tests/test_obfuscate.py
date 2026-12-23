@@ -253,6 +253,39 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_keeps_division_after_keyword_named_method(self):
+        body = "const o = { if() { return 8; } }; globalThis.result = o.if() / 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("o.if() / 2;", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_comments_keeps_regex_operand_after_division(self):
+        body = "const n = 8 / /a\\/b/.source.length;\nglobalThis.result = n;\n"
+        out = obfuscate.strip_comments(body)
+        self.assertIn("/a\\/b/", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_does_not_add_asi_guard_after_control_condition(self):
+        body = "if (true)\nconsole.log('x');\nglobalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("if (true)\n(void 0);", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
     def test_strip_logs_preserves_division_after_keyword_property(self):
         body = "const config = {in: 8}; console.log(config.in / 2); globalThis.result = 2;\n"
         out = obfuscate.strip_logs(body)

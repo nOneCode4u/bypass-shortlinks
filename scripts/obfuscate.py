@@ -106,8 +106,11 @@ def _closing_paren_is_control(s, close_idx):
     open_idx = _matching_open_paren(s, close_idx)
     if open_idx < 0:
         return False
-    _, word = _previous_token(s, open_idx - 1)
-    return word in ('if', 'while', 'for', 'with')
+    start, word = _previous_token(s, open_idx - 1)
+    if word not in ('if', 'while', 'for', 'with'):
+        return False
+    before = _skip_ws_back(s, start - 1)
+    return before < 0 or s[before] != '.'
 
 def _skip_ws_back(s, j):
     """Skip ECMAScript whitespace, line breaks and block comments backwards."""
@@ -334,6 +337,13 @@ def _regex_allowed(s, i):
         return False
     if s[j] in _REGEX_PREFIX_CHARS:
         return True
+    if s[j] == '/':
+        # A slash that follows an expression is a division operator, so a
+        # regex literal can be its right-hand operand.
+        p = _skip_ws_back(s, j - 1)
+        if p < 0 or s[p].isalnum() or s[p] in '_$)]}"\'`':
+            return True
+        return False
     if s[j] == ')' and _closing_paren_is_control(s, j):
         return True
     if s[j] == '}':
@@ -456,6 +466,8 @@ def _needs_asi_guard(s, idx):
             saw_newline = True
         j -= 1
     if not saw_newline or j < 0:
+        return False
+    if s[j] == ')' and _closing_paren_is_control(s, j):
         return False
     return s[j] not in ';{}([,:=?&|+-*/%<>!~'
 
