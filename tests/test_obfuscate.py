@@ -434,6 +434,42 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_keeps_await_identifier_division_in_script(self):
+        body = "'use strict'; const await = 8; console.log(await / 2); globalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result = 2;", out)
+        self.assertNotIn("console.log", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_keeps_yield_identifier_division_in_script(self):
+        body = "const yield = 8; console.log(yield / 2); globalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result = 2;", out)
+        self.assertNotIn("console.log", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_regex_after_spread_operator(self):
+        body = "globalThis.result = [.../console.log(1)/.exec('consoleXlog1')][0];\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
     def test_top_level_statement_positions_skip_directive_prologue(self):
         body = "'custom';\n'use strict';\n" + "var a = 1;\n" * 45
         positions = obfuscate._top_level_statement_positions(body)

@@ -369,6 +369,9 @@ def _regex_allowed(s, i):
         return False
     if s[j] in _REGEX_PREFIX_CHARS:
         return True
+    if s[j] == '.' and j >= 2 and s[j - 1] == '.' and s[j - 2] == '.':
+        # A regex can be the operand of a spread: [.../re/.exec(text)].
+        return True
     if s[j] == '/':
         # A slash right after a regex literal's closing slash is division:
         # `/a/ / 2` must not treat the second slash as a regex opener.
@@ -399,8 +402,23 @@ def _regex_allowed(s, i):
         p = _skip_ws_back(s, k)
         if p >= 0 and s[p] == '.':
             return False
+        if word in ('await', 'yield') and not _contextual_regex_prefix(s, k, word):
+            return False
         return True
     return False
+
+def _contextual_regex_prefix(s, k, word):
+    """True when await/yield is an operator here, not an ordinary identifier.
+
+    await is an operator only in modules and async functions; yield only in
+    generators. In a plain script both can be identifiers (even under strict
+    mode for await), so a division after them must stay division.
+    """
+    if re.search(r'\b(?:const|let|var|function)\s+' + word + r'\b', s):
+        return False
+    if word == 'await':
+        return bool(re.search(r'\basync\b', s) or re.search(r'(?m)^\s*(?:import|export)\b', s))
+    return bool(re.search(r'function\s*\*|(?:^|[,{\n])\s*\*\s*[A-Za-z_$][\w$]*\s*\(', s))
 
 def _skip_regex(s, i):
     i += 1
