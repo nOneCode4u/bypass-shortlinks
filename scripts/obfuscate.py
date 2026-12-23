@@ -329,6 +329,38 @@ def _skip_template_expr(s, i):
         i += 1
     return i
 
+def _slash_closes_regex(s, j):
+    """True when the slash at j closes a regex literal rather than dividing.
+
+    Walks back over the regex body to its opening slash, which must itself be in
+    a regex-allowed position. If the slash at j is a terminator, a slash after
+    it is a division operator, not the start of another regex.
+    """
+    i = j - 1
+    if i < 0 or s[i] in _LINE_TERMINATORS:
+        return False
+    in_class = False
+    while i >= 0:
+        c = s[i]
+        if c in _LINE_TERMINATORS:
+            return False
+        if c == '\\':
+            i -= 2
+            continue
+        if c == ']':
+            in_class = True
+            i -= 1
+            continue
+        if c == '[' and in_class:
+            in_class = False
+            i -= 1
+            continue
+        if c == '/' and not in_class:
+            return _regex_allowed(s, i)
+        i -= 1
+    return False
+
+
 def _regex_allowed(s, i):
     j = _skip_ws_back(s, i - 1)
     if j < 0:
@@ -338,6 +370,10 @@ def _regex_allowed(s, i):
     if s[j] in _REGEX_PREFIX_CHARS:
         return True
     if s[j] == '/':
+        # A slash right after a regex literal's closing slash is division:
+        # `/a/ / 2` must not treat the second slash as a regex opener.
+        if _slash_closes_regex(s, j):
+            return False
         # A slash that follows an expression is a division operator, so a
         # regex literal can be its right-hand operand.
         p = _skip_ws_back(s, j - 1)
@@ -686,6 +722,51 @@ def _next_word(s, i):
     return s[i:j]
 
 
+def _skip_ws_and_comments(s, i):
+    n = len(s)
+    while i < n:
+        if s[i] in ' \t\r\n\v\f\u2028\u2029':
+            i += 1
+            continue
+        if s[i] == '/' and i + 1 < n and s[i + 1] == '/':
+            j = _line_end(s, i)
+            i = n if j == -1 else j + 1
+            continue
+        if s[i] == '/' and i + 1 < n and s[i + 1] == '*':
+            j = s.find('*/', i + 2)
+            i = n if j == -1 else j + 2
+            continue
+        break
+    return i
+
+
+def _directive_prologue_end(body):
+    """Index just after the last directive (leading string-literal statement).
+
+    Statements may only be injected after the whole directive prologue; inserting
+    one between directives ends the prologue early and can disable 'use strict'.
+    """
+    i = 0
+    n = len(body)
+    end = 0
+    while True:
+        j = _skip_ws_and_comments(body, i)
+        if j >= n or body[j] not in ('"', "'"):
+            break
+        k = _skip_string(body, j, body[j])
+        m = _skip_ws_and_comments(body, k)
+        if m < n and body[m] == ';':
+            end = m + 1
+            i = m + 1
+            continue
+        if m >= n or any(ch in _LINE_TERMINATORS for ch in body[k:m]):
+            end = k
+            i = k
+            continue
+        break
+    return end
+
+
 def _top_level_statement_positions(body):
     positions = []
     i = 0
@@ -731,7 +812,8 @@ def _top_level_statement_positions(body):
     end = len(body.rstrip())
     if not positions or positions[-1] < end:
         positions.append(end)
-    return positions
+    prologue_end = _directive_prologue_end(body)
+    return [pos for pos in positions if pos >= prologue_end]
 
 
 def inject_dead_code(body):

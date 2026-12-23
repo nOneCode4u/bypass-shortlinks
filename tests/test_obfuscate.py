@@ -423,5 +423,33 @@ class ObfuscateTests(unittest.TestCase):
                 self.assertEqual(result[0], 0, result[1])
 
 
+    def test_strip_logs_preserves_division_after_regex_literal(self):
+        body = "0; console.log(/a/ / 2); globalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result = 2", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_top_level_statement_positions_skip_directive_prologue(self):
+        body = "'custom';\n'use strict';\n" + "var a = 1;\n" * 45
+        positions = obfuscate._top_level_statement_positions(body)
+        after_prologue = body.index("'use strict';") + len("'use strict';")
+        self.assertTrue(positions)
+        for pos in positions:
+            self.assertGreaterEqual(pos, after_prologue, pos)
+
+    def test_top_level_statement_positions_skip_semicolonless_directive(self):
+        body = "'custom'\n'use strict'\n" + "var a = 1;\n" * 45
+        positions = obfuscate._top_level_statement_positions(body)
+        after_prologue = body.index("'use strict'") + len("'use strict'")
+        self.assertTrue(positions)
+        for pos in positions:
+            self.assertGreaterEqual(pos, after_prologue, pos)
+
+
 if __name__ == "__main__":
     unittest.main()
