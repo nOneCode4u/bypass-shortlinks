@@ -418,6 +418,13 @@ def _regex_allowed(s, i):
         if word in ('await', 'yield') and not _contextual_regex_prefix(s, k, word):
             return False
         return True
+    if word in ('break', 'continue', 'debugger'):
+        # A line break after these statements inserts a semicolon (ASI), so a
+        # slash on the next line starts a regex statement, not a division.
+        p = _skip_ws_back(s, k)
+        if p >= 0 and s[p] == '.':
+            return False
+        return any(ch in _LINE_TERMINATORS for ch in s[j + 1:i])
     return False
 
 def _function_header_kind(s, open_idx):
@@ -428,7 +435,7 @@ def _function_header_kind(s, open_idx):
     j = _skip_ws_back(s, open_idx - 1)
     if j < 0:
         return None
-    # Arrow function body: (...) => { or x => {
+    # Arrow function body: (...) => {, x => { or async x => {
     if s[j] == '>' and j > 0 and s[j - 1] == '=':
         p = _skip_ws_back(s, j - 2)
         if p >= 0 and s[p] == ')':
@@ -438,6 +445,16 @@ def _function_header_kind(s, open_idx):
                 _, word = _previous_token(s, before)
                 if word == 'async':
                     return 'async'
+        elif p >= 0:
+            # A single unparenthesized parameter: async x => { ... }
+            start, param = _previous_token(s, p)
+            if param:
+                before = _skip_ws_back(s, start)
+                if before >= 0:
+                    _, word = _previous_token(s, before)
+                    if word == 'async' and not any(
+                            ch in _LINE_TERMINATORS for ch in s[before + 1:start + 1]):
+                        return 'async'
         return 'sync'
     if s[j] == ')':
         op = _matching_open_paren(s, j)
@@ -519,7 +536,7 @@ def _contextual_regex_prefix(s, k, word):
     """
     kind = _enclosing_function_kind(s, k)
     if word == 'await':
-        if kind == 'async':
+        if kind in ('async', 'async_generator'):
             return True
         if kind is None:
             if re.search(r'(?m)^\s*(?:import|export)\b', s):

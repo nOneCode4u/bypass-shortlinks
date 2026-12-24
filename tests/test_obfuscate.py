@@ -509,6 +509,52 @@ class ObfuscateTests(unittest.TestCase):
         same_line = "const g = () => {} / 2"
         self.assertFalse(obfuscate._regex_allowed(same_line, same_line.index("/")))
 
+    def test_strip_logs_recognizes_regex_after_semicolonless_break_continue_debugger(self):
+        for statement in ('break', 'continue', 'debugger'):
+            body = (
+                "for (let i = 0; i < 1; i++) { if (false) " + statement + "\n"
+                "/console.log(1)/.test('consoleXlog1') && (globalThis.result = 2); }\n"
+            )
+            out = obfuscate.strip_logs(body)
+            self.assertIn("/console.log(1)/", out, statement)
+            self.assertNotIn("(void 0)", out, statement)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "sample.js"
+                path.write_text(out, encoding="utf-8")
+                result = node_check(path)
+                if result is not None:
+                    self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_await_regex_in_unparenthesized_async_arrow(self):
+        body = (
+            "const f = async x => { globalThis.result = "
+            "await /console.log(1)/.test('consoleXlog1'); }; f();\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_await_regex_in_async_generator(self):
+        body = (
+            "async function* g(){globalThis.result = "
+            "await /console.log(1)/.test('consoleXlog1');} g().next();\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
     def test_strip_logs_skips_html_open_comment_lines(self):
         body = "<!-- console.log(\nglobalThis.result = 2;\n"
         self.assertEqual(obfuscate.strip_logs(body), body)
