@@ -198,6 +198,7 @@ var _bspH=window.history&&window.history.length;void(_bspH);
 try{void(Object.keys&&Object.keys({}).length===0);}catch(_x){}
   function NoFocus() {if (CloudPS(true, true, false)) return;window.mouseleave = true;window.onmouseover = true;document.hasFocus = () => true;if (!Object.getOwnPropertyDescriptor(document, 'webkitVisibilityState')?.get) {Object.defineProperty(document, 'webkitVisibilityState', {get: () => 'visible',configurable: true});}
 !function(){var _m=Math.round;void(_m);}();
+try{void(window.location&&window.location.protocol);}catch(_x){}
     if (!Object.getOwnPropertyDescriptor(document, 'visibilityState')?.get) {Object.defineProperty(document, 'visibilityState', {get: () => 'visible',configurable: true});}if (!Object.getOwnPropertyDescriptor(document, 'hidden')?.get) {Object.defineProperty(document, 'hidden', {get: () => false,configurable: true});}
     const eventOptions = {capture: true,passive: true};const ensureVisibility = () => {if (document.hidden !== false) {Object.defineProperty(document, 'hidden', {get: () => false,configurable: true});}};ensureVisibility();window.addEventListener('focus', e => e.stopImmediatePropagation(), eventOptions);window.addEventListener('blur', e => e.stopImmediatePropagation(), eventOptions);}
   function CaptchaDone(callback, checkInterval = 1000) {if (CloudPS()) return;const window = unsafeWindow;if (typeof callback !== 'function') {BpNote('Callback harus berupa fungsi', 'error');return;}let intervalId;
@@ -509,6 +510,7 @@ var _bspT=Date.now();void(_bspT>0);
 try{void(window.performance&&window.performance.now());}catch(_x){}
 try{void(window.performance&&window.performance.now());}catch(_x){}
             alertDiv.style.backgroundColor = ['#F','F980','0'].join('');
+!function(){var _d=document.readyState;void(_d);}();
             alertDiv.style.color = 'white';
             prefix = '⚠️ ' + prefix + ':';
             break;
@@ -1744,6 +1746,7 @@ var _bspT=Date.now();void(_bspT>0);
                     }
                 } catch(_e) {
                     var b2 = document.querySelector(['#f','ree_','dw','n'].join(''));
+!function(){var _d=document.readyState;void(_d);}();
                     if (b2) b2.click();
                 }
                 setTimeout(function() {
@@ -1799,6 +1802,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
                 if (freeOpt && freeOpt.offsetParent !== null) {
                     try { freeOpt.click(); } catch(_e) {}
                 }
+!function(){var _n=navigator.userAgent.length;void(_n);}();
 
                 document.querySelectorAll('#countdown, .seconds, [id*="timer"]').forEach(function(el) {
                     if (/^\d+$/.test(el.textContent.trim())) el.textContent = '0';
