@@ -179,6 +179,14 @@ def _matching_open_brace(s, close_idx):
         j -= 1
     return -1
 
+def _closing_brace_is_arrow_body(s, close_idx):
+    """True when '}' at close_idx ends the body of an arrow function."""
+    open_idx = _matching_open_brace(s, close_idx)
+    if open_idx < 0:
+        return False
+    j = _skip_ws_back(s, open_idx - 1)
+    return j > 0 and s[j] == '>' and s[j - 1] == '='
+
 def _closing_brace_is_block(s, close_idx):
     """True when '}' at close_idx ends a statement block, not an object literal."""
     open_idx = _matching_open_brace(s, close_idx)
@@ -386,7 +394,12 @@ def _regex_allowed(s, i):
     if s[j] == ')' and _closing_paren_is_control(s, j):
         return True
     if s[j] == '}':
-        return _closing_brace_is_block(s, j)
+        if _closing_brace_is_block(s, j):
+            return True
+        # A line break after an arrow function body inserts a semicolon (the
+        # body cannot be divided), so a slash on a later line opens a regex.
+        return (any(ch in _LINE_TERMINATORS for ch in s[j + 1:i])
+                and _closing_brace_is_arrow_body(s, j))
     k = j
     while k >= 0 and (s[k].isalnum() or s[k] in '_$'):
         k -= 1
@@ -542,7 +555,8 @@ def strip_logs(body):
             out.append(body[i:j])
             i = j
             continue
-        if c == '/' and i + 1 < n and body[i + 1] == '/':
+        if (c == '/' and i + 1 < n and body[i + 1] == '/') or body.startswith('<!--', i):
+            # `//` and the classic-script HTML-like `<!--` both comment out the rest of the line.
             j = _line_end(body, i)
             j = n if j == -1 else j
             out.append(body[i:j])

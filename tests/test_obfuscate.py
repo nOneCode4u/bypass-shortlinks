@@ -486,6 +486,23 @@ class ObfuscateTests(unittest.TestCase):
         for pos in positions:
             self.assertGreaterEqual(pos, after_prologue, pos)
 
+    def test_regex_statement_after_semicolonless_arrow_body_is_a_regex(self):
+        # A line break after an arrow function body inserts a semicolon, so the
+        # slash starts a regex literal, not a division.
+        body = "const f = () => {}\n/console.log(1)/.test('consoleXlog1') && (globalThis.result = 2);\n"
+        self.assertEqual(obfuscate.strip_logs(body), body)
+        self.assertTrue(obfuscate._regex_allowed(body, body.index("/console")))
+        # Same line stays division: an arrow body cannot be divided, but the
+        # slash is not a statement start.
+        same_line = "const g = () => {} / 2"
+        self.assertFalse(obfuscate._regex_allowed(same_line, same_line.index("/")))
+
+    def test_strip_logs_skips_html_open_comment_lines(self):
+        body = "<!-- console.log(\nglobalThis.result = 2;\n"
+        self.assertEqual(obfuscate.strip_logs(body), body)
+        mid = "var a = 1; <!-- console.log(x\nvar b = 2;\n"
+        self.assertEqual(obfuscate.strip_logs(mid), mid)
+
 
 if __name__ == "__main__":
     unittest.main()
