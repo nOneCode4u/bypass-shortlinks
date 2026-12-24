@@ -555,6 +555,44 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_preserves_asi_boundary_after_expression_ending_braces(self):
+        for body in (
+            "const obj = {}\nconsole.log('x'); globalThis.result = 2;\n",
+            "const fn = function() {}\nconsole.log('x'); globalThis.result = 2;\n",
+            "const Cls = class {}\nconsole.log('x'); globalThis.result = 2;\n",
+        ):
+            out = obfuscate.strip_logs(body)
+            self.assertIn("\n;(void 0);", out, body)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "sample.js"
+                path.write_text(out, encoding="utf-8")
+                result = node_check(path)
+                if result is not None:
+                    self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_regex_after_class_heritage_clause(self):
+        body = (
+            "class X extends Object {} "
+            "/console.log(1)/.test('consoleXlog1') && (globalThis.result = 2);\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+        self.assertTrue(obfuscate._regex_allowed(body, body.index("/console")))
+
+    def test_strip_logs_recognizes_await_regex_in_concise_async_arrow(self):
+        body = "const f = async () => await /console.log(1)/.test('consoleXlog1');\n"
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+
+    def test_strip_logs_recognizes_yield_regex_in_generator_headers(self):
+        for body in (
+            "function*g(){ yield /console.log(1)/.test('consoleXlog1'); } g().next();\n",
+            "const o = { *g(){ yield /console.log(1)/.test('consoleXlog1'); } };\n",
+            "async function*g(){ yield /console.log(1)/.test('consoleXlog1'); } g().next();\n",
+        ):
+            out = obfuscate.strip_logs(body)
+            self.assertEqual(out, body)
+
     def test_strip_logs_skips_html_open_comment_lines(self):
         body = "<!-- console.log(\nglobalThis.result = 2;\n"
         self.assertEqual(obfuscate.strip_logs(body), body)

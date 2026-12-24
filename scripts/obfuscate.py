@@ -237,6 +237,22 @@ def _closing_brace_is_block(s, close_idx):
         if previous_word in ('class', 'interface', 'enum', 'namespace'):
             _, prefix = _previous_token(s, before_keyword - 1)
             return prefix in ('', ';', '{', '}', 'export', 'default')
+        if previous_word in ('extends', '.'):
+            cursor = before_keyword if previous_word == 'extends' else before_keyword - 1
+            while cursor >= 0:
+                prev_idx, token = _previous_token(s, cursor)
+                if token == 'class':
+                    _, prefix = _previous_token(s, prev_idx - 1)
+                    return prefix in ('', ';', '{', '}', 'export', 'default')
+                if not token:
+                    return False
+                if token in ('extends', '.'):
+                    cursor = prev_idx - 1
+                    continue
+                if token[0].isalnum() or token[0] in '_$':
+                    cursor = prev_idx
+                    continue
+                return False
         return False
     return False
 _REGEX_PREFIX_WORDS = {
@@ -466,7 +482,7 @@ def _function_header_kind(s, open_idx):
         # Function declaration/expression: [async] function [*] [name] (...
         name_start, name = before_op, word
         if name and name not in ('function', '*'):
-            before_name, prev = _previous_token(s, before_op - 1)
+            before_name, prev = _previous_token(s, before_op)
         else:
             before_name, prev = before_op, word
         is_async = False
@@ -497,9 +513,32 @@ def _function_header_kind(s, open_idx):
     return None
 
 
+def _arrow_header_kind(s, eq_idx):
+    """Return async or sync for the arrow whose '=>' starts at eq_idx."""
+    p = _skip_ws_back(s, eq_idx - 1)
+    if p >= 0 and s[p] == ')':
+        op = _matching_open_paren(s, p)
+        before = _skip_ws_back(s, op - 1) if op >= 0 else -1
+        if before >= 0:
+            _, word = _previous_token(s, before)
+            if word == 'async':
+                return 'async'
+    elif p >= 0:
+        start, param = _previous_token(s, p)
+        if param:
+            before = _skip_ws_back(s, start)
+            if before >= 0:
+                _, word = _previous_token(s, before)
+                if word == 'async' and not any(
+                        ch in _LINE_TERMINATORS for ch in s[before + 1:start + 1]):
+                    return 'async'
+    return 'sync'
+
+
 def _enclosing_function_kind(s, idx):
     """Nearest enclosing function kind at idx, or None at top level."""
     j = idx - 1
+    skip_arrow_header = False
     while j >= 0:
         c = s[j]
         if c in ('"', "'"):
@@ -512,9 +551,21 @@ def _enclosing_function_kind(s, idx):
             if k >= 0:
                 j = k - 1
                 continue
+        if c == '>':
+            if j > 0 and s[j - 1] == '=':
+                if skip_arrow_header:
+                    skip_arrow_header = False
+                else:
+                    return _arrow_header_kind(s, j - 1)
+                j -= 2
+                continue
+            j -= 1
+            continue
         if c == '}':
             k = _matching_open_brace(s, j)
             if k >= 0:
+                if _closing_brace_is_arrow_body(s, j):
+                    skip_arrow_header = True
                 j = k - 1
                 continue
         if c == '{':
@@ -649,6 +700,11 @@ def _needs_asi_guard(s, idx):
         return False
     if s[j] == ')' and _closing_paren_is_control(s, j):
         return False
+    if s[j] == '}':
+        # A statement block ends itself, but a closing brace that ends an
+        # expression (object/class/function initializer or arrow body) needs
+        # the guard so the next line cannot be called as one.
+        return not _closing_brace_is_block(s, j)
     return s[j] not in ';{}([,:=?&|+-*/%<>!~'
 
 
