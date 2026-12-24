@@ -593,6 +593,48 @@ class ObfuscateTests(unittest.TestCase):
             out = obfuscate.strip_logs(body)
             self.assertEqual(out, body)
 
+    def test_strip_logs_keeps_division_after_regex_with_escaped_slash(self):
+        body = "0; console.log(/a\\/b/ / 2); globalThis.result = 2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertNotIn("console.log", out)
+        self.assertIn("globalThis.result = 2;", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_bounds_concise_arrow_context_to_its_body(self):
+        body = (
+            "async function f(){const noop = () => 0; globalThis.result = "
+            "await /console.log(1)/.test('consoleXlog1');} f();\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_await_regex_in_computed_async_method(self):
+        body = (
+            "const o = { async ['m'](){globalThis.result = "
+            "await /console.log(1)/.test('consoleXlog1');}}; o.m();\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
     def test_strip_logs_skips_html_open_comment_lines(self):
         body = "<!-- console.log(\nglobalThis.result = 2;\n"
         self.assertEqual(obfuscate.strip_logs(body), body)

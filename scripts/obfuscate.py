@@ -101,6 +101,39 @@ def _matching_open_paren(s, close_idx):
         j -= 1
     return -1
 
+def _matching_open_bracket(s, close_idx):
+    """Index of the '[' matching the ']' at close_idx, or -1."""
+    depth = 0
+    j = close_idx
+    while j >= 0:
+        c = s[j]
+        if c in ('"', "'"):
+            k = _skip_quoted_back(s, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '`':
+            k = s.rfind('`', 0, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '/' and j > 0 and s[j - 1] == '*':
+            k = s.rfind('/*', 0, j - 1)
+            j = (k - 1) if k >= 0 else -1
+            continue
+        if c == '/' and j > 0 and s[j - 1] == '/':
+            k = max(s.rfind(ch, 0, j - 1) for ch in _LINE_TERMINATORS)
+            j = k if k >= 0 else -1
+            continue
+        if c == ']':
+            depth += 1
+        elif c == '[':
+            depth -= 1
+            if depth == 0:
+                return j
+        j -= 1
+    return -1
+
 def _closing_paren_is_control(s, close_idx):
     """True when the matching '(' belongs to if/while/for/with (...)."""
     open_idx = _matching_open_paren(s, close_idx)
@@ -368,19 +401,21 @@ def _slash_closes_regex(s, j):
         c = s[i]
         if c in _LINE_TERMINATORS:
             return False
-        if c == '\\':
-            i -= 2
-            continue
-        if c == ']':
-            in_class = True
-            i -= 1
-            continue
-        if c == '[' and in_class:
-            in_class = False
-            i -= 1
-            continue
-        if c == '/' and not in_class:
-            return _regex_allowed(s, i)
+        if c in '/[]':
+            backslashes = 0
+            m = i - 1
+            while m >= 0 and s[m] == '\\':
+                backslashes += 1
+                m -= 1
+            if backslashes % 2 == 1:
+                i -= 1
+                continue
+            if c == ']':
+                in_class = True
+            elif c == '[' and in_class:
+                in_class = False
+            elif c == '/' and not in_class:
+                return _regex_allowed(s, i)
         i -= 1
     return False
 
@@ -479,6 +514,17 @@ def _function_header_kind(s, open_idx):
         before_op, word = _previous_token(s, op - 1)
         if word in ('if', 'while', 'for', 'with', 'switch', 'catch'):
             return None
+        # Computed method name: [async] [*] [expr](...)
+        if word == ']':
+            open_bracket = _matching_open_bracket(s, before_op)
+            if open_bracket >= 0:
+                before_mod, mod = _previous_token(s, open_bracket - 1)
+                if mod == '*':
+                    _, prefix = _previous_token(s, before_mod - 1)
+                    return 'async_generator' if prefix == 'async' else 'generator'
+                if mod == 'async':
+                    return 'async'
+                return 'sync'
         # Function declaration/expression: [async] function [*] [name] (...
         name_start, name = before_op, word
         if name and name not in ('function', '*'):
@@ -535,6 +581,57 @@ def _arrow_header_kind(s, eq_idx):
     return 'sync'
 
 
+def _concise_arrow_body_reaches(s, eq_idx, idx):
+    """True when the concise arrow body starting after '=>' includes idx."""
+    i = eq_idx + 2
+    depth = 0
+    last_sig = ''
+    while i < idx:
+        c = s[i]
+        if c in _LINE_TERMINATORS:
+            if depth == 0 and last_sig and (
+                    last_sig.isalnum() or last_sig in '_$)]}`"\''):
+                k = i + 1
+                while k < idx and (s[k] in _JS_WHITESPACE or s[k] in _LINE_TERMINATORS):
+                    k += 1
+                if k < idx:
+                    return False
+            i += 1
+            continue
+        if c in ('"', "'"):
+            i = _skip_string(s, i, c)
+            last_sig = c
+            continue
+        if c == '`':
+            i = _skip_template(s, i)
+            last_sig = '`'
+            continue
+        if c == '/' and i + 1 < len(s) and s[i + 1] == '/':
+            j = _line_end(s, i)
+            i = len(s) if j == -1 else j
+            continue
+        if c == '/' and i + 1 < len(s) and s[i + 1] == '*':
+            j = s.find('*/', i + 2)
+            i = len(s) if j == -1 else j + 2
+            continue
+        if c == '/' and _regex_allowed(s, i):
+            i = _skip_regex(s, i)
+            last_sig = '/'
+            continue
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            if depth == 0:
+                return False
+            depth -= 1
+        elif c in ';,' and depth == 0:
+            return False
+        if not c.isspace():
+            last_sig = c
+        i += 1
+    return True
+
+
 def _enclosing_function_kind(s, idx):
     """Nearest enclosing function kind at idx, or None at top level."""
     j = idx - 1
@@ -555,7 +652,7 @@ def _enclosing_function_kind(s, idx):
             if j > 0 and s[j - 1] == '=':
                 if skip_arrow_header:
                     skip_arrow_header = False
-                else:
+                elif _concise_arrow_body_reaches(s, j - 1, idx):
                     return _arrow_header_kind(s, j - 1)
                 j -= 2
                 continue
