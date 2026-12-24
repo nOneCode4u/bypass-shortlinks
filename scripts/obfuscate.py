@@ -420,18 +420,114 @@ def _regex_allowed(s, i):
         return True
     return False
 
-def _contextual_regex_prefix(s, k, word):
-    """True when await/yield is an operator here, not an ordinary identifier.
+def _function_header_kind(s, open_idx):
+    """Return async/generator/sync for the function whose '{' is at open_idx.
 
-    await is an operator only in modules and async functions; yield only in
-    generators. In a plain script both can be identifiers (even under strict
-    mode for await), so a division after them must stay division.
+    Return None when the brace starts a plain block (if/for/try/object/class).
     """
-    if re.search(r'\b(?:const|let|var|function)\s+' + word + r'\b', s):
-        return False
+    j = _skip_ws_back(s, open_idx - 1)
+    if j < 0:
+        return None
+    # Arrow function body: (...) => { or x => {
+    if s[j] == '>' and j > 0 and s[j - 1] == '=':
+        p = _skip_ws_back(s, j - 2)
+        if p >= 0 and s[p] == ')':
+            op = _matching_open_paren(s, p)
+            before = _skip_ws_back(s, op - 1) if op >= 0 else -1
+            if before >= 0:
+                _, word = _previous_token(s, before)
+                if word == 'async':
+                    return 'async'
+        return 'sync'
+    if s[j] == ')':
+        op = _matching_open_paren(s, j)
+        if op < 0:
+            return None
+        before_op, word = _previous_token(s, op - 1)
+        if word in ('if', 'while', 'for', 'with', 'switch', 'catch'):
+            return None
+        # Function declaration/expression: [async] function [*] [name] (...
+        name_start, name = before_op, word
+        if name and name not in ('function', '*'):
+            before_name, prev = _previous_token(s, before_op - 1)
+        else:
+            before_name, prev = before_op, word
+        is_async = False
+        is_gen = (prev == '*') or (name == '*')
+        scan_idx = before_name
+        if prev == '*':
+            scan_idx, prev2 = _previous_token(s, before_name - 1)
+            if prev2 == 'function':
+                scan_idx, prev3 = _previous_token(s, scan_idx - 1)
+                is_async = (prev3 == 'async')
+                return 'async_generator' if is_async else 'generator'
+        if prev == 'function':
+            scan_idx2, prev2 = _previous_token(s, before_name - 1)
+            is_async = (prev2 == 'async')
+            return ('async_generator' if is_async else 'generator') if is_gen else ('async' if is_async else 'sync')
+        # Method: [async] [*] name(...
+        if is_gen:
+            prev_idx, prev_word = _previous_token(s, before_name - 1)
+            is_async = (prev_word == 'async')
+            return 'async_generator' if is_async else 'generator'
+        if prev == 'async':
+            return 'async'
+        # Any other ')' before '{' (e.g. foo() {) is a method, or a block
+        # after a call in an expression; treat a plain method as sync.
+        if name and name not in ('else', 'try', 'finally', 'do'):
+            return 'sync'
+        return None
+    return None
+
+
+def _enclosing_function_kind(s, idx):
+    """Nearest enclosing function kind at idx, or None at top level."""
+    j = idx - 1
+    while j >= 0:
+        c = s[j]
+        if c in ('"', "'"):
+            k = _skip_quoted_back(s, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '`':
+            k = s.rfind('`', 0, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '}':
+            k = _matching_open_brace(s, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '{':
+            kind = _function_header_kind(s, j)
+            if kind:
+                return kind
+            j -= 1
+            continue
+        j -= 1
+    return None
+
+
+def _contextual_regex_prefix(s, k, word):
+    """True when await/yield is an operator at this use site.
+
+    await is an operator inside async functions and at module top level; yield
+    inside generators. A declaration elsewhere in the file does not turn an
+    operator inside a nested function into an identifier.
+    """
+    kind = _enclosing_function_kind(s, k)
     if word == 'await':
-        return bool(re.search(r'\basync\b', s) or re.search(r'(?m)^\s*(?:import|export)\b', s))
-    return bool(re.search(r'function\s*\*|(?:^|[,{\n])\s*\*\s*[A-Za-z_$][\w$]*\s*\(', s))
+        if kind == 'async':
+            return True
+        if kind is None:
+            if re.search(r'(?m)^\s*(?:import|export)\b', s):
+                return True
+        return False
+    if kind in ('generator', 'async_generator'):
+        return True
+    return False
 
 def _skip_regex(s, i):
     i += 1

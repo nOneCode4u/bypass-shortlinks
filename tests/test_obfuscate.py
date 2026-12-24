@@ -458,6 +458,18 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_ignores_outer_await_binding_inside_async_function(self):
+        body = "const await = 8; async function f(){globalThis.result = await /console.log(1)/.test('consoleXlog1');} f();\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+
+    def test_strip_logs_ignores_outer_yield_binding_inside_generator(self):
+        body = "const yield = 8; function* g(){globalThis.result = yield /console.log(1)/.test('consoleXlog1');} g();\n"
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+
     def test_strip_logs_recognizes_regex_after_spread_operator(self):
         body = "globalThis.result = [.../console.log(1)/.exec('consoleXlog1')][0];\n"
         out = obfuscate.strip_logs(body)
