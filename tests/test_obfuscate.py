@@ -690,6 +690,44 @@ class ObfuscateTests(unittest.TestCase):
         out = obfuscate.strip_logs(body)
         self.assertEqual(out, body)
 
+    def test_strip_logs_preserves_division_after_generator_function_expression(self):
+        body = "0; console.log(function*g(){} / 2); globalThis.result=2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertNotIn("console.log", out)
+        self.assertIn("globalThis.result=2;", out)
+        self.assertEqual(out.count("(void 0)"), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_await_regex_in_for_await_loop(self):
+        body = (
+            "async function f(){ for await (const x of xs) { globalThis.result = "
+            "await /console.log(1)/.test('consoleXlog1'); } } f();\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_keeps_member_console_call_with_whitespace(self):
+        body = "globalThis . console.log('x'); globalThis.result=2;\n"
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
     def test_strip_logs_skips_html_open_comment_lines(self):
         body = "<!-- console.log(\nglobalThis.result = 2;\n"
         self.assertEqual(obfuscate.strip_logs(body), body)

@@ -247,6 +247,10 @@ def _closing_brace_is_block(s, close_idx):
             before_name, name_word = _previous_token(s, open_paren - 1)
             if name_word and name_word not in ('if', 'while', 'for', 'with', 'switch', 'catch'):
                 before_function, function_word = _previous_token(s, before_name)
+                if function_word == '*':
+                    before_star, star_word = _previous_token(s, before_function - 1)
+                    if star_word == 'function':
+                        before_function, function_word = before_star, star_word
                 if function_word == 'function':
                     before_function_word = ''
                     if before_function >= 0:
@@ -514,6 +518,9 @@ def _function_header_kind(s, open_idx):
         if op < 0:
             return None
         before_op, word = _previous_token(s, op - 1)
+        if word == 'await' and _previous_token(s, before_op)[1] == 'for':
+            # `for await (...)` loop body is a control block, not a function.
+            return None
         if word in ('if', 'while', 'for', 'with', 'switch', 'catch'):
             # A keyword may also be a method name, e.g. `async if() {}` or
             # `*while() {}`. Only a bare keyword is a control header.
@@ -871,12 +878,14 @@ def strip_logs(body):
             continue
         prev = body[i - 1] if i else ''
         boundary = not (prev.isalnum() or prev in '_$')
+        prev_sig_idx = _skip_ws_back(body, i - 1)
+        prev_sig = body[prev_sig_idx] if prev_sig_idx >= 0 else ''
         matched = None
-        if boundary and prev != '.' and body.startswith('console', i):
+        if boundary and prev_sig != '.' and body.startswith('console', i):
             m = re.match(r'console\s*\.\s*(?:log|warn|error|info)\s*\(', body[i:])
             if m:
                 matched = _match_paren(body, i + m.end() - 1)
-        elif (boundary and prev != '.') and body.startswith('_log', i):
+        elif (boundary and prev_sig != '.') and body.startswith('_log', i):
             m = re.match(r'_log\s*\(', body[i:])
             if m and not re.search(r'function\s+$', body[max(0, i - 20):i]):
                 end = _match_paren(body, i + m.end() - 1)
