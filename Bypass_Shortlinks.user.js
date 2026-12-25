@@ -177,7 +177,7 @@
     DomainMode: {label: 'Bypass Only Known Shorteners',type: 'checkbox',fontColor: "#FF0000",default: false,column: 'right&bottom'}}});
 
   if (typeof cfg !== 'undefined' && cfg && cfg.get && cfg.get('DomainMode')) {
-      var __knownDomains = [['goc','mo','d.','co','m'].join(''), 'api.gplinks.com', ['rfa','uce','t.','com'].join(''), 'maloma3arbi.blogspot.com', ['fi','na','nce','nuz.','com'].join(''), '(inshort|youlinks|adrinolinks).in|(linkcents|nitro-link).com|clk.sh', ['thep','ra','ga','tis','hi','lcla','sse','s.c','om'].join(''), '(cryptowidgets|melodyspot|carsmania|cookinguide|tvseriescentral|cinemascene|hobbymania|plantsguide|furtnitureplanet|petsguide|gputrends|gamestopia|ountriesguide|carstopia|makeupguide|gadgetbuzz|coinsvalue|coinstrend|coinsrise|webfreetools|wanderjourney|languagefluency|giftmagic|bitwidgets|virtuous-tech|retrocove|vaultfind|geotides|renovatehub|playallgames|countriesguide).net|(freeoseocheck|insurancexguide|funplayarcade|origamiarthub|fitbodygenius|illustrationmaster|selfcareinsights|constructorspro|ecofriendlyz|virtualrealitieshub|wiki-topia|techiephone|brewmasterly|teknoasian|lifeprovy|chownest|mythnest|homesteadfeast|gizmoera|tastywhiz|speakzyo).com|(bubblix|dailytech-news).eu|(biit|carfocus).site|coinscap.info|insurancegold.in|wii.si', '(on-scroll|diudemy|maqal360).com', 'headlinerpost.com|posterify.net', '(cryptowidgets|melodyspot|carsmania|cookinguide|tvseriescentral|cinemascene|hobbymania|plantsguide|furtnitureplanet|petsguide|gputrends|gamestopia|ountriesguide|carstopia|makeupguide|gadgetbuzz|coinsvalue|coinstrend|coinsrise|webfreetools|wanderjourney|languagefluency|giftmagic|bitwidgets|virtuous-tech).net|(freeoseocheck|insurancexguide|funplayarcade|origamiarthub|fitbodygenius|illustrationmaster|selfcareinsights|constructorspro|ecofriendlyz|virtualrealitieshub|wiki-topia|techiephone|brewmasterly).com|(bubblix|dailytech-news).eu|(biit|carfocus|blogfly).site|coinscap.info|insurancegold.in|wii.si', ['coi','ni','li','um.','ne','t'].join(''), 'blog.klublog.com', 'dutchycorp.space', ['fi','nanc','edo','ze.','com'].join(''), ['sh','or','tfa','st','er.n','et'].join(''), ['tr','igg','ere','dp','la','y.co','m'].join(''), ['ouo','.i','o'].join(''), 'adbtc.top', 'linkbox.to', ['mod','sf','ir','e.c','om'].join(''), 'the2.link', ['ke','epli','nks.','or','g'].join(''), 'forex-22.com', '1shortlink.com', '1short.io', ['dis','heye','.co','m'].join(''), ['ay','so','da','mag','.co','m'].join(''), 'cryptonewssite.rf.gd', '1bitspace.com', ['cs','ho','rt','.or','g'].join(''), 'revlink.pro', ['pan','yh','ea','lt','h.','com'].join(''), 'minhapostagem.top', ['pl','ay','pa','st','e.co','m'].join(''), 'sfl.gl', 'lanza.me', 'jioupload.icu', ['lo','lin','ez.','com'].join(''), 'shortlinks2btc.somee.com', 'kisalt.digital', 'linksly.co', ['lk','sf','y.c','om'].join(''), ['almo','ntsf','.co','m'].join(''), ['rot','ize','r.n','et'].join(''), 'render-state.to', ['link','fo','re','arn.','com'].join(''), ['dow','nfil','e.s','ite'].join(''), ['en','lac','ito.','com'].join(''), 'adtival.network', ['ima','ger','evis','er.','com'].join(''), ['am','angu','id','es','.c','om'].join(''), ['stoc','kma','rg.c','om'].join(''), '8tm.net', 'bestfonts.pro', ['cp','mlin','k.ne','t'].join(''), ['noo','dle','ma','ga','zine','.c','om'].join(''), 'paycut.pro', 'forex-trnd.com', ['mo','hta','wa','a.c','om'].join(''), 'knowiz0.blogspot.com', 'sharetext.me', 'apkw.ru', ['co','mo','hoy','.co','m'].join(''), '4fnet.org', ['al','orra','.co','m'].join(''), 'adoc.pub', ['prog','ra','ma','svi','rtua','lesp','c.','net'].join(''), ['pdf','coff','ee.c','om'].join(''), 'boost.ink', ['fa','nson','lin','eh','ub','.com'].join(''), 'mirrored.to', 'mboost.me', 'karyawan.co.id', 'slink.bid', 'blog.yurasu.xyz', ['cre','di','tsg','oal','.com'].join(''), 'adfoc.us', ['zegt','re','nds','.co','m'].join(''), 'ac.totsugeki.com', 'newassets.hcaptcha.com', 'bigbtc.win', 'linkspy.cc', ['di','nhe','ir','omon','ey','.co','m'].join(''), 'flamebook.eu.org', ['reko','ni','se.','co','m'].join(''), 'vosan.co', 'exblog.jp', ['mo','dco','mb','o.co','m'].join(''), ['su','b2','get.','co','m'].join(''), 'o-pro.online', 'jobzhub.store', 'curto.win', ['inf','oner','d.o','rg'].join(''), ['yita','rx.','co','m'].join(''), ['vi','deol','yr','ics.','in'].join(''), ['f2h','.io'].join(''), 'dbree.me', 'upload.ee', ['gof','ile.','io'].join(''), 'dddrive.me', '1fichier.com', ['mp4u','plo','ad','.co','m'].join(''), 'takefile.link', 'drop.download', ['eas','yu','ploa','d.','io'].join(''), ['rap','idg','ator','.n','et'].join(''), ['co','in','sre','v.','com'].join(''), ['dro','pg','al','axy','.com'].join(''), ['day','up','loa','ds.','com'].join(''), ['wo','rku','plo','ad.','co','m'].join(''), ['fr','eepr','eset','.n','et'].join(''), ['kr','ak','enfi','le','s.','com'].join(''), 'file-upload.net', ['up','loa','dhav','en.','co','m'].join(''), ['fil','ere','sou','rce','s.ne','t'].join(''), ['ind','obo.','co','m'].join(''), 'techxploitz.eu.org', ['jo','binm','eg','hala','ya','.i','n'].join(''), ['pl','ayna','no.o','nli','ne'].join(''), '2linkes.com', 'mazen-ve3.com', ['apk','ad','mi','n.co','m'].join(''), 'filemoon.sx', 'files.fm', 'k2s.cc', ['kat','fi','le.c','om'].join(''), ['ud','ro','p.co','m'].join(''), ['mega','upt','o.c','om'].join(''), ['ka','ran','pc.c','om'].join(''), ['dou','plo','ads','.n','et'].join(''), 'send.now', ['data','uplo','ad.n','et'].join(''), ['buz','zhea','vi','er.','com'].join(''), ['bo','wf','il','e.co','m'].join(''), ['dai','lyup','lo','ads','.ne','t'].join(''), ['uplo','adev','.o','rg'].join(''), ['mega','up','.n','et'].join(''), 'gdflix.dad', ['mega','4u','plo','ad','.ne','t'].join(''), ['fil','espa','yo','ut','s.','com'].join(''), ['up','loa','dy.','io'].join(''), 'file-upload.org', 'mexa.sh', 'up-4ever.net', ['hi','tfil','e.n','et'].join(''), 'servicemassar.ma', ['upf','ion','.co','m'].join(''), 'm.flyad.vip', 'easylink.gamingwithtr.com', ['me','diaf','ire.','co','m'].join(''), 'downloader.tips', ['mod','sba','se.','com'].join(''), ['fil','edm.','com'].join(''), 'anonym.ninja', ['oy','dir','.c','om'].join(''), ['do','odri','ve','.c','om'].join(''), 'firefaucet.win', 'cryptorotator.website', 'qiwi.gg', ['tur','bob','it.n','et'].join(''), ['sha','re','mo','ds.','com'].join(''), 'onlinetechsolution.link', 'desiupload.co', 'tempatwisata.pro', ['bew','bin.','com'].join(''), 'lajangspot.web.id', ['insh','or','tnot','e.co','m'].join(''), ['jiou','ploa','d.','co','m'].join(''), ['te','kno','asi','an.c','om'].join(''), ['so','cial','wolv','ez.c','om'].join(''), ['bi','tc','ot','asks','.c','om'].join(''), 'shortit.pw', 'newsminer.uno', 'autofaucet.dutchycorp.space', ['fli','ck','r.co','m'].join(''), '(g34new|dlgamingvn|v34down|phimsubmoi|almontsf).com|(nashib|timbertales).xyz', 'earnbee.xyz|zippynest.online|getunic.info', '1ink.cc|cuturl.cc', '(fc-lc|thotpacks).xyz', 'offerwall.me|ewall.biz', 'surl.li|surl.gd', 'dogefury.com|thanks.tinygo.co', '(blogsward|coinjest).com|coinsimulator.(io|online)', 'michaelemad.com|7misr4day.com', '(dramaticqueen|emubliss).com', '(grtjobs|jksb).in', 'tii.la|oei.la|iir.la|tvi.la|oii.la|tpi.li|lnbz.la|srnky.com', '(bnbfree|freeth|freebitco).in', 'ouo.io|ouo.press', 'askpaccosi.com|cryptomonitor.in', '(kongutoday|proappapk|hipsonyc).com', '(viralxns|uploadsoon).com', '(techleets|bonloan).xyz|sharphindi.in|nyushuemu.com', '(jobmatric|carjankaari).com|techsl.online', 'usersdrive.com|ddownload.com', '(devnote|formshelp|rcccn).in|djbassking.live', 'cutnet.net|(cutyion|cutynow|cuttlinks|cuttty).com|(exego|cety).app|(jixo|jizo|gamco).online', 'xonnews.net|toilaquantri.com|share4u.men|camnangvay.com', 'oxy\\.*', 'largestpanel.in|(djremixganna|financebolo|emubliss).com|(earnme|usanewstoday).club|earningtime.in', '(zygina|jansamparks).com|(loanifyt|getknldgg).site|topshare.in|btcon.online', '(financewada|utkarshonlinetest).com|financenova.online', 'setroom.biz.id|travelinian.com', 'wp.thunder-appz.eu.org|blog.adscryp.com', '(howifx|vocalley|financerites|yogablogfit|healthfirstweb|junkyponk|mythvista|blog-myst|webhostsec).com|ss7.info|sololevelingmanga.pics', '(fourlinez|newsonnline|phonesparrow|creditcarred|stockmarg).com|(alljntuworld|updatewallah|vyaapaarguru|viralmp3.com|sarkarins).in', '(financenube|mixrootmods|pastescript|trimorspacks).com', '(keedabankingnews|aceforce2apk).com|themezon.net|healthvainsure.site|rokni.xyz|bloggingwow.store|dsmusic.in|vi-music.app', '(aduzz|tutorialsaya|baristakesehatan|merekrut|indobo|educorp).com|deltabtc.xyz|bit4me.info', 'yoshare.net|olhonagrana.com', 'coincroco.com|surflink.tech|cointox.net', 'solidcoins.net|fishingbreeze.com', '(superheromaniac|spatsify|mastkhabre|ukrupdate).com', '(bestloansoffers|worldzc).com|earningtime.in', '(exeo|exego).app|(falpus|exe-urls|exnion|exe-links|exeygo|exeylink).com|4ace.online', 'writedroid.eu.org|modmania.eu.org|writedroid.in', 'techkhulasha.com|itijobalert.in', '(lakhisarainews|vahanmitra24).in', 'autodime.com|cryptorex.net', '(bchlink|usdlink).xyz', 'pubghighdamage.com|anmolbetiyojana.in', 'aylink.co|cpmlink.pro', 'nishankhatri.xyz|(bebkub|owoanime|hyperkhabar).com', '(blogmado|kredilerim|insuranceleadsinfo).com', 'litecoin.host|cekip.site', '(travelironguide|businesssoftwarehere|softwaresolutionshere|freevpshere|masrawytrend).com', '(tmail|labgame).io|(gamezizo|fitdynamos).com', 'ify.ac|go.linkify.ru', '(financedoze|topjanakri|stockbhoomi).com|techhype.in|getpdf.net|cryptly.site', '(importantclass|hamroguide).com', 'up-load.io|downloadani.me', '(forexrw7|forex-articles|3rabsports|fx-22|watchtheeye).com|(offeergames|todogame).online|whatgame.xyz|gold-24.net', '(tejtime24|drinkspartner|sportswordz|newspute).com|(raftarsamachar|gadialert|jobinmeghalaya|raftarwords|sharclub|jankaritak).in', 'trangchu.news|downfile.site|(techacode|expertvn|ziggame|gamezigg).com|azmath.info|aztravels.net|handydecor.com.vn', 'anonymfile.com|sharefile.co|gofile.to', '(carbikesupdate|carbikenation).com', '(uploadrar|fingau|getpczone|wokaz).com|uptomega.me', '(ez4mods|game5s|sharedp|fastcars1|carbikenation).com|tech5s.co|a4a.site|rcccn.in', '4hi.in|(10short|animerigel|encurt4|encurtacash).com|finish.wlink.us|passivecryptos.xyz|fbol.top|kut.li|shortie.sbs|zippynest.online|faucetsatoshi.site|tfly.link|oii.si', '(ecryptly|equickle).com', '(down.fast-down|down.mdiaload).com', '(horoscop|videoclip|newscrypto).info|article24.online|writeprofit.org|docadvice.eu|trendzilla.club|worldwallpaper.top', 'revly.click|(clikern|kiddyshort|adsssy).com|mitly.us|link.whf.bz|shortex.in|(easyshort|shorturlearn).xyz', '(wellness4live|akash.classicoder).com|2the.space|inicerita.online', '(hosttbuzz|policiesreview|blogmystt|wp2hostt|advertisingcamps|healthylifez|insurancemyst).com|clk.kim|dekhe.click', 'exactpay.online|neverdims.com|sproutworkers.co', '(fitnesswifi|earnmoneyyt|thardekho|dinoogaming|pokoarcade|hnablog|orbitlo|finquizy|indids|redfea|financenuz|pagalworldsong).com|(ddieta|lmktec).net|(bankshiksha|odiadjremix).in|vbnmx.online', '(tinybc|phimne).com|(mgame|sportweb|bitcrypto).info', '(marketrook|governmentjobvacancies|swachataparnibandh|goodmorningimg|odiadance|newkhabar24|aiperceiver|kaomojihub|arkarinaukrinetwork|topgeninsurance).com|(winezones|kabilnews|myscheme.org|mpsarkarihelp|dvjobs|techawaaz).in|(biharhelp|biharkhabar).co|wastenews.xyz|biharkhabar.net', '(admediaflex|cdrab|financekita|jobydt|foodxor|mealcold|newsobjective|gkvstudy|mukhyamantriyojanadoot|thepragatishilclasses|indobo|pdfvale|templeshelp).com|(ecq|cooklike).info|(wpcheap|bitwidgets|newsamp|coinilium).net|atomicatlas.xyz|gadifeed.in|thecryptoworld.site|skyfreecoins.top|petly.lat|techreviewhub.store|mbantul.my.id', 'tutwuri.id|(besargaji|link2unlock).com|app.khaddavi.net', '(lyricsbaazaar|ezeviral).com', '(mangareleasedate|sabkiyojana|teqwit|bulkpit|odiafm|qrixpe).com|(loopmyhub|thepopxp).shop|(cryptoblast|powergam).online', 'short.croclix.me|adz7short.space', 'crypto-fi.net|claimcrypto.cc|xtrabits.click|(web9academy|bioinflu|bico8).com|(ourcoincash|studyis).xyz', 'dutchycorp.ovh|(encurt4|10short).com|seulink.digital|oii.io|hamody.pro|metasafelink.site|wordcounter.icu|pwrpa.cc|flyad.vip|seulink.online|pahe.plus|beinglink.in', '(remixsounds|helpdeep|thinksrace).com|(techforu|studywithsanjeet).in|uprwssp.org|gkfun.xyz', 'adshnk.com|adshrink.it', '(suaurl|lixapk|reidoplacar|lapviral|minhamoto).com', 'stly.link|(snaplessons|atravan|airevue|carribo|amalot|techetta|biovetro).net|(stfly|shrtlk|srtslug).biz|(veroan|technons|tournguide|yrtourguide).com', '(playonpc|yolasblog|playarcade).online|(quins|megahosting).us|(retrotechreborn|insurelean|ecosolardigest|finance240|2wheelslife|historyofyesterday|tradeshowrating).com|gally.shop|evegor.net|freeat30.org|(qanin|ivnlnews|jobvox|gfcg).xyz', '(sekilastekno|miuiku|vebma|majalahhewan).com|crm.cekresi.me|(ai|go).tempatwisata.pro', 'coinclix.co|coinhub.wiki|(vitalityvista|geekgrove).net', '(lopteapi|3link|web1s|vuotlinkvip).com', '(mdseotools|sealanebio|bihartown|tessofficial|latestjobupdate|hypicc|niveshskill|carbikeswale|eduprothink|glimmerbyte|technofreez|pagalworldlyrics|poorhindi|paisasutra|dhanyogi|thedeorianews|bgmiobb).com|(allnotes|sewdamp3.com|motahone|mukhyasamachar|techrain).in|(pisple|cirdro|panscu).xyz|taiyxd.net', '(cryptosparatodos|placementsmela|howtoconcepts|tuasy|skyrimer|yodharealty|mobcupring|aiimsopd|advupdates|camdigest|heygirlish|blog4nx|todayheadliners|jobqwe|cryptonews.faucetbin|mobileflashtools).com|(paidinsurance|djstar|sevayojana|bjp.org).in|(sastainsurance|nashib).xyz|(cialisstrong|loanforuniversity).online|(cegen|thunder-appz.eu).org|zaku.pro|veganab.co|skyfreecoins.top|manga4nx.site', 'go.paylinks.cloud', ['mu','ltiu','p.','io'].join(''), 'social-unlock.com', ['ga','me','zigg','.co','m'].join(''), 'shrs.link', ['sh','ar','eus.','io'].join(''), 'bloggerpemula.pythonanywhere.com', 'https:
+      var __knownDomains = [['go','cm','od.c','om'].join(''), 'api.gplinks.com', ['rfa','uce','t.','com'].join(''), 'maloma3arbi.blogspot.com', ['fin','ance','nu','z.c','om'].join(''), '(inshort|youlinks|adrinolinks).in|(linkcents|nitro-link).com|clk.sh', ['thep','rag','atis','hi','lcla','ss','es.c','om'].join(''), '(cryptowidgets|melodyspot|carsmania|cookinguide|tvseriescentral|cinemascene|hobbymania|plantsguide|furtnitureplanet|petsguide|gputrends|gamestopia|ountriesguide|carstopia|makeupguide|gadgetbuzz|coinsvalue|coinstrend|coinsrise|webfreetools|wanderjourney|languagefluency|giftmagic|bitwidgets|virtuous-tech|retrocove|vaultfind|geotides|renovatehub|playallgames|countriesguide).net|(freeoseocheck|insurancexguide|funplayarcade|origamiarthub|fitbodygenius|illustrationmaster|selfcareinsights|constructorspro|ecofriendlyz|virtualrealitieshub|wiki-topia|techiephone|brewmasterly|teknoasian|lifeprovy|chownest|mythnest|homesteadfeast|gizmoera|tastywhiz|speakzyo).com|(bubblix|dailytech-news).eu|(biit|carfocus).site|coinscap.info|insurancegold.in|wii.si', '(on-scroll|diudemy|maqal360).com', 'headlinerpost.com|posterify.net', '(cryptowidgets|melodyspot|carsmania|cookinguide|tvseriescentral|cinemascene|hobbymania|plantsguide|furtnitureplanet|petsguide|gputrends|gamestopia|ountriesguide|carstopia|makeupguide|gadgetbuzz|coinsvalue|coinstrend|coinsrise|webfreetools|wanderjourney|languagefluency|giftmagic|bitwidgets|virtuous-tech).net|(freeoseocheck|insurancexguide|funplayarcade|origamiarthub|fitbodygenius|illustrationmaster|selfcareinsights|constructorspro|ecofriendlyz|virtualrealitieshub|wiki-topia|techiephone|brewmasterly).com|(bubblix|dailytech-news).eu|(biit|carfocus|blogfly).site|coinscap.info|insurancegold.in|wii.si', ['coi','nil','ium','.n','et'].join(''), 'blog.klublog.com', 'dutchycorp.space', ['fin','an','ced','oz','e.c','om'].join(''), ['sh','ort','fast','er','.ne','t'].join(''), ['trig','ge','red','play','.com'].join(''), ['ouo','.io'].join(''), 'adbtc.top', 'linkbox.to', ['mo','dsfi','re','.com'].join(''), 'the2.link', ['ke','epli','nks','.o','rg'].join(''), 'forex-22.com', '1shortlink.com', '1short.io', ['dis','hey','e.','com'].join(''), ['ayso','dama','g.c','om'].join(''), 'cryptonewssite.rf.gd', '1bitspace.com', ['cs','hort','.o','rg'].join(''), 'revlink.pro', ['pan','yh','ealt','h.c','om'].join(''), 'minhapostagem.top', ['play','past','e.c','om'].join(''), 'sfl.gl', 'lanza.me', 'jioupload.icu', ['loli','nez','.c','om'].join(''), 'shortlinks2btc.somee.com', 'kisalt.digital', 'linksly.co', ['lk','sf','y.c','om'].join(''), ['al','mont','sf.c','om'].join(''), ['rot','iz','er.','ne','t'].join(''), 'render-state.to', ['link','for','ear','n.co','m'].join(''), ['dow','nfil','e.s','it','e'].join(''), ['enl','ac','it','o.c','om'].join(''), 'adtival.network', ['ima','ge','rev','iser','.c','om'].join(''), ['am','an','gui','des.','com'].join(''), ['st','ock','mar','g.co','m'].join(''), '8tm.net', 'bestfonts.pro', ['cp','ml','ink','.ne','t'].join(''), ['no','odl','ema','gaz','ine','.com'].join(''), 'paycut.pro', 'forex-trnd.com', ['moh','ta','waa.','com'].join(''), 'knowiz0.blogspot.com', 'sharetext.me', 'apkw.ru', ['co','moho','y.','co','m'].join(''), '4fnet.org', ['alo','rra.','com'].join(''), 'adoc.pub', ['pro','gram','asv','ir','tua','les','pc','.n','et'].join(''), ['pdfc','offe','e.c','om'].join(''), 'boost.ink', ['fa','nso','nli','neh','ub','.c','om'].join(''), 'mirrored.to', 'mboost.me', 'karyawan.co.id', 'slink.bid', 'blog.yurasu.xyz', ['cr','ed','it','sgoa','l.','com'].join(''), 'adfoc.us', ['ze','gt','re','nd','s.','com'].join(''), 'ac.totsugeki.com', 'newassets.hcaptcha.com', 'bigbtc.win', 'linkspy.cc', ['di','nh','eir','omo','ne','y.co','m'].join(''), 'flamebook.eu.org', ['rek','on','ise','.com'].join(''), 'vosan.co', 'exblog.jp', ['mo','dc','om','bo','.co','m'].join(''), ['su','b2','get','.c','om'].join(''), 'o-pro.online', 'jobzhub.store', 'curto.win', ['inf','one','rd','.org'].join(''), ['yit','arx','.co','m'].join(''), ['vid','eo','lyr','ics.','in'].join(''), ['f2h.','io'].join(''), 'dbree.me', 'upload.ee', ['gofi','le.i','o'].join(''), 'dddrive.me', '1fichier.com', ['mp4u','ploa','d.co','m'].join(''), 'takefile.link', 'drop.download', ['eas','yu','plo','ad.','io'].join(''), ['ra','pid','ga','tor.','net'].join(''), ['coin','sre','v.c','om'].join(''), ['dro','pga','laxy','.com'].join(''), ['dayu','ploa','ds','.com'].join(''), ['wo','rkup','load','.com'].join(''), ['fr','eepr','ese','t.n','et'].join(''), ['kra','kenf','il','es.c','om'].join(''), 'file-upload.net', ['upl','oadh','av','en.','co','m'].join(''), ['fi','ler','es','ourc','es','.n','et'].join(''), ['ind','ob','o.c','om'].join(''), 'techxploitz.eu.org', ['job','in','me','gha','laya','.in'].join(''), ['pl','ayna','no.','on','li','ne'].join(''), '2linkes.com', 'mazen-ve3.com', ['ap','kadm','in.c','om'].join(''), 'filemoon.sx', 'files.fm', 'k2s.cc', ['ka','tfil','e.co','m'].join(''), ['udr','op.c','om'].join(''), ['mega','up','to.','com'].join(''), ['kar','anpc','.com'].join(''), ['dou','plo','ad','s.ne','t'].join(''), 'send.now', ['dat','au','pl','oad.','ne','t'].join(''), ['buzz','hea','vier','.com'].join(''), ['bowf','ile','.c','om'].join(''), ['dai','lyu','pl','oad','s.ne','t'].join(''), ['up','loa','dev.','or','g'].join(''), ['me','gau','p.n','et'].join(''), 'gdflix.dad', ['me','ga4','up','loa','d.ne','t'].join(''), ['fi','lesp','ayo','uts.','com'].join(''), ['uplo','ady','.io'].join(''), 'file-upload.org', 'mexa.sh', 'up-4ever.net', ['hit','file','.ne','t'].join(''), 'servicemassar.ma', ['upfi','on','.com'].join(''), 'm.flyad.vip', 'easylink.gamingwithtr.com', ['med','iafi','re','.c','om'].join(''), 'downloader.tips', ['mod','sb','as','e.','com'].join(''), ['fil','edm','.com'].join(''), 'anonym.ninja', ['oy','dir.','com'].join(''), ['doo','dr','ive.','com'].join(''), 'firefaucet.win', 'cryptorotator.website', 'qiwi.gg', ['tur','bo','bi','t.ne','t'].join(''), ['sh','are','mods','.com'].join(''), 'onlinetechsolution.link', 'desiupload.co', 'tempatwisata.pro', ['be','wbi','n.','com'].join(''), 'lajangspot.web.id', ['insh','ort','no','te','.co','m'].join(''), ['ji','oupl','oa','d.','com'].join(''), ['tek','no','as','ia','n.co','m'].join(''), ['soci','al','wol','ve','z.','co','m'].join(''), ['bit','cot','ask','s.co','m'].join(''), 'shortit.pw', 'newsminer.uno', 'autofaucet.dutchycorp.space', ['fli','ckr.','com'].join(''), '(g34new|dlgamingvn|v34down|phimsubmoi|almontsf).com|(nashib|timbertales).xyz', 'earnbee.xyz|zippynest.online|getunic.info', '1ink.cc|cuturl.cc', '(fc-lc|thotpacks).xyz', 'offerwall.me|ewall.biz', 'surl.li|surl.gd', 'dogefury.com|thanks.tinygo.co', '(blogsward|coinjest).com|coinsimulator.(io|online)', 'michaelemad.com|7misr4day.com', '(dramaticqueen|emubliss).com', '(grtjobs|jksb).in', 'tii.la|oei.la|iir.la|tvi.la|oii.la|tpi.li|lnbz.la|srnky.com', '(bnbfree|freeth|freebitco).in', 'ouo.io|ouo.press', 'askpaccosi.com|cryptomonitor.in', '(kongutoday|proappapk|hipsonyc).com', '(viralxns|uploadsoon).com', '(techleets|bonloan).xyz|sharphindi.in|nyushuemu.com', '(jobmatric|carjankaari).com|techsl.online', 'usersdrive.com|ddownload.com', '(devnote|formshelp|rcccn).in|djbassking.live', 'cutnet.net|(cutyion|cutynow|cuttlinks|cuttty).com|(exego|cety).app|(jixo|jizo|gamco).online', 'xonnews.net|toilaquantri.com|share4u.men|camnangvay.com', 'oxy\\.*', 'largestpanel.in|(djremixganna|financebolo|emubliss).com|(earnme|usanewstoday).club|earningtime.in', '(zygina|jansamparks).com|(loanifyt|getknldgg).site|topshare.in|btcon.online', '(financewada|utkarshonlinetest).com|financenova.online', 'setroom.biz.id|travelinian.com', 'wp.thunder-appz.eu.org|blog.adscryp.com', '(howifx|vocalley|financerites|yogablogfit|healthfirstweb|junkyponk|mythvista|blog-myst|webhostsec).com|ss7.info|sololevelingmanga.pics', '(fourlinez|newsonnline|phonesparrow|creditcarred|stockmarg).com|(alljntuworld|updatewallah|vyaapaarguru|viralmp3.com|sarkarins).in', '(financenube|mixrootmods|pastescript|trimorspacks).com', '(keedabankingnews|aceforce2apk).com|themezon.net|healthvainsure.site|rokni.xyz|bloggingwow.store|dsmusic.in|vi-music.app', '(aduzz|tutorialsaya|baristakesehatan|merekrut|indobo|educorp).com|deltabtc.xyz|bit4me.info', 'yoshare.net|olhonagrana.com', 'coincroco.com|surflink.tech|cointox.net', 'solidcoins.net|fishingbreeze.com', '(superheromaniac|spatsify|mastkhabre|ukrupdate).com', '(bestloansoffers|worldzc).com|earningtime.in', '(exeo|exego).app|(falpus|exe-urls|exnion|exe-links|exeygo|exeylink).com|4ace.online', 'writedroid.eu.org|modmania.eu.org|writedroid.in', 'techkhulasha.com|itijobalert.in', '(lakhisarainews|vahanmitra24).in', 'autodime.com|cryptorex.net', '(bchlink|usdlink).xyz', 'pubghighdamage.com|anmolbetiyojana.in', 'aylink.co|cpmlink.pro', 'nishankhatri.xyz|(bebkub|owoanime|hyperkhabar).com', '(blogmado|kredilerim|insuranceleadsinfo).com', 'litecoin.host|cekip.site', '(travelironguide|businesssoftwarehere|softwaresolutionshere|freevpshere|masrawytrend).com', '(tmail|labgame).io|(gamezizo|fitdynamos).com', 'ify.ac|go.linkify.ru', '(financedoze|topjanakri|stockbhoomi).com|techhype.in|getpdf.net|cryptly.site', '(importantclass|hamroguide).com', 'up-load.io|downloadani.me', '(forexrw7|forex-articles|3rabsports|fx-22|watchtheeye).com|(offeergames|todogame).online|whatgame.xyz|gold-24.net', '(tejtime24|drinkspartner|sportswordz|newspute).com|(raftarsamachar|gadialert|jobinmeghalaya|raftarwords|sharclub|jankaritak).in', 'trangchu.news|downfile.site|(techacode|expertvn|ziggame|gamezigg).com|azmath.info|aztravels.net|handydecor.com.vn', 'anonymfile.com|sharefile.co|gofile.to', '(carbikesupdate|carbikenation).com', '(uploadrar|fingau|getpczone|wokaz).com|uptomega.me', '(ez4mods|game5s|sharedp|fastcars1|carbikenation).com|tech5s.co|a4a.site|rcccn.in', '4hi.in|(10short|animerigel|encurt4|encurtacash).com|finish.wlink.us|passivecryptos.xyz|fbol.top|kut.li|shortie.sbs|zippynest.online|faucetsatoshi.site|tfly.link|oii.si', '(ecryptly|equickle).com', '(down.fast-down|down.mdiaload).com', '(horoscop|videoclip|newscrypto).info|article24.online|writeprofit.org|docadvice.eu|trendzilla.club|worldwallpaper.top', 'revly.click|(clikern|kiddyshort|adsssy).com|mitly.us|link.whf.bz|shortex.in|(easyshort|shorturlearn).xyz', '(wellness4live|akash.classicoder).com|2the.space|inicerita.online', '(hosttbuzz|policiesreview|blogmystt|wp2hostt|advertisingcamps|healthylifez|insurancemyst).com|clk.kim|dekhe.click', 'exactpay.online|neverdims.com|sproutworkers.co', '(fitnesswifi|earnmoneyyt|thardekho|dinoogaming|pokoarcade|hnablog|orbitlo|finquizy|indids|redfea|financenuz|pagalworldsong).com|(ddieta|lmktec).net|(bankshiksha|odiadjremix).in|vbnmx.online', '(tinybc|phimne).com|(mgame|sportweb|bitcrypto).info', '(marketrook|governmentjobvacancies|swachataparnibandh|goodmorningimg|odiadance|newkhabar24|aiperceiver|kaomojihub|arkarinaukrinetwork|topgeninsurance).com|(winezones|kabilnews|myscheme.org|mpsarkarihelp|dvjobs|techawaaz).in|(biharhelp|biharkhabar).co|wastenews.xyz|biharkhabar.net', '(admediaflex|cdrab|financekita|jobydt|foodxor|mealcold|newsobjective|gkvstudy|mukhyamantriyojanadoot|thepragatishilclasses|indobo|pdfvale|templeshelp).com|(ecq|cooklike).info|(wpcheap|bitwidgets|newsamp|coinilium).net|atomicatlas.xyz|gadifeed.in|thecryptoworld.site|skyfreecoins.top|petly.lat|techreviewhub.store|mbantul.my.id', 'tutwuri.id|(besargaji|link2unlock).com|app.khaddavi.net', '(lyricsbaazaar|ezeviral).com', '(mangareleasedate|sabkiyojana|teqwit|bulkpit|odiafm|qrixpe).com|(loopmyhub|thepopxp).shop|(cryptoblast|powergam).online', 'short.croclix.me|adz7short.space', 'crypto-fi.net|claimcrypto.cc|xtrabits.click|(web9academy|bioinflu|bico8).com|(ourcoincash|studyis).xyz', 'dutchycorp.ovh|(encurt4|10short).com|seulink.digital|oii.io|hamody.pro|metasafelink.site|wordcounter.icu|pwrpa.cc|flyad.vip|seulink.online|pahe.plus|beinglink.in', '(remixsounds|helpdeep|thinksrace).com|(techforu|studywithsanjeet).in|uprwssp.org|gkfun.xyz', 'adshnk.com|adshrink.it', '(suaurl|lixapk|reidoplacar|lapviral|minhamoto).com', 'stly.link|(snaplessons|atravan|airevue|carribo|amalot|techetta|biovetro).net|(stfly|shrtlk|srtslug).biz|(veroan|technons|tournguide|yrtourguide).com', '(playonpc|yolasblog|playarcade).online|(quins|megahosting).us|(retrotechreborn|insurelean|ecosolardigest|finance240|2wheelslife|historyofyesterday|tradeshowrating).com|gally.shop|evegor.net|freeat30.org|(qanin|ivnlnews|jobvox|gfcg).xyz', '(sekilastekno|miuiku|vebma|majalahhewan).com|crm.cekresi.me|(ai|go).tempatwisata.pro', 'coinclix.co|coinhub.wiki|(vitalityvista|geekgrove).net', '(lopteapi|3link|web1s|vuotlinkvip).com', '(mdseotools|sealanebio|bihartown|tessofficial|latestjobupdate|hypicc|niveshskill|carbikeswale|eduprothink|glimmerbyte|technofreez|pagalworldlyrics|poorhindi|paisasutra|dhanyogi|thedeorianews|bgmiobb).com|(allnotes|sewdamp3.com|motahone|mukhyasamachar|techrain).in|(pisple|cirdro|panscu).xyz|taiyxd.net', '(cryptosparatodos|placementsmela|howtoconcepts|tuasy|skyrimer|yodharealty|mobcupring|aiimsopd|advupdates|camdigest|heygirlish|blog4nx|todayheadliners|jobqwe|cryptonews.faucetbin|mobileflashtools).com|(paidinsurance|djstar|sevayojana|bjp.org).in|(sastainsurance|nashib).xyz|(cialisstrong|loanforuniversity).online|(cegen|thunder-appz.eu).org|zaku.pro|veganab.co|skyfreecoins.top|manga4nx.site', 'go.paylinks.cloud', ['mul','ti','up','.io'].join(''), 'social-unlock.com', ['gam','ezig','g.co','m'].join(''), 'shrs.link', ['shar','eu','s.','io'].join(''), 'bloggerpemula.pythonanywhere.com', 'https://acortalink.me/*', '*://linkvertise.com/*', '*://bstlar.com/*', 'https://bypass.city/bypass?bypass=*', 'https://adbypass.org/bypass?bypass=*', 'https://paster.so/*', '/^https:\\/\\/((bleleadersto|tonordersitye|daughablelea|mdlinkshub).com)\\/s\\?(?!.*f933e7ff).*$/', '/^(https?:\\/\\/)(loot-link.com|loot-links.com|lootlink.org|lootlinks.co|lootdest.(info|org|com)|links-loot.com|linksloot.net)\\/s\\?.*$/', '/^(https?:\\/\\/)(.+)?((actualpost|americanstylo|beautifulfashionnailart|dadinthemaking|glowandglamcorner|listofthis|lobirtech|travelperi|vepiv|seydisehirmansethaber|turkiyertg|tophotelsukraine|balatroltd|tenorminiuk|icryptowin|chronoat|ecoinfotec|bcsclass|mainitbd|newselab|dizok|uzaay|tophistoryview|9sblog|ubnem|techavash|6harfli|professionaley|playghub|apkvmod|apkallworld|techoflix|toplistee|games2mobile|nivtu|bflig|jplna|bilgilendirici|zoninews|smoplay|m-womenstyle|bnirfinance|fuyde|infoguidebd|worthtester|4kphotoediting|befinja).com|(makego|sakazi|momge|englishgrammarpro|arab-plus).net|askerlikforum.com.tr|misterio.ro|(forp|bevery|fanuze|twogamehup|muskokay|zingif).xyz|gamcabd.org|gamerking.shop|nidbd.me)(\\/.*)/', '/softurl\\.in/', '/(gplinks\\.(co|in|io)|api\\.gplinks\\.com)/', '/shrinkme\\.(io|us|site|cc|vip|dev|ink|click)/', '/shrinkforearn\\.in/', '/droplink\\.co/', '/lksfy\\.(in|com)/', '/linkshortify\\.(in|com)/', '/vplink\\.in/', '/count\\.vipurl\\.in/', '/jrlinks\\.in/', '/rocklinks\\.in/', '/go\\.tnshort\\.net/', '/indianshortner\\.com/', '/4hi\\.in/', '/(btcut|linkslice|zshort)\\.io/', '/easy4skip\\.com/', '/lkfms\\.pro/', '/shrinkearn\\.com/', '/clk\\.(wiki|kim|sh|asia)/', '/dekhe\\.click/', '/freemodsapp\\.in/', '/(set|go)\\.seturl\\.in/', '/beinglink\\.in/', '/go\\.moonlinks\\.in/', '/learnmany\\.in/', '/upshrink\\.com/', '/techarmor\\.xyz/', '/lnks\\.primarchweb\\.in/', '/skillheadlines\\.in/', '/golink\\.bloggerishyt\\.in/', '/techkhulasha\\.com/', '/itijobalert\\.in/', '/udlinks\\.com/', '/psccapk\\.in/', '/earnbox\\.sattakingcharts\\.in/', '/rg\\.sattakingcharts\\.in/', '/money\\.hustlershub\\.in/', '/(shramikcard|pmkisanlists|techishant|cinedesi|thevouz|sharclub)\\.in/', '/(newshuta|5ghindi|gujaratalert|mahitimanch|gujmitra)\\.in/', '/mobilenagari\\.com/', '/defencewallah\\.in/', '/(bgmiupdatehub|superheromaniac|jkssbalerts|taazaloans|spatsify|sikhehindime|careersides)\\.com/', '/(sabarpratham|pubprofit|sarkariyojnaa|reliablesp)\\.in/', '/dear-lottery\\.org/', '/(bgmiaimassist|infytips|remixodiadj)\\.in/', '/(technorozen|bestadvise4u|newztalkies|aiotechnical|cryptonewzhub|techvybes|wizitales|101desires|gamerxyt|betsatta|stockwallah|gtxhosty|anyrojgar)\\.com/', '/mphealth\\.online/', '/hubdrive\\.me/', '/(theapknews|trendzguruji)\\.shop/', '/speedynews\\.xyz/', '/offerboom\\.top/', '/kvkparbhani\\.org/', '/(mdsuuniversity|instander|jameen|dhamakamusic)\\.in/', '/(foreverhealth|nhmgujarat|jobkijankari|jobwaala|learnwithsaif|lyricsx|smartsetkari|theringtonesworld|recruitmentrasta|mediniweb|pmyojanasarkari|netflixvip|mghindinews|gentletrail|w3hindi|ryzenmusic)\\.in/', '/(anumin|awolio|cgbsesupport|gptproguide|iplquotes|kaisekareblog|minijankari|news36tech|newsloti|odiamusicsong|sugargliderfaqs|picassoappk|geniuseducares|ndlifestylego|raidersixgameapk|sarkariexam365|potter-world|jankari4u|trancebazar|taazaalerts)\\.com/', '/aipebel\\.com/', '/(do|fast)\\.rtilinks\\.com/', '/raretoonsindia\\.rtilinks\\.com/', '/gyanigurus\\.net/', '/mkvmoviespoint\\.casa/', '/w\\.linkspoint\\.net/', '/financeyogi\\.net/', '/kingshortener\\.com/', '/gdslink\\.xyz/', '/(cgsonglyricz|techhubcap)\\.in/', '/cryptings\\.in/', '/techyblogs\\.in/', '/readytechflip\\.com/', '/ontechhindi\\.com/', '/thegadgetking\\.in/', '/bookszone\\.in/', '/tech5s\\.co/', '/ez4mods\\.com/', '/(ez4short|zshort)\\.io/', '/(loanoffering|djmp3world)\\.in/', '/moonplusnews\\.com/', '/bangclinic\\.life/', '/woowebtools\\.com/', '/pallabmobile\\.in/', '/(sarkariexam365|jobmatric|carjankaari)\\.com/', '/(devnote|formshelp|rcccn)\\.in/', '/djbassking\\.live/', '/djstar\\.in/', '/dsmusic\\.app/', '/(bankshiksha|odiadjremix|techrain|motahone|mukhyasamachar|allnotes)\\.in/', '/earningtime\\.in/', '/(mdseotools|sealanebio|bihartown|tessofficial|latestjobupdate|hypicc|niveshskill|carbikeswale|eduprothink|glimmerbyte|technofreez|pagalworldlyrics|poorhindi|paisasutra|dhanyogi|thedeorianews|bgmiobb)\\.com/', '/(pisple|cirdro|panscu)\\.xyz/', '/taiyxd\\.net/', '/mega4upload\\.net/', '/uploady\\.io/', '/(upfilesgo|upfiles)\\.com/', '/upfiles\\.app/', '/modsfire\\.com/', '/dailyuploads\\.net/', '/(jioupload\\.(link|com|icu)|totoly\\.monster)/', '/(cloudfam\\.io|get\\.cloudfam\\.io)/', '/(frdl\\.io|freedl\\.ink|fredl\\.ru|frdl\\.is)/', '/rapidgator\\.net/', '/srnky\\.com/', '/techmint\\.in/', '/psa\\.wf/', '/^(https?:\\/\\/)(.+)?((mega-enlace|acortados).com|tulink.org)/', '/^https:\\/\\/(.*\\.|)(playonpc.online|(quins|megahosting).us|(tradeshowrating|historyofyesterday|retrotechreborn|insurelean|ecosolardigest|finance240|2wheelslife|ngebike).com|gally.shop|(qanin|ivnlnews|jobvox|gfcg).xyz|evegor.net|freeat30.org|droplink.co)\\/.*/', '/quickeemail.com/'];
       var __host = location.hostname.replace(/^www\./, '');
       var __isKnown = __knownDomains.some(function(p) {
           if (p.indexOf('|') !== -1 || p.indexOf('(') !== -1 || p.indexOf('[') !== -1) {
@@ -215,7 +215,7 @@
     document.addEventListener('submit', (e) => {const form = e.target;if (form.target === '_blank' && form.action) {e.preventDefault();location.href = form.action;BpNote(`Redirected form target="_blank" to same tab: ${form.action}`);}}, true);}
   function BlockRead(SearchString, nameFunc) {if (CloudPS(true, true, false)) return;try {if (typeof window[nameFunc] !== 'function') {BpNote(`Function ${nameFunc} not found or not a function`, 'warn');return;}const target = window[nameFunc];
     window[nameFunc] = function(...args) {try {const callback = args[0];const stringFunc = callback && typeof callback === 'function' ? callback.toString() : '';const regex = new RegExp(SearchString, 'i');if (regex.test(stringFunc)) {args[0] = function() {};}
-    return target.call(this, ...args);} catch (err) {console.error(`Error in overridden ${nameFunc}:`, err);return target.call(this, ...args);}};} catch (err) {console.error('Error in BlockRead:', err);}}
+    return target.call(this, ...args);} catch (err) {void 0;return target.call(this, ...args);}};} catch (err) {void 0;}}
   function strBetween(s, front, back, trim = false) {if (typeof s !== 'string' || s.indexOf(front) === -1 || s.indexOf(back) === -1) return '';const start = s.indexOf(front) + front.length;const end = s.indexOf(back, start);
     if (start >= end) return '';let result = s.slice(start, end);if (trim) {result = result.replaceAll(' ', '');result = result.trim();result = result.replaceAll('\n', ' ');} else {result = result.trim();}return result.replace(/['"]/g, '');}
   function ReadytoClick(selector, sleepTime = 0) {const events = ["mouseover", "mousedown", "mouseup", "click"];const userEvents = ["mousemove", "touchstart"];const selectors = selector.split(', ');if (selectors.length > 1) {return selectors.forEach(ReadytoClick);}
@@ -228,7 +228,7 @@
     if (unsafeWindow.tsParticles) {unsafeWindow.tsParticles.load = () => {BpNote('tsParticles initialization blocked');return Promise.resolve();};unsafeWindow.tsParticles.domItem = () => null;}};const execute = () => {addStyles();removeAnimationClasses();disableParticleEngines();};
     if (document.readyState !== 'loading' && document.head && document.body) {execute();} else {document.addEventListener('DOMContentLoaded', execute, { once: true });}new MutationObserver(removeAnimationClasses).observe(document, { childList: true, subtree: true });}
   function BpNote(message, level = 'info', caller = 'BloggerPemula') {const timestamp = new Date().toLocaleTimeString();const context = window.self === window.top ? 'top' : 'iframe';
-    const BpMessage = `[BASS V96.5] ${timestamp} [${context}] - ${level.toUpperCase()} From ${caller}: ${message}`;switch (level) {case 'warn':console.warn(BpMessage);break;case 'error':console.error(BpMessage);break;case 'debug':console.log(BpMessage);break;default:console.log(BpMessage);}}
+    const BpMessage = `[BASS V96.5] ${timestamp} [${context}] - ${level.toUpperCase()} From ${caller}: ${message}`;switch (level) {case 'warn':void 0;break;case 'error':void 0;break;case 'debug':void 0;break;default:void 0;}}
   function EnableRCF() {if (CloudPS(true, true, false)) return;var events = ['contextmenu', 'copy', 'cut', 'paste', 'select', 'selectstart','dragstart', 'drop'];function preventDefaultActions(event) {event.stopPropagation();}events.forEach(function(eventName) {document.addEventListener(eventName, preventDefaultActions, true);});}
   function Request(url, options = {}) {return new Promise(function(resolve, reject) {GM_xmlhttpRequest({ method: options.method ?? "GET", url, responseType: options.responseType ?? "json", headers: options.headers, data: options.data, onload: function(response) {resolve(response.response);}});});}
   function Listener(callback) {if (CloudPS(true, true, true)) return;const originalOpen = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function(method, url) {this.addEventListener("load", () => { this.method = method;this.url = url;callback(this);}); originalOpen.apply(this, arguments);};}
@@ -236,21 +236,21 @@
     const expires = days ? `; expires=${date.toUTCString()}` : '';document.cookie = `${name}=${value}${expires}; path=/`;BpNote(`Cookie "${name}" telah diatur dengan nilai "${value}".`);} else if (action === 'read') {
     if (!name) {BpNote('Nama cookie harus disediakan untuk mode "read".', 'error');return;}const cookieName = name + "=";const decodedCookie = decodeURIComponent(document.cookie);const cookieArray = decodedCookie.split(';');
     for (let i = 0; i < cookieArray.length; i++) {let cookie = cookieArray[i];while (cookie.charAt(0) === ' ') {cookie = cookie.substring(1);}if (cookie.indexOf(cookieName) === 0) {return cookie.substring(cookieName.length, cookie.length);}}return "";} else {BpNote('Mode tidak valid. Gunakan "set" atau "read".', 'error');}}
-  function CloudPS(checkFrames = false, captchaSite = false, checkFlare = true) {if (checkFrames && window.self !== window.top) {BpNote('Bypass Function Canceled Because Iframe Detected ', 'info');return true;}if (checkFlare && document.title === 'Just a moment...' || elementExists(['.spa','cer-','top','.s','pace','r.','cor','e-m','sg'].join(''))) {BpNote("Bypass Function Canceled on Cloudflare Page ", 'info');return true;}
+  function CloudPS(checkFrames = false, captchaSite = false, checkFlare = true) {if (checkFrames && window.self !== window.top) {BpNote('Bypass Function Canceled Because Iframe Detected ', 'info');return true;}if (checkFlare && document.title === 'Just a moment...' || elementExists(['.spa','ce','r-to','p.','spa','cer.','core','-ms','g'].join(''))) {BpNote("Bypass Function Canceled on Cloudflare Page ", 'info');return true;}
     if (captchaSite) {const captchaDomains = [/\.google\.com$/,/\.recaptcha\.net$/,/\.hcaptcha\.com$/,/\.cloudflare\.com$/];const host = location.host.toLowerCase();if (captchaDomains.some(regex => regex.test(host))) {BpNote(`Bypass Function Canceled on This Sites`, 'info');return true;}}return false;}
   function notify(txt, clicktocopy = false, clicktoclose = false, duration = cfg.get('SetDelay')) {const m = document.createElement('div');m.style.padding = '10px 20px';m.style.zIndex = 10000;m.style.position = 'fixed';m.style.width = `970px`;m.style.top = '10px';m.style.transform = 'translateX(-50%)';
     m.style.left = '50%';m.style.fontFamily = 'Arial, sans-serif';m.style.fontSize = '16px';m.style.color = 'white';m.style.textAlign = 'center';m.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';m.style.boxSizing = 'border-box';m.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.5)';m.style.cursor = 'pointer';
     const mainText = document.createElement('div');mainText.innerText = txt.replace('@', duration);m.appendChild(mainText);const actionText = document.createElement('span');actionText.style.position = 'absolute';actionText.style.right = '10px';actionText.style.bottom = '5px';actionText.style.fontSize = '12px';actionText.style.color = 'white';actionText.style.userSelect = 'none';
     if (clicktocopy) {actionText.innerText = 'Click to Copy';} else if (clicktoclose) {actionText.innerText = 'Click to Close';}m.appendChild(actionText);document.body.appendChild(m);m.addEventListener('click', () => {if (clicktocopy) {navigator.clipboard.writeText(txt.replace('@', duration)).then(() => {mainText.innerText = 'Copied to clipboard!';
-    setTimeout(() => {document.body.removeChild(m);clearInterval(timerId);}, 1000);}).catch(err => {console.error('Failed to copy text: ', err);});}if (clicktoclose) {document.body.removeChild(m);clearInterval(timerId);}});const timerId = setInterval(() => {duration -= 1;if (duration <= 0) {clearInterval(timerId);} else {mainText.innerText = txt.replace('@', duration);}}, 1000);}
+    setTimeout(() => {document.body.removeChild(m);clearInterval(timerId);}, 1000);}).catch(err => {void 0;});}if (clicktoclose) {document.body.removeChild(m);clearInterval(timerId);}});const timerId = setInterval(() => {duration -= 1;if (duration <= 0) {clearInterval(timerId);} else {mainText.innerText = txt.replace('@', duration);}}, 1000);}
   function NoFocus() {if (CloudPS(true, true, false)) return;window.mouseleave = true;window.onmouseover = true;document.hasFocus = () => true;if (!Object.getOwnPropertyDescriptor(document, 'webkitVisibilityState')?.get) {Object.defineProperty(document, 'webkitVisibilityState', {get: () => 'visible',configurable: true});}
     if (!Object.getOwnPropertyDescriptor(document, 'visibilityState')?.get) {Object.defineProperty(document, 'visibilityState', {get: () => 'visible',configurable: true});}if (!Object.getOwnPropertyDescriptor(document, 'hidden')?.get) {Object.defineProperty(document, 'hidden', {get: () => false,configurable: true});}
     const eventOptions = {capture: true,passive: true};const ensureVisibility = () => {if (document.hidden !== false) {Object.defineProperty(document, 'hidden', {get: () => false,configurable: true});}};ensureVisibility();window.addEventListener('focus', e => e.stopImmediatePropagation(), eventOptions);window.addEventListener('blur', e => e.stopImmediatePropagation(), eventOptions);}
   function CaptchaDone(callback, checkInterval = 1000) {if (CloudPS()) return;const window = unsafeWindow;if (typeof callback !== 'function') {BpNote('Callback harus berupa fungsi', 'error');return;}let intervalId;
-    const checkCaptcha = () => {try {if (elementExists(['.i','conc','apt','cha','-mo','da','l__b','od','y-ch','eck','mark'].join(''))) {clearInterval(intervalId);callback();return;}
-    if (elementExists("iframe[src^='https:
+    const checkCaptcha = () => {try {if (elementExists(['.ico','nca','ptch','a-mo','dal_','_bod','y-','chec','km','ar','k'].join(''))) {clearInterval(intervalId);callback();return;}
+    if (elementExists("iframe[src^='https://newassets.hcaptcha.com']")) {if (window.hcaptcha && typeof window.hcaptcha.getResponse === 'function') {const response = window.hcaptcha.getResponse();if (response && response.length > 0) {clearInterval(intervalId);callback();return;}}}
     if (elementExists("input[name='cf-turnstile-response']")) {if (window.turnstile && typeof window.turnstile.getResponse === 'function') {const response = window.turnstile.getResponse();if (response && response.length > 0) {clearInterval(intervalId);callback();return;}}}
-    if (elementExists("iframe[title='reCAPTCHA']")) {if (window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {const response = window.grecaptcha.getResponse();if (response && response.length > 0) {clearInterval(intervalId);callback();return;}}}} catch (error) {console.error('Error checking captcha:', error);}};intervalId = setInterval(checkCaptcha, checkInterval);}
+    if (elementExists("iframe[title='reCAPTCHA']")) {if (window.grecaptcha && typeof window.grecaptcha.getResponse === 'function') {const response = window.grecaptcha.getResponse();if (response && response.length > 0) {clearInterval(intervalId);callback();return;}}}} catch (error) {void 0;}};intervalId = setInterval(checkCaptcha, checkInterval);}
   function BpAnswer(input, mode = 'math') {if (mode === 'math') {let text = input.replace(/^(Solve:|What is)\s*/i, '').replace(/[=?]/g, '').trim();text = text.replace(/[x×]/g, '*').replace(/÷/g, '/').replace(/\^/g, '**');if (text.startsWith('sqrt(')) {const num = parseFloat(text.match(/sqrt\((\d+\.?\d*)\)/)?.[1]);return { result: num ? Math.floor(Math.sqrt(num)) : null, op: null, a: null, b: null };}
     const match = text.match(/(\d+\.?\d*)\s*([+\-*/%^])\s*(\d+\.?\d*)/);if (!match) return { result: null, op: null, a: null, b: null };const [, n1, op, n2] = match, a = parseFloat(n1), b = parseFloat(n2);const isRounded = text.includes('rounded to integer');let result;switch (op) {case '+': result = a + b; break;case '-': result = a - b; break;case '*': result = a * b; break;case '/': result = isRounded ? Math.floor(a / b) : a / b; break;
     case '%': result = a % b; break;case '**': result = Math.pow(a, b); break;default:BpNote('Operator tidak dikenal: ' + op, 'error');result = null;}return { result, op, a, b };} else if (mode === 'sum') {const numbers = input.replace(/\s/g, '').match(/[+\-]?(\d+\.?\d*)/g) || [];return numbers.reduce((sum, val) => parseFloat(sum) + parseFloat(val), 0);} else if (mode === 'captcha') {const numcode = bp('input.captcha_code');
@@ -266,11 +266,11 @@
     document.createElement = new Proxy(SavedMethods.makeElement, {apply: (target, context, args) => {const newNode = target.apply(context, args);if (args[0].toLowerCase() === "iframe") {newNode.addEventListener("load", () => {try {newNode.contentWindow.console = { ...console };newNode.contentWindow.Function.prototype.constructor = window.Function.prototype.constructor;} catch (err) {}});}return newNode;}});
     Object.keys(SavedMethods).forEach(method => {if (method in console) Object.defineProperty(console, method, { configurable: false, writable: false });});if (cfg.get('AntiDebug')) {const baseTiming = performance.now;BpNote("Performance Modified For Anti-Debug Protection");performance.now = () => baseTiming() + Math.random() * 2;}}
   function CheckVisibility(selector, operatorOrCallback, textCondition, callback, actionOnVisible = true) {if (CloudPS()) return;function isElementVisible(elem) {if (!elem) return false;if (!elem.offsetHeight && !elem.offsetWidth) return false;if (getComputedStyle(elem).visibility === 'hidden') return false;return true;}
-    function checkTextCondition(textCondition) {try {const conditionParts = textCondition.split(/(==|!=)/);if (conditionParts.length !== 3) {console.error('Invalid text condition format:', textCondition);return false;}const selectorPart = conditionParts[0].trim();const selector = selectorPart.replace("bp('", "").replace("').innerText", "").trim();
+    function checkTextCondition(textCondition) {try {const conditionParts = textCondition.split(/(==|!=)/);if (conditionParts.length !== 3) {void 0;return false;}const selectorPart = conditionParts[0].trim();const selector = selectorPart.replace("bp('", "").replace("').innerText", "").trim();
     const expectedValue = conditionParts[2].trim().replace(/['"]/g, '');const elem = bp(selector);if (!elem) return false;const actualValue = elem.innerText.trim();if (conditionParts[1].trim() === '==') {return actualValue.includes(expectedValue);} else if (conditionParts[1].trim() === '!=') {return !actualValue.includes(expectedValue);}return false;} catch (error) {
-    console.error('Error evaluating text condition:', error);return false;}}if (typeof operatorOrCallback === 'function') {const callbackFn = operatorOrCallback;const checkInterval = 1000;const intervalId = setInterval(() => {try {const elem = bp(selector);const isVisible = isElementVisible(elem);if ((actionOnVisible && isVisible) || (!actionOnVisible && !isVisible)) {clearInterval(intervalId);callbackFn();}} catch (error) {
-    console.error('Error checking visibility:', error);}}, checkInterval);} else if (typeof operatorOrCallback === 'string' && (operatorOrCallback === '&&' || operatorOrCallback === '||')) {const operator = operatorOrCallback;const checkInterval = 1000;const intervalId = setInterval(() => {try {const elem = bp(selector);const isVisible = isElementVisible(elem);const isTextConditionMet = checkTextCondition(textCondition);
-    if ((operator === '&&' && isVisible && isTextConditionMet) || (operator === '||' && (isVisible || isTextConditionMet))) {clearInterval(intervalId);callback();}} catch (error) {console.error('Error checking visibility and text condition:', error);}}, checkInterval);} else {console.error('Parameter tidak valid.');}}
+    void 0;return false;}}if (typeof operatorOrCallback === 'function') {const callbackFn = operatorOrCallback;const checkInterval = 1000;const intervalId = setInterval(() => {try {const elem = bp(selector);const isVisible = isElementVisible(elem);if ((actionOnVisible && isVisible) || (!actionOnVisible && !isVisible)) {clearInterval(intervalId);callbackFn();}} catch (error) {
+    void 0;}}, checkInterval);} else if (typeof operatorOrCallback === 'string' && (operatorOrCallback === '&&' || operatorOrCallback === '||')) {const operator = operatorOrCallback;const checkInterval = 1000;const intervalId = setInterval(() => {try {const elem = bp(selector);const isVisible = isElementVisible(elem);const isTextConditionMet = checkTextCondition(textCondition);
+    if ((operator === '&&' && isVisible && isTextConditionMet) || (operator === '||' && (isVisible || isTextConditionMet))) {clearInterval(intervalId);callback();}} catch (error) {void 0;}}, checkInterval);} else {void 0;}}
   function TrustMe() {if (CloudPS(true, true, true)) return;const sandbox = new Proxy(window, {get(target, key) {if (key === 'Object') {return new Proxy(Object, {get(objTarget, objKey) {if (objKey === 'freeze') {return function(obj) {BpNote("Object.freeze disabled in sandbox.", 'warn');return obj;};}return Reflect.get(objTarget, objKey);}});}return Reflect.get(target, key);}});
     const originalAddEventListener = EventTarget.prototype.addEventListener;EventTarget.prototype.addEventListener = function(type, listener, options) {if (type === 'message' || typeof listener !== 'function') {return originalAddEventListener.call(this, type, listener, options);}const wrappedListener = function(event) {let clonedEvent;try {if (event instanceof MessageEvent) {
     clonedEvent = new MessageEvent(event.type, {data: event.data,origin: event.origin,source: event.source,lastEventId: event.lastEventId,ports: event.ports,bubbles: event.bubbles,cancelable: event.cancelable,composed: event.composed});} else if (event instanceof MouseEvent) {clonedEvent = new MouseEvent(event.type, {bubbles: event.bubbles,cancelable: event.cancelable,composed: event.composed,clientX: event.clientX,
@@ -291,8 +291,8 @@
   function DoIfExists(query, actionOrTime = 'click', timeInSecOrFuncName = 1, funcName = 'setTimeout') {let action = 'click';let time = 1;let timerFuncName = 'setTimeout';if (typeof actionOrTime === 'number') {time = actionOrTime;timerFuncName = typeof timeInSecOrFuncName === 'string' ? timeInSecOrFuncName : 'setTimeout';} else if (typeof actionOrTime === 'string') {action = actionOrTime;time = typeof timeInSecOrFuncName === 'number' ? timeInSecOrFuncName : 1;timerFuncName = typeof funcName === 'string' ? funcName : 'setTimeout';}
     function GetForm(FormName) {const forms = document.forms;for (let i = 0; i < forms.length; i++) {if (FormName === 'mdn') {const form = forms[i].innerHTML;if (form.includes('Step')) {return forms[i];}} else if (FormName === 'Allin1') {const bait = forms[i].action;if (/bypass.html|adblock.html/.test(bait)) continue;return forms[i];}}return null;}
     let element;if (query === 'mdn' || query === 'Allin1') {element = GetForm(query);} else {element = bp(query);}if (element) {if (typeof element[action] === 'function') {if (timerFuncName === 'setTimeout' || timerFuncName === 'setInterval') {const timerFunc = window[timerFuncName];if (timerFuncName === 'setTimeout') {timerFunc(() => {
-    try {element[action]();BpNote(`Action "${action}" was successfully executed on element "${query}".`);} catch (error) {console.error(`Action "${action}" failed on element "${query}":`, error);}}, time * 1000);} else if (timerFuncName === 'setInterval') {const intervalId = timerFunc(() => {try {if (elementExists(query)) {const currentElement = bp(query);currentElement[action]();BpNote(`Action "${action}" was successfully executed on element "${query}".`);} else {BpNote(`Element "${query}" not found.`,'error');
-    clearInterval(intervalId);}} catch (error) {console.error(`Aksi "${action}" Gagal pada elemen "${query}":`, error);clearInterval(intervalId);}}, time * 1000);BpNote(`Interval ID: ${intervalId}`);}} else {BpNote(`Timer tidak valid. Gunakan "setTimeout" atau "setInterval".`,'error');}} else {BpNote(`Elemen "${query}" tidak memiliki metode "${action}".`,'error');}} else {BpNote(`Elemen "${query}" tidak ditemukan.`,'error');}}
+    try {element[action]();BpNote(`Action "${action}" was successfully executed on element "${query}".`);} catch (error) {void 0;}}, time * 1000);} else if (timerFuncName === 'setInterval') {const intervalId = timerFunc(() => {try {if (elementExists(query)) {const currentElement = bp(query);currentElement[action]();BpNote(`Action "${action}" was successfully executed on element "${query}".`);} else {BpNote(`Element "${query}" not found.`,'error');
+    clearInterval(intervalId);}} catch (error) {void 0;clearInterval(intervalId);}}, time * 1000);BpNote(`Interval ID: ${intervalId}`);}} else {BpNote(`Timer tidak valid. Gunakan "setTimeout" atau "setInterval".`,'error');}} else {BpNote(`Elemen "${query}" tidak memiliki metode "${action}".`,'error');}} else {BpNote(`Elemen "${query}" tidak ditemukan.`,'error');}}
   function BypassedByBloggerPemula(match, exclude, data, url = '', blog = false, all = false) {if (CloudPS()) return;if (typeof exclude === 'function') {data = exclude;exclude = null;url = '';blog = false;all = false;}if (!new RegExp(match).test(location.host)) return;if (exclude && new RegExp(exclude).test(location.host)) {BpNote(`Domain ${location.host} Excluded`, 'info');return;}if (typeof data === 'function') {try {data();} catch (e) {BpNote(`Error executing function data: ${e.message}`, 'error');}return;}
     if (typeof data === 'string') {const params = data.split(',');if (params.every(p => BpParams.has(p.replace(/\+[0-9]+/, '')))) {const use = params[0];let value = all ? BpParams.getAll(use.replace(/\+[0-9]+/, '')).find(u => new RegExp(match).test(u)) : BpParams.get(use.replace(/\+[0-9]+/, ''));if (!value || value.includes('st?')) {value = extractFlexibleUrl(use);}if (value) redirect(url + value, blog);} else {const value = extractFlexibleUrl(data);if (value) redirect(url + value, blog);}return;}let dataObj = data;
     if (Array.isArray(data)) {dataObj = {'/': data};}if (typeof dataObj !== 'object' || dataObj === null) {BpNote('Invalid data type: data must be a function, string, array, or object', 'error');return;}if (!(location.pathname in dataObj)) {BpNote(`Pathname ${location.pathname} not found in data`, 'info');return;}const [key, value] = dataObj[location.pathname];let finalValue = '';if (typeof key === 'object' && key.test(location.search)) {finalValue = value + RegExp.$1;} else if (BpParams.has(key)) {finalValue = value + BpParams.get(key);} else {finalValue = extractFlexibleUrl('url');}
@@ -301,30 +301,30 @@
   function BlockPopup() {const window = unsafeWindow;const originalOpen = window.open;function createNotification(url, callback) {const div = document.createElement('div');div.className = 'popup-notification';const shadow = div.attachShadow({mode: 'open'});
       shadow.innerHTML = `<style>:host { position: fixed; top: 15px; right: 15px; z-index: 9999; font-family: Arial, sans-serif; }.popup { background: #fff; border: 2px solid #333; padding: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.3); max-width: 350px; border-radius: 5px; }.title { font: bold 16px Arial; color: #000; margin-bottom: 10px; padding-right: 20px; position: relative; }.url { font-size: 14px; color: #222; word-break: break-all; background: #f5f5f5; padding: 8px; border-radius: 3px; margin-bottom: 15px; }.buttons { display: flex; gap: 10px; }
       button { font: bold 14px Arial; padding: 8px 15px; cursor: pointer; border: none; border-radius: 3px; transition: background 0.2s; }.allow { background: #4CAF50; color: #fff; } .allow:hover { background: #45a049; }.block { background: #f44336; color: #fff; } .block:hover { background: #da190b; }.whitelist { background: #2196F3; color: #fff; opacity: 0.6; cursor: not-allowed; }.reload { background: #FFC107; color: #000; } .reload:hover { background: #FFB300; }.close { position: absolute; top: 0; right: 0; background: none; border: none; font-size: 16px; cursor: pointer; color: #333; }.close:hover { color: #f44336; }
-      </style><div class="popup"><div class="title">Popup Request<button class="close">✕</button></div><div class="url">${url || 'about:blank'}</div><div class="buttons"><button class="allow">Open</button><button class="whitelist" title="Sementara Belum Bisa di Gunakan">Whitelist</button><button class="block">Block</button><button class="reload">Reload</button></div></div>`;const remove = () => div.remove();shadow.querySelector(['.all','ow'].join('')).onclick = () => {callback(true);remove();};shadow.querySelector(['.bl','ock'].join('')).onclick = () => {callback(false);remove();};shadow.querySelector(['.re','lo','ad'].join('')).onclick = () => {window.location.reload();remove();};
-      shadow.querySelector(['.c','lo','se'].join('')).onclick = () => {callback(false);remove();};bp(['.p','opup','-no','tif','icat','ion'].join(''))?.remove();document.body.appendChild(div);}window.open = (url, name, features) => new Promise(resolve => createNotification(url, shouldOpen => resolve(shouldOpen ? originalOpen(url, name, features) : (BpNote(`Blocked popup to: ${url}`), null))));document.addEventListener('click', e => {const target = e.target;if (target.tagName === 'A' && target.target === '_blank' && target.href) {e.preventDefault();createNotification(target.href, shouldOpen => shouldOpen ? originalOpen(target.href) : BpNote(`Blocked onclick popup to: ${target.href}`));}}, true);
+      </style><div class="popup"><div class="title">Popup Request<button class="close">✕</button></div><div class="url">${url || 'about:blank'}</div><div class="buttons"><button class="allow">Open</button><button class="whitelist" title="Sementara Belum Bisa di Gunakan">Whitelist</button><button class="block">Block</button><button class="reload">Reload</button></div></div>`;const remove = () => div.remove();shadow.querySelector(['.al','low'].join('')).onclick = () => {callback(true);remove();};shadow.querySelector(['.b','lo','ck'].join('')).onclick = () => {callback(false);remove();};shadow.querySelector(['.r','elo','ad'].join('')).onclick = () => {window.location.reload();remove();};
+      shadow.querySelector(['.cl','ose'].join('')).onclick = () => {callback(false);remove();};bp(['.p','opu','p-','noti','fi','cati','on'].join(''))?.remove();document.body.appendChild(div);}window.open = (url, name, features) => new Promise(resolve => createNotification(url, shouldOpen => resolve(shouldOpen ? originalOpen(url, name, features) : (BpNote(`Blocked popup to: ${url}`), null))));document.addEventListener('click', e => {const target = e.target;if (target.tagName === 'A' && target.target === '_blank' && target.href) {e.preventDefault();createNotification(target.href, shouldOpen => shouldOpen ? originalOpen(target.href) : BpNote(`Blocked onclick popup to: ${target.href}`));}}, true);
       document.addEventListener('submit', e => {const form = e.target;if (form.target === '_blank' && form.action) {e.preventDefault();createNotification(form.action, shouldOpen => shouldOpen ? originalOpen(form.action) : BpNote(`Blocked form popup to: ${form.action}`));}}, true);}
 
-  BypassedByBloggerPemula(['go','cmod','.co','m'].join(''), null, 'urls', '');
+  BypassedByBloggerPemula(['goc','mod.','com'].join(''), null, 'urls', '');
   BypassedByBloggerPemula('api.gplinks.com', null, 'url', '');
-  BypassedByBloggerPemula(['rfau','cet.','com'].join(''), null, 'linkAlias', '');
+  BypassedByBloggerPemula(['rf','auc','et','.c','om'].join(''), null, 'linkAlias', '');
   BypassedByBloggerPemula('maloma3arbi.blogspot.com', null, 'link', '');
-  BypassedByBloggerPemula(['fi','nanc','en','uz.c','om'].join(''), null, 'url', 'https:
+  BypassedByBloggerPemula(['fi','na','ncen','uz.c','om'].join(''), null, 'url', 'https://financenuz.com/?web=');
   BypassedByBloggerPemula(/coinilium.net/, () => {if (BpParams.has('id')) {location = atob(BpParams.get('id'));}});
   BypassedByBloggerPemula('(inshort|youlinks|adrinolinks).in|(linkcents|nitro-link).com|clk.sh', null, 'url+2', '');
-  BypassedByBloggerPemula(['th','epra','ga','tis','hi','lc','la','ss','es.c','om'].join(''), null, 'url', 'https:
+  BypassedByBloggerPemula(['thep','ra','ga','tish','il','cla','sses','.com'].join(''), null, 'url', 'https://thepragatishilclasses.com/?adlinkfly=');
   BypassedByBloggerPemula(/blog.klublog.com/, () => {if (BpParams.has('safe')) {location = atob(BpParams.get('safe'));}});
   BypassedByBloggerPemula(/t.me/, () => {if (BpParams.has('url')) {location = decodeURIComponent(BpParams.get('url'));}});
   BypassedByBloggerPemula(/dutchycorp.space/, () => {if (BpParams.has('code')) {location = BpParams.getAll('code') + '?verif=0';}});
 
-  BypassedByBloggerPemula(/financedoze.com/, () => {if (BpParams.has('id')) {location = 'https:
+  BypassedByBloggerPemula(/financedoze.com/, () => {if (BpParams.has('id')) {location = 'https://www.google.com/url?q=https://financedoze.com';}});
   BypassedByBloggerPemula(/vk.com/, () => {if (BpParams.has('to') && location.href.includes('/away.php')) {location = decodeURIComponent(BpParams.get('to'));}});
   BypassedByBloggerPemula(/shortfaster.net/, () => {const twoMinutesAgo = Date.now() - 2 * 60 * 1000;localStorage.setItem('lastRedirectTime_site1', twoMinutesAgo.toString());});
   BypassedByBloggerPemula(/(g34new|dlgamingvn|v34down|phimsubmoi|almontsf).com|(nashib|timbertales).xyz/, () => waitForElm("#wpsafegenerate > #wpsafe-link > a[href]", safe => redirect(safe.href,false)));
   BypassedByBloggerPemula(/earnbee.xyz|zippynest.online|getunic.info/, () => {localStorage.setItem('earnbee_visit_data', JSON.stringify({firstUrl: window.location.href,timestamp: Date.now() - 180000}));});
   BypassedByBloggerPemula(/triggeredplay.com/, () => {if (location.href.includes('#')) {let trigger = new URLSearchParams(window.location.hash.substring(1));
       let redplay = trigger.get('url');if (redplay) {let decodedUrl = DecodeBase64(redplay);window.location.href = decodedUrl;}}});
-  BypassedByBloggerPemula(/ouo.io/, () => {if (BpParams.has('s') && location.href.includes('link.nevcoins.club')) {location = 'https:
+  BypassedByBloggerPemula(/ouo.io/, () => {if (BpParams.has('s') && location.href.includes('link.nevcoins.club')) {location = 'https://' + BpParams.getAll('s');} else if (BpParams.has('s')) {location = BpParams.getAll('s');}});
   BypassedByBloggerPemula(/adbtc.top/, () => {if (CloudPS(true, true, true)) return;CaptchaDone(() => {DoIfExists("input[class^=btn]");});let count = 0; setInterval(function() {if (bp("div.col.s4> a") && !bp("div.col.s4> a").className.includes("hide")) {count = 0;
     bp("div.col.s4> a").click();} else {count = count + 1;}}, 5000); window.onbeforeunload = function() {if (unsafeWindow.myWindow) {unsafeWindow.myWindow.close();}if (unsafeWindow.coinwin) {let popc = unsafeWindow.coinwin; unsafeWindow.coinwin = {}; popc.close();}};});
   BypassedByBloggerPemula(/linkbox.to/, () => {Listener(function(object) {if (object.url.includes('api/file/detail?itemId')) {BpNote(object.responseText);const {data: {itemInfo}} = JSON.parse(object.responseText);BpNote(itemInfo); redirect(itemInfo.url, false);}});});
@@ -333,64 +333,65 @@
     log: 'Disable Prompts & Notifications'}, {key: 'SameTab',action: SameTab,log: 'SameTab'},{key: 'TimerFC',action: () => BoostTimers(cfg.get('TDelay')),log: 'Fast Timer'}, {key: 'AntiDebug',action: DebugLog,log: 'Anti-Debug'}, {key: 'BlockFC',action: NoFocus,log: 'Focus Control'}, {key: 'RightFC',action: EnableRCF,log: 'Right Click Control'}, {key: 'BlockPop',
     action: BlockPopup,log: 'Popup Blocker'}];const activated = features.filter(({key}) => cfg.get(key)).map(({action,log}) => {action();return log;});if (activated.length) {BpNote(`Activated Features: ${activated.join(', ')}`, 'info');}});
   BypassedByBloggerPemula(/(youtube|youtube-nocookie).com/, () => {Object.defineProperty(document, 'hidden', {value: false,writable: false});Object.defineProperty(document, 'visibilityState', {value: 'visible',writable: false});document.addEventListener('visibilitychange', e => e.stopImmediatePropagation(), true);const waitForEl = (sel, cb, t = 1e4) => {const start = Date.now();const check = () => {const elm = bp(sel);if (elm) return cb(elm);if (Date.now() - start > t) BpNote(`Timeout: ${sel}`, 'warn'); else setTimeout(check, 500);}; setTimeout(check, 1e3);};
-    if (cfg.get('YTShort')) {const bypassShorts = () => {if (!location.pathname.startsWith('/shorts')) return;const vidId = location.pathname.split('/')[2];if (vidId) window.location.replace(`https:
+    if (cfg.get('YTShort')) {const bypassShorts = () => {if (!location.pathname.startsWith('/shorts')) return;const vidId = location.pathname.split('/')[2];if (vidId) window.location.replace(`https://www.youtube.com/watch?v=${vidId}`);};bypassShorts();document.addEventListener('yt-navigate-start', bypassShorts);}});
   BypassedByBloggerPemula('(cryptowidgets|melodyspot|carsmania|cookinguide|tvseriescentral|cinemascene|hobbymania|plantsguide|furtnitureplanet|petsguide|gputrends|gamestopia|ountriesguide|carstopia|makeupguide|gadgetbuzz|coinsvalue|coinstrend|coinsrise|webfreetools|wanderjourney|languagefluency|giftmagic|bitwidgets|virtuous-tech|retrocove|vaultfind|geotides|renovatehub|playallgames|countriesguide).net|(freeoseocheck|insurancexguide|funplayarcade|origamiarthub|fitbodygenius|illustrationmaster|selfcareinsights|constructorspro|ecofriendlyz|virtualrealitieshub|wiki-topia|techiephone|brewmasterly|teknoasian|lifeprovy|chownest|mythnest|homesteadfeast|gizmoera|tastywhiz|speakzyo).com|(bubblix|dailytech-news).eu|(biit|carfocus).site|coinscap.info|insurancegold.in|wii.si', TrustMe);
-  BypassedByBloggerPemula(/modsfire.com/, () => { if (!location.pathname.startsWith('/download')) { console.log("ONLY solve Cloudflare captcha and DO NOT click anything else!!!"); CaptchaDone(() => { modsfireDownload(); }); } else { modsfireDownload(); } });
+  BypassedByBloggerPemula(/modsfire.com/, () => { if (!location.pathname.startsWith('/download')) { void 0; CaptchaDone(() => { modsfireDownload(); }); } else { modsfireDownload(); } });
   function modsfireDownload() { DoIfExists('a.download-button', 3); waitForElm("a.download-button[href]", safe => { redirect(safe.href, false); DoIfExists("a[href*='/d/']", safe => { fetch(safe.href).then(response => { if (!response.ok) throw new Error('Network response was not ok'); return response.text(); }).then(data => {}).catch(error => {}); }); }); }
 
-  const sl = (h => {switch (h.host) {case 'go.paylinks.cloud': if (/^\/([a-zA-Z0-9]{10,12})$/.test(h.pathname)) {return 'https:
+  const sl = (h => {switch (h.host) {case 'go.paylinks.cloud': if (/^\/([a-zA-Z0-9]{10,12})$/.test(h.pathname)) {return 'https://paylinks.cloud/' + RegExp.$1;} break;case ['mul','tiu','p.','io'].join(''): if (h.href.includes('/download/')) return h.href.replace('download/', 'en/mirror/'); break;
       case 'www.google.com': if (h.pathname === '/url' && h.searchParams.has('q')) {return h.searchParams.get('q');} else if (h.pathname === '/url' && h.searchParams.has('url')) {return h.searchParams.get('url');}break;default: break;}})(new URL(location.href));if (sl) {location.href = sl;}
 
   if (['interactive', 'complete'].includes(document.readyState)) {onHtmlLoaded();} else {document.addEventListener('DOMContentLoaded', onHtmlLoaded);}
   function onHtmlLoaded() {
     const bas = (h => {const b = h.pathname === '/verify/' && /^\?([^&]+)/.test(h.search); const result = {isNotifyNeeded: false,redirectDelay: 0,link: undefined};
-    switch (h.host) {case ['gam','ez','igg.','com'].join(''): if (b) {meta('https:
+    switch (h.host) {case ['gam','ezi','gg.','com'].join(''): if (b) {meta('https://get.megafly.in/' + RegExp.$1);} break;case 'shrs.link': case ['shar','eus.','io'].join(''):if (/^\/old\/([^\/]+)/.test(h.pathname)) {return 'https://jobform.in/?link=' + RegExp.$1;} break;
 
+      default: break;}})(new URL(location.href)); if (bas) {const {isNotifyNeeded, redirectDelay, link} = bas;
       if (isNotifyNeeded) {notify(`Redirecting...`);}setTimeout(() => {location.href = link;}, redirectDelay * 1000);}
 
-    BypassedByBloggerPemula(/the2.link/, () => {DoIfExists(['#g','et','-l','ink-','bt','n'].join(''),3);});
-    BypassedByBloggerPemula(/keeplinks.org/, () => {DoIfExists(['#b','tnch','an','ge'].join(''), 2);});
-    BypassedByBloggerPemula(/forex-22.com/, () => {DoIfExists(['#c','onti','nu','ebut','to','n'].join(''),3);});
-    BypassedByBloggerPemula(/1shortlink.com/, () => {DoIfExists(['#red','irec','t-li','nk'].join(''), 3);});
-    BypassedByBloggerPemula(/1ink.cc|cuturl.cc/, () => {DoIfExists(['#cou','ntin','gbt','n'].join(''), 1);});
+    BypassedByBloggerPemula(/the2.link/, () => {DoIfExists(['#get','-li','nk-b','tn'].join(''),3);});
+    BypassedByBloggerPemula(/keeplinks.org/, () => {DoIfExists(['#b','tnch','ang','e'].join(''), 2);});
+    BypassedByBloggerPemula(/forex-22.com/, () => {DoIfExists(['#c','onti','nueb','utto','n'].join(''),3);});
+    BypassedByBloggerPemula(/1shortlink.com/, () => {DoIfExists(['#r','edi','rect','-lin','k'].join(''), 3);});
+    BypassedByBloggerPemula(/1ink.cc|cuturl.cc/, () => {DoIfExists(['#co','unt','in','gbtn'].join(''), 1);});
     BypassedByBloggerPemula(/1short.io/, () => {DoIfExists(['#cou','nt','Down','Fo','rm'].join(''), 'submit', 7);});
-    BypassedByBloggerPemula(/disheye.com/, () => {DoIfExists(['#red','ire','ctF','orm'].join(''), 'submit', 3);});
-    BypassedByBloggerPemula(/aysodamag.com/, () => {DoIfExists(['#l','ink','1s','-f','or','m'].join(''), 'submit',3);});
+    BypassedByBloggerPemula(/disheye.com/, () => {DoIfExists(['#red','irec','tFo','rm'].join(''), 'submit', 3);});
+    BypassedByBloggerPemula(/aysodamag.com/, () => {DoIfExists(['#lin','k1','s-fo','rm'].join(''), 'submit',3);});
     BypassedByBloggerPemula(/cryptonewssite.rf.gd/, () => {DoIfExists('#dynamic-button a', 2);});
-    BypassedByBloggerPemula(/1bitspace.com/, () => {DoIfExists(['.but','ton-','elem','en','t-','ver','ifi','cati','on'].join(''),3);});
-    BypassedByBloggerPemula(/cshort.org/, () => {DoIfExists(['.ti','mer.','re','dire','ct'].join(''), 3, 'setInterval');});
+    BypassedByBloggerPemula(/1bitspace.com/, () => {DoIfExists(['.b','ut','to','n-','elem','en','t-ve','rif','ica','tio','n'].join(''),3);});
+    BypassedByBloggerPemula(/cshort.org/, () => {DoIfExists(['.t','ime','r.re','dire','ct'].join(''), 3, 'setInterval');});
     BypassedByBloggerPemula(/revlink.pro/, () => {DoIfExists('#main-content-wrapper > button',2);});
     BypassedByBloggerPemula(/panyhealth.com/, () => {DoIfExists("form[method='get']", 'submit',3);});
-    BypassedByBloggerPemula(/minhapostagem.top/, () => {ReadytoClick(['#a','lf','_c','on','ti','nue.','al','f_b','utt','on'].join(''), 3);});
+    BypassedByBloggerPemula(/minhapostagem.top/, () => {ReadytoClick(['#al','f_c','ont','inue','.alf','_bu','tto','n'].join(''), 3);});
     BypassedByBloggerPemula(/playpaste.com/, () => {CaptchaDone(() => {DoIfExists('button.btn');});});
     BypassedByBloggerPemula(/sfl.gl/, () => {if (BpParams.has('u')) {meta(atob(BpParams.get('u')));}; DoIfExists('button:innerText("OPEN LINK")', 2);});
     BypassedByBloggerPemula(/lanza.me/, () => waitForElm('a#botonGo', lz => redirect(lz.href, false)));
-    BypassedByBloggerPemula(/jioupload.icu/, () => {CaptchaDone(() => {DoIfExists(['#c','onti','nu','eBtn'].join(''));});});
+    BypassedByBloggerPemula(/jioupload.icu/, () => {CaptchaDone(() => {DoIfExists(['#con','tinu','eBtn'].join(''));});});
     BypassedByBloggerPemula(/lolinez.com/, () => waitForElm('p#url a', lol => redirect(lol.href, false)));
-    BypassedByBloggerPemula(/(fc-lc|thotpacks).xyz/, () => {DoIfExists(['#in','vis','ibl','eC','aptc','ha','Shor','tl','in','k'].join(''), 3);});
-    BypassedByBloggerPemula(/offerwall.me|ewall.biz/, () => {CaptchaDone(() => {DoIfExists(['#su','bm','it','Btn'].join(''));});});
-    BypassedByBloggerPemula(/shortlinks2btc.somee.com/, () => {CaptchaDone(() => {DoIfExists(['#btL','og','in'].join(''));});});
+    BypassedByBloggerPemula(/(fc-lc|thotpacks).xyz/, () => {DoIfExists(['#in','visi','bleC','aptc','haSh','ort','lin','k'].join(''), 3);});
+    BypassedByBloggerPemula(/offerwall.me|ewall.biz/, () => {CaptchaDone(() => {DoIfExists(['#su','bm','it','Bt','n'].join(''));});});
+    BypassedByBloggerPemula(/shortlinks2btc.somee.com/, () => {CaptchaDone(() => {DoIfExists(['#b','tLo','gi','n'].join(''));});});
     BypassedByBloggerPemula(/kisalt.digital/, () => {if (BpParams.has('u')) {meta(atob(BpParams.get('u')));}});
     BypassedByBloggerPemula(/linksly.co/, () => waitForElm('div.col-md-12 a', lsl => redirect(lsl.href, false)));
-    BypassedByBloggerPemula(/surl.li|surl.gd/, () => waitForElm(['#red','irec','t-','bu','tto','n'].join(''), surl => redirect(surl.href)));
-    BypassedByBloggerPemula(/dogefury.com|thanks.tinygo.co/, () => {DoIfExists(['#for','m-c','on','tin','ue'].join(''), 'submit', 2);});
-    BypassedByBloggerPemula(/lksfy.com/, () => {CaptchaDone(() => {DoIfExists(['.ge','t-','li','nk','.bt','n-p','rim','ary','.bt','n'].join(''),1);});});
-    BypassedByBloggerPemula(/almontsf.com/, () => {ReadytoClick(['#ne','xtB','tn'].join(''),2);ReadytoClick('a.btn-moobiedat', 3);});
+    BypassedByBloggerPemula(/surl.li|surl.gd/, () => waitForElm(['#red','ir','ect-','butt','on'].join(''), surl => redirect(surl.href)));
+    BypassedByBloggerPemula(/dogefury.com|thanks.tinygo.co/, () => {DoIfExists(['#fo','rm','-co','nti','nu','e'].join(''), 'submit', 2);});
+    BypassedByBloggerPemula(/lksfy.com/, () => {CaptchaDone(() => {DoIfExists(['.g','et','-lin','k.b','tn-p','rima','ry.','btn'].join(''),1);});});
+    BypassedByBloggerPemula(/almontsf.com/, () => {ReadytoClick(['#nex','tBt','n'].join(''),2);ReadytoClick('a.btn-moobiedat', 3);});
     BypassedByBloggerPemula(/rotizer.net/, () => {CaptchaDone(() => {DoIfExists('button:innerText("Confirm")');});});
-    BypassedByBloggerPemula(/(blogsward|coinjest).com|coinsimulator.(io|online)/, () => {waitForElm(['#co','ntin','ueBt','n'].join(''), afBtn => afBtn.click());});
+    BypassedByBloggerPemula(/(blogsward|coinjest).com|coinsimulator.(io|online)/, () => {waitForElm(['#co','ntin','ueB','tn'].join(''), afBtn => afBtn.click());});
     BypassedByBloggerPemula(/render-state.to/, () => {SameTab();if (BpParams.has('link')) {unsafeWindow.goToLink();}});
     BypassedByBloggerPemula(/linkforearn.com/, () => waitForElm('#shortLinkSection a', linkf => redirect(linkf.href)));
-    BypassedByBloggerPemula(/downfile.site/, () => {DoIfExists('button.h-captcha', 2);DoIfExists(['#me','gaur','l-su','bmit'].join(''), 3);});
+    BypassedByBloggerPemula(/downfile.site/, () => {DoIfExists('button.h-captcha', 2);DoIfExists(['#meg','au','rl-s','ubmi','t'].join(''), 3);});
     BypassedByBloggerPemula(/enlacito.com/, () => {setTimeout(() => {redirect(unsafeWindow.DYykkzwP,false);}, 2 * 1000);});
     BypassedByBloggerPemula(/adtival.network/, () => {if (BpParams.has('shortid')) {meta(atob(BpParams.get('shortid')));}});
-    BypassedByBloggerPemula(/imagereviser.com/, () => {CheckVisibility(['.ti','ck','.wg','ico','n'].join(''), () => {DoIfExists(['.b','otto','m_b','tn'].join(''));});});
+    BypassedByBloggerPemula(/imagereviser.com/, () => {CheckVisibility(['.t','ick','.w','gic','on'].join(''), () => {DoIfExists(['.b','ott','om_','btn'].join(''));});});
     BypassedByBloggerPemula(/amanguides.com/, () => waitForElm('#wpsafe-link > .bt-success', ag => redirect(ag.href, false)));
-    BypassedByBloggerPemula(/stockmarg.com/, () => {DoIfExists(['#cod','exa'].join(''), 'submit', 3);DoIfExists(['#ope','n-c','ont','inue','-b','tn'].join(''), 4);});
+    BypassedByBloggerPemula(/stockmarg.com/, () => {DoIfExists(['#c','od','exa'].join(''), 'submit', 3);DoIfExists(['#o','pen','-co','nti','nu','e-bt','n'].join(''), 4);});
     BypassedByBloggerPemula(/michaelemad.com|7misr4day.com/, () => waitForElm('a.s-btn-f', mld => redirect(mld.href, false)));
-    BypassedByBloggerPemula(/(dramaticqueen|emubliss).com/, () => {DoIfExists(['#not','aro','bot','.bu','tt','on'].join(''),3);DoIfExists(['#btn','7'].join(''),4);});
-    BypassedByBloggerPemula(/(grtjobs|jksb).in/, () => {CheckVisibility(['.s','tep'].join(''), () => {unsafeWindow.handleContinueClick();});});
+    BypassedByBloggerPemula(/(dramaticqueen|emubliss).com/, () => {DoIfExists(['#n','otar','obo','t.bu','tt','on'].join(''),3);DoIfExists(['#b','tn7'].join(''),4);});
+    BypassedByBloggerPemula(/(grtjobs|jksb).in/, () => {CheckVisibility(['.ste','p'].join(''), () => {unsafeWindow.handleContinueClick();});});
     BypassedByBloggerPemula(/tii.la|oei.la|iir.la|tvi.la|oii.la|tpi.li|lnbz.la|srnky.com/, () => {CaptchaDone(() => {DoIfExists(['#co','ntin','ue'].join(''));});});
-    BypassedByBloggerPemula(/(bnbfree|freeth|freebitco).in/, () => {CaptchaDone(() => {DoIfExists(['#fre','e_pl','ay_','fo','rm_','but','to','n'].join(''));});});
+    BypassedByBloggerPemula(/(bnbfree|freeth|freebitco).in/, () => {CaptchaDone(() => {DoIfExists(['#f','ree','_pla','y_fo','rm','_b','utto','n'].join(''));});});
     BypassedByBloggerPemula(/8tm.net/, () => waitForElm('a.btn.btn-secondary.btn-block.redirect', tm => redirect(tm.href, false)));
     BypassedByBloggerPemula(/bestfonts.pro/, () => waitForElm('.download-font-button > a:nth-child(1)', pro => redirect(pro.href)));
     BypassedByBloggerPemula(/ouo.io|ouo.press/, async function() {await sleep(4000);ReadytoClick('button#btn-main.btn.btn-main');});
@@ -398,81 +399,81 @@
     BypassedByBloggerPemula(/noodlemagazine.com/, () => waitForElm('a#downloadLink.downloadBtn', mag => redirect(mag.href, false)));
     BypassedByBloggerPemula(/paycut.pro/, () => {if (location.href.includes('/ad/')) {location = location.href.replace('ad/', '');}});
     BypassedByBloggerPemula(/askpaccosi.com|cryptomonitor.in/, () => {CaptchaDone(() => {DoIfExists('form[name="dsb"]', 'submit');});});
-    BypassedByBloggerPemula(/forex-trnd.com/, () => {elementReady(['#e','xf','oary','-s','np'].join('')).then(() => DoIfExists(['#exf','oar','y-','fo','rm'].join(''), 'submit', 3));});
+    BypassedByBloggerPemula(/forex-trnd.com/, () => {elementReady(['#e','xfoa','ry-','snp'].join('')).then(() => DoIfExists(['#e','xfoa','ry','-fo','rm'].join(''), 'submit', 3));});
     BypassedByBloggerPemula(/(kongutoday|proappapk|hipsonyc).com/, () => {if (BpParams.has('safe')) {meta(atob(BpParams.get('safe')));}});
     BypassedByBloggerPemula(/mohtawaa.com/, () => waitForElm('a.btn.btn-success.btn-lg.get-link.enabled', moht => redirect(moht.href, false)));
-    BypassedByBloggerPemula(/knowiz0.blogspot.com/, () => {CheckVisibility(['.po','st','Bod','y.p','os','t-bo','dy.p','S'].join(''), () => {DoIfExists('button#nextBtn',2);});});
+    BypassedByBloggerPemula(/knowiz0.blogspot.com/, () => {CheckVisibility(['.pos','tBod','y.p','os','t-','body','.pS'].join(''), () => {DoIfExists('button#nextBtn',2);});});
 
-    BypassedByBloggerPemula(/(viralxns|uploadsoon).com/, function(){DoIfExists(['#t','p-','snp','2.tp','-b','lu','e.tp','-b','tn'].join(''), 2);DoIfExists(['.t','p-w','hi','te.t','p-','btn'].join(''), 3);});
+    BypassedByBloggerPemula(/(viralxns|uploadsoon).com/, function(){DoIfExists(['#t','p-','snp','2.','tp','-blu','e.t','p-b','tn'].join(''), 2);DoIfExists(['.tp','-whi','te.t','p-bt','n'].join(''), 3);});
     BypassedByBloggerPemula(/(techleets|bonloan).xyz|sharphindi.in|nyushuemu.com/, () => waitForElm('a#tp-snp2', tle => redirect(tle.href, false)));
-    BypassedByBloggerPemula(/(jobmatric|carjankaari).com|techsl.online/, () => {DoIfExists("form[name='rtg']", 'submit', 3);DoIfExists(['#bt','n6'].join(''), 4);});
+    BypassedByBloggerPemula(/(jobmatric|carjankaari).com|techsl.online/, () => {DoIfExists("form[name='rtg']", 'submit', 3);DoIfExists(['#btn','6'].join(''), 4);});
     BypassedByBloggerPemula(/sharetext.me/, () => {if (location.href.includes('/redirect') && BpParams.has('url')) {meta(atob(BpParams.get('url')));}});
-    BypassedByBloggerPemula(/usersdrive.com|ddownload.com/, () => {CaptchaDone(() => {DoIfExists(['#do','wn','lo','ad','btn'].join(''));});DoIfExists(['.btn','-do','wnlo','ad.','btn'].join(''), 1);});
+    BypassedByBloggerPemula(/usersdrive.com|ddownload.com/, () => {CaptchaDone(() => {DoIfExists(['#d','own','lo','adbt','n'].join(''));});DoIfExists(['.btn','-do','wn','lo','ad.b','tn'].join(''), 1);});
     BypassedByBloggerPemula(/apkw.ru/, () => {if (location.href.includes('/away')) {let apkw = location.href.split('/').slice(-1);redirect(atob(apkw));}});
-    BypassedByBloggerPemula(/(devnote|formshelp|rcccn).in|djbassking.live/, () => {CheckVisibility(['.top','.s','tep'].join(''), () => {DoIfExists(['#ge','tlin','ks.b','tn'].join(''), 2);});});
+    BypassedByBloggerPemula(/(devnote|formshelp|rcccn).in|djbassking.live/, () => {CheckVisibility(['.top','.st','ep'].join(''), () => {DoIfExists(['#ge','tli','nks.','btn'].join(''), 2);});});
     BypassedByBloggerPemula(/comohoy.com/, () => {if (location.href.includes('/view/out.html') && BpParams.has('url')) {meta(atob(BpParams.get('url')));}});
     BypassedByBloggerPemula(/cutnet.net|(cutyion|cutynow|cuttlinks|cuttty).com|(exego|cety).app|(jixo|jizo|gamco).online/, () => {ReadytoClick("#submit-button:not([disabled])",0);CaptchaDone(() => {DoIfExists('#submit-button:not([disabled])');});});
     BypassedByBloggerPemula(/xonnews.net|toilaquantri.com|share4u.men|camnangvay.com/, () => waitForElm('div#traffic_result a', xon => redirect(xon.href, false)));
     BypassedByBloggerPemula(/4fnet.org/, () => {if (location.href.includes('/goto')) {let fnet = location.href.split('/').slice(-1);redirect(atob(fnet),false);}});
-    BypassedByBloggerPemula(/oxy\.*/, () => {if (elementExists(['#di','vdow','nl','oa','d'].join(''))) {let oxy = bp(['.ocd','sf2','33'].join('')).getAttribute('data-source_url');redirect(oxy, false);}});
+    BypassedByBloggerPemula(/oxy\.*/, () => {if (elementExists(['#d','iv','dow','nloa','d'].join(''))) {let oxy = bp(['.o','cdsf','23','3'].join('')).getAttribute('data-source_url');redirect(oxy, false);}});
     BypassedByBloggerPemula(/alorra.com/, () => {CheckVisibility('.ast-post-format- > button', () => {DoIfExists('.single-layout-1.ast-post-format- > button');});});
-    BypassedByBloggerPemula(/largestpanel.in|(djremixganna|financebolo|emubliss).com|(earnme|usanewstoday).club|earningtime.in/, () => {DoIfExists(['#tp-','sn','p2'].join(''), 1);});
-    BypassedByBloggerPemula(/adoc.pub/, () => {DoIfExists(['.b','tn-b','lo','ck','.bt','n-su','cce','ss','.b','tn'].join(''), 2);CaptchaDone(() => {DoIfExists(['.m','t-','15.b','tn','-blo','ck.b','tn','-s','uc','ces','s.','bt','n-','lg.','btn'].join(''));});});
+    BypassedByBloggerPemula(/largestpanel.in|(djremixganna|financebolo|emubliss).com|(earnme|usanewstoday).club|earningtime.in/, () => {DoIfExists(['#t','p-sn','p2'].join(''), 1);});
+    BypassedByBloggerPemula(/adoc.pub/, () => {DoIfExists(['.btn','-bl','oc','k.b','tn-','su','cce','ss.','bt','n'].join(''), 2);CaptchaDone(() => {DoIfExists(['.m','t-15','.btn','-b','lock','.b','tn','-su','cce','ss','.btn','-lg','.bt','n'].join(''));});});
     BypassedByBloggerPemula(/programasvirtualespc.net/, () => {if (location.href.includes('out/')) {const pvc = location.href.split('?')[1]; redirect(atob(pvc),false);}});
-    BypassedByBloggerPemula(/pdfcoffee.com/, () => {DoIfExists(['.bt','n-','bl','ock','.b','tn-','succ','es','s.','btn'].join(''), 2);CaptchaDone(() => {DoIfExists(['.m','y-2','.bt','n-b','loc','k.bt','n-pr','imar','y.bt','n-lg','.b','tn'].join(''));});});
-    BypassedByBloggerPemula(/(zygina|jansamparks).com|(loanifyt|getknldgg).site|topshare.in|btcon.online/, () => {DoIfExists("form[name='tp']", 'submit', 3);DoIfExists(['#b','tn6'].join(''), 4);});
+    BypassedByBloggerPemula(/pdfcoffee.com/, () => {DoIfExists(['.btn','-bl','ock.','bt','n-','su','cces','s.','btn'].join(''), 2);CaptchaDone(() => {DoIfExists(['.my','-2','.b','tn-','bl','ock.','btn','-pr','im','ary.','btn','-lg.','btn'].join(''));});});
+    BypassedByBloggerPemula(/(zygina|jansamparks).com|(loanifyt|getknldgg).site|topshare.in|btcon.online/, () => {DoIfExists("form[name='tp']", 'submit', 3);DoIfExists(['#bt','n6'].join(''), 4);});
     BypassedByBloggerPemula(/(financewada|utkarshonlinetest).com|financenova.online/, () => {DoIfExists('.get_btn.step_box > .btn', 2);ReadytoClick('.get_btn a[href]', 3);});
     BypassedByBloggerPemula(/boost.ink/, () => fetch(location.href).then(bo => bo.text()).then(html => redirect(atob(html.split('bufpsvdhmjybvgfncqfa="')[1].split('"')[0]))));
     BypassedByBloggerPemula(/setroom.biz.id|travelinian.com/, () => {DoIfExists("form[name='dsb']", 'submit', 3);waitForElm(' a:nth-child(1) > button', setr => setr.click());});
     BypassedByBloggerPemula(/fansonlinehub.com/, async function() {setInterval(() => {window.scrollBy(0, 1);window.scrollTo(0,-1);ReadytoClick('.active.btn > span');}, 3 * 1000);});
     BypassedByBloggerPemula(/wp.thunder-appz.eu.org|blog.adscryp.com/, () => {DoIfExists("form[name='dsb']", 'submit', 3);waitForElm('#button3 > a', thun => redirect(thun.href, false));});
-    BypassedByBloggerPemula(/(howifx|vocalley|financerites|yogablogfit|healthfirstweb|junkyponk|mythvista|blog-myst|webhostsec).com|ss7.info|sololevelingmanga.pics/, () => {DoIfExists(['#g','et','li','nk'].join(''), 3);});
+    BypassedByBloggerPemula(/(howifx|vocalley|financerites|yogablogfit|healthfirstweb|junkyponk|mythvista|blog-myst|webhostsec).com|ss7.info|sololevelingmanga.pics/, () => {DoIfExists(['#get','lin','k'].join(''), 3);});
     BypassedByBloggerPemula(/mirrored.to/, () => {waitForElm('div.col-sm.centered.extra-top a', mirr => redirect(mirr.href, false)); waitForElm('div.centerd > a', mir => redirect(mir.href, false));});
-    BypassedByBloggerPemula(/(fourlinez|newsonnline|phonesparrow|creditcarred|stockmarg).com|(alljntuworld|updatewallah|vyaapaarguru|viralmp3.com|sarkarins).in/, () => {ReadytoClick(['#con','ti','nu','e-','sho','w'].join(''), 3);});
+    BypassedByBloggerPemula(/(fourlinez|newsonnline|phonesparrow|creditcarred|stockmarg).com|(alljntuworld|updatewallah|vyaapaarguru|viralmp3.com|sarkarins).in/, () => {ReadytoClick(['#co','ntin','ue','-sh','ow'].join(''), 3);});
     BypassedByBloggerPemula(/(financenube|mixrootmods|pastescript|trimorspacks).com/, () => {waitForElm('#wpsafe-link a', cdr => redirect(strBetween(cdr.onclick.toString(), `window.open('`, `', '_self')`), false));});
-    BypassedByBloggerPemula(/(keedabankingnews|aceforce2apk).com|themezon.net|healthvainsure.site|rokni.xyz|bloggingwow.store|dsmusic.in|vi-music.app/, () => {DoIfExists("form[name='tp']", 'submit', 3);DoIfExists(['#t','p-s','np','2'].join(''),4);});
-    BypassedByBloggerPemula(/mboost.me/, () => {if (elementExists(['#f','irs','ts','ecti','on'].join(''))){let mbo = bp('#__NEXT_DATA__');let mbm = JSON.parse(mbo.textContent).props.pageProps.data.targeturl;setTimeout(() => {redirect(mbm,false);}, 2 * 1000);}});
+    BypassedByBloggerPemula(/(keedabankingnews|aceforce2apk).com|themezon.net|healthvainsure.site|rokni.xyz|bloggingwow.store|dsmusic.in|vi-music.app/, () => {DoIfExists("form[name='tp']", 'submit', 3);DoIfExists(['#t','p-sn','p2'].join(''),4);});
+    BypassedByBloggerPemula(/mboost.me/, () => {if (elementExists(['#f','irst','sect','ion'].join(''))){let mbo = bp('#__NEXT_DATA__');let mbm = JSON.parse(mbo.textContent).props.pageProps.data.targeturl;setTimeout(() => {redirect(mbm,false);}, 2 * 1000);}});
     BypassedByBloggerPemula(/(aduzz|tutorialsaya|baristakesehatan|merekrut|indobo|educorp).com|deltabtc.xyz|bit4me.info/, () => {waitForElm("div[id^=wpsafe] > a[rel=nofollow]", tiny => redirect(strBetween(tiny.onclick.toString(), `window.open('`, `', '_self')`), false));});
     BypassedByBloggerPemula(/karyawan.co.id/, () => {
       DoIfExists('button#btn.bg-blue-100.text-blue-600', 3);});
     BypassedByBloggerPemula(/yoshare.net|olhonagrana.com/, () => {
-      DoIfExists(['#y','uide','a'].join(''), 'submit', 2);DoIfExists(['#btn','6'].join(''), 2);});
+      DoIfExists(['#y','ui','dea'].join(''), 'submit', 2);DoIfExists(['#bt','n6'].join(''), 2);});
     BypassedByBloggerPemula(/slink.bid/, () => {
-      DoIfExists(['#b','tn-g','en','era','te'].join(''), 1);DoIfExists(['.btn','-suc','ce','ss.','btn'].join(''), 5);});
+      DoIfExists(['#btn','-gen','er','at','e'].join(''), 1);DoIfExists(['.b','tn-s','uc','ce','ss.b','tn'].join(''), 5);});
     BypassedByBloggerPemula(/blog.yurasu.xyz/, () => {
-      DoIfExists(['#wc','Get','Link'].join(''), 2);DoIfExists(['#got','oli','nk'].join(''), 3);});
+      DoIfExists(['#wcG','et','Li','nk'].join(''), 2);DoIfExists(['#got','oli','nk'].join(''), 3);});
     BypassedByBloggerPemula(/coincroco.com|surflink.tech|cointox.net/, () => {
-      waitForElm(['.m','b-sm','-0.m','t-3','.bt','nBgR','ed'].join(''), ccBtn => ccBtn.click());});
+      waitForElm(['.mb-','sm-0','.m','t-','3.','bt','nBgR','ed'].join(''), ccBtn => ccBtn.click());});
     BypassedByBloggerPemula(/solidcoins.net|fishingbreeze.com/, () => {
       CaptchaDone(() => {DoIfExists('form[action]', 'submit');});
-      if (!elementExists(['.g-','reca','ptch','a'].join(''))) {DoIfExists('mdn', 'submit', 17);}});
+      if (!elementExists(['.g-r','eca','ptch','a'].join(''))) {DoIfExists('mdn', 'submit', 17);}});
     BypassedByBloggerPemula(/creditsgoal.com/, () => {
-      DoIfExists(['#tp','-snp','2'].join(''), 3);DoIfExists('button:innerText("Continue")', 4);});
+      DoIfExists(['#t','p-','sn','p2'].join(''), 3);DoIfExists('button:innerText("Continue")', 4);});
     BypassedByBloggerPemula(/adfoc.us/, () => {
-      if (elementExists(['#sk','ip'].join(''))) {let adf = bp(['.ski','p'].join('')).href; redirect(adf);}});
+      if (elementExists(['#ski','p'].join(''))) {let adf = bp(['.ski','p'].join('')).href; redirect(adf);}});
     BypassedByBloggerPemula(/zegtrends.com/, () => {DoIfExists('#cln', 'submit', 5);
       DoIfExists('#bt1', 5);DoIfExists('#go', 5);});
     BypassedByBloggerPemula(/ac.totsugeki.com/, () => {let $ = unsafeWindow.jQuery;
-      $("a[target='_blank']").removeAttr("target");DoIfExists(['.b','tn-l','g.bt','n-s','ucce','ss.','btn'].join(''), 2);});
+      $("a[target='_blank']").removeAttr("target");DoIfExists(['.b','tn-l','g.','btn','-suc','cess','.btn'].join(''), 2);});
     BypassedByBloggerPemula(/newassets.hcaptcha.com/, async function() {
-      if (!cfg.get('hCaptcha')) return;await sleep(2000);ReadytoClick(['#ch','eck','box'].join(''));});
+      if (!cfg.get('hCaptcha')) return;await sleep(2000);ReadytoClick(['#c','hec','kbox'].join(''));});
     BypassedByBloggerPemula(/bigbtc.win/, () => {CaptchaDone(() => {DoIfExists(['#cla','imbu','tn'].join(''));});
-      if (location.href.includes('/bonus')) {DoIfExists(['#cl','ic','kher','e'].join(''), 2);}});
+      if (location.href.includes('/bonus')) {DoIfExists(['#c','lic','kh','er','e'].join(''), 2);}});
     BypassedByBloggerPemula(/linkspy.cc/, () => {
-      if (elementExists(['.s','kipB','ut','ton'].join(''))) {let lsp = bp(['.sk','ip','But','ton'].join('')).href;redirect(lsp, false);}});
+      if (elementExists(['.s','kip','But','ton'].join(''))) {let lsp = bp(['.s','kip','But','ton'].join('')).href;redirect(lsp, false);}});
     BypassedByBloggerPemula(/(superheromaniac|spatsify|mastkhabre|ukrupdate).com/, () => {
-      DoIfExists(['#t','p98'].join(''), 10);DoIfExists(['#b','tn','6'].join(''), 12);DoIfExists("form[name='tp']", 'submit', 11);});
+      DoIfExists(['#t','p98'].join(''), 10);DoIfExists(['#bt','n6'].join(''), 12);DoIfExists("form[name='tp']", 'submit', 11);});
     BypassedByBloggerPemula(/(bestloansoffers|worldzc).com|earningtime.in/, () => {
-      DoIfExists('#rtg', 'submit', 2);DoIfExists(['#r','tg-f','orm'].join(''), 'submit', 3);
-      DoIfExists(['.rtg','-b','lue','.rt','g-','btn'].join(''), 4);DoIfExists('#rtg-snp21 > button', 5);});
+      DoIfExists('#rtg', 'submit', 2);DoIfExists(['#rt','g-','form'].join(''), 'submit', 3);
+      DoIfExists(['.rtg','-bl','ue.r','tg-','btn'].join(''), 4);DoIfExists('#rtg-snp21 > button', 5);});
     BypassedByBloggerPemula(/(exeo|exego).app|(falpus|exe-urls|exnion|exe-links|exeygo|exeylink).com|4ace.online/, () => {
-      DoIfExists(['#inv','is','ibl','eC','aptc','haS','ho','rtli','nk'].join(''), 1);DoIfExists(['#be','for','e-c','apt','cha'].join(''), 'submit', 1);CaptchaDone(() => {
-        DoIfExists('#submit-button:not([disabled])'); DoIfExists(['#i','nv','is','ibl','eCa','ptc','ha','Sh','or','tlin','k'].join(''), 0); }); ReadytoClick('#go-submit:not([disabled])', 6); });
+      DoIfExists(['#i','nv','isib','le','Capt','cha','Shor','tlin','k'].join(''), 1);DoIfExists(['#bef','or','e-c','aptc','ha'].join(''), 'submit', 1);CaptchaDone(() => {
+        DoIfExists('#submit-button:not([disabled])'); DoIfExists(['#inv','isib','le','Ca','ptc','haS','ho','rt','link'].join(''), 0); }); ReadytoClick('#go-submit:not([disabled])', 6); });
     BypassedByBloggerPemula(/dinheiromoney.com/, () => {DoIfExists("div[id^='button'] form", 'submit', 3);
       waitForElm("div[id^='button'] center a", postazap => redirect(postazap.href, false));});
     BypassedByBloggerPemula(/writedroid.eu.org|modmania.eu.org|writedroid.in/, () => {
-      DoIfExists(['#sho','rtPo','stL','in','k'].join(''), 3);waitForElm("#shortGoToLink", dro => redirect(dro.href, false));});
-    BypassedByBloggerPemula(/flamebook.eu.org/, async () => {const flame = [['#but','ton','1'].join(''), ['#b','utt','on','2'].join(''), ['#but','ton','3'].join('')];
+      DoIfExists(['#sho','rtPo','stLi','nk'].join(''), 3);waitForElm("#shortGoToLink", dro => redirect(dro.href, false));});
+    BypassedByBloggerPemula(/flamebook.eu.org/, async () => {const flame = [['#but','ton','1'].join(''), ['#bu','tton','2'].join(''), ['#b','utto','n3'].join('')];
       for (const fbook of flame) {await sleep(3000);ReadytoClick(fbook);}});
     BypassedByBloggerPemula(/techkhulasha.com|itijobalert.in/, () => {
       ReadytoClick('#waiting > div > .bt-success', 2);DoIfExists('button:innerText("Open-Continue")', 3);});
@@ -480,100 +481,100 @@
       waitForElm('a#btn7', earn4 => redirect(earn4.href));});
     BypassedByBloggerPemula(/rekonise.com/, () => {let xhr = new XMLHttpRequest();
       xhr.onload = () => redirect(JSON.parse(xhr.responseText).url);
-      xhr.open("GET", "https:
-    BypassedByBloggerPemula(/vosan.co/, () => {bp(['.el','emen','tor','-siz','e-lg'].join('')).removeAttribute('target');
-      DoIfExists(['.ele','men','to','r-si','ze-l','g'].join(''), 2);DoIfExists(['.w','pdm','-d','ownl','oa','d-li','nk'].join(''), 2);});
+      xhr.open("GET", "https://api.rekonise.com/social-unlocks" + location.pathname, true);xhr.send();});
+    BypassedByBloggerPemula(/vosan.co/, () => {bp(['.ele','men','tor','-siz','e-lg'].join('')).removeAttribute('target');
+      DoIfExists(['.ele','me','nto','r-','siz','e-lg'].join(''), 2);DoIfExists(['.w','pdm-','dow','nloa','d-','lin','k'].join(''), 2);});
     BypassedByBloggerPemula(/exblog.jp/, () => {AIORemover('removeAttr', 'div.post-main div a', 'target');
       DoIfExists('a:innerText("NEST ARTICLE")', 3);DoIfExists('a:innerText("Continue To")', 4);});
     BypassedByBloggerPemula(/modcombo.com/, () => {
       if (location.href.includes('download/')) {waitForElm('div.item.item-apk a', mc => redirect(mc.href, false));
         DoIfExists('a.btn.btn-submit', 6);} else {DoIfExists('a.btn.btn-red.btn-icon.btn-download.br-50', 2);}});
-    BypassedByBloggerPemula(/autodime.com|cryptorex.net/, () => {CaptchaDone(() => {DoIfExists(['#b','ut','ton','1'].join(''));});
-      elementReady(['#fex','kom','inh','id','den2'].join('')).then(() => ReadytoClick(['.mb','-sm-','0.m','t-3','.btn','BgR','ed'].join(''), 2));});
-    BypassedByBloggerPemula(/(bchlink|usdlink).xyz/, () => {AIORemover('removeAttr', ['#a','nti','Bo','tBtn','Bet','a'].join(''), 'onclick');
-      DoIfExists('#antiBotBtnBeta > strong', 2);CaptchaDone(() => {DoIfExists(['#in','visi','bl','eCap','tch','aS','hor','tl','in','k'].join(''));});});
+    BypassedByBloggerPemula(/autodime.com|cryptorex.net/, () => {CaptchaDone(() => {DoIfExists(['#but','ton','1'].join(''));});
+      elementReady(['#f','exk','omin','hidd','en2'].join('')).then(() => ReadytoClick(['.mb-','sm-','0.','mt','-3','.bt','nBg','Red'].join(''), 2));});
+    BypassedByBloggerPemula(/(bchlink|usdlink).xyz/, () => {AIORemover('removeAttr', ['#an','tiBo','tBt','nBe','ta'].join(''), 'onclick');
+      DoIfExists('#antiBotBtnBeta > strong', 2);CaptchaDone(() => {DoIfExists(['#inv','isi','ble','Capt','ch','aS','hor','tl','ink'].join(''));});});
     BypassedByBloggerPemula(/pubghighdamage.com|anmolbetiyojana.in/, () => {SameTab();
-      DoIfExists(['#ro','bot'].join(''), 2);DoIfExists(['#n','ota','robo','t.b','ut','ton'].join(''), 2);ReadytoClick(['#got','ol','ink','.b','t-su','cce','ss','.b','tn'].join(''), 3);});
-    BypassedByBloggerPemula(/aylink.co|cpmlink.pro/, () => {DoIfExists(['.b','tn','.btn','-go'].join(''), 2);ReadytoClick(['.bt','n-g','o'].join(''), 3);
+      DoIfExists(['#ro','bo','t'].join(''), 2);DoIfExists(['#no','ta','robo','t.b','utt','on'].join(''), 2);ReadytoClick(['#g','oto','li','nk.b','t-su','cces','s.bt','n'].join(''), 3);});
+    BypassedByBloggerPemula(/aylink.co|cpmlink.pro/, () => {DoIfExists(['.bt','n.b','tn','-go'].join(''), 2);ReadytoClick(['.bt','n-go'].join(''), 3);
       waitForElm("#main", Aylink => redirect(strBetween(Aylink.onclick.toString(), 'window.open("', '"'), false));});
     BypassedByBloggerPemula(/sub2get.com/, () => {
-      if (elementExists(['#but','un','lock'].join(''))) {let subt = bp('#butunlock > a:nth-child(1)').href;redirect(subt);}});
+      if (elementExists(['#b','utun','lo','ck'].join(''))) {let subt = bp('#butunlock > a:nth-child(1)').href;redirect(subt);}});
     BypassedByBloggerPemula(/o-pro.online/, () => {waitForElm('#newbutton > a', opo => redirect(opo.href, false));
       waitForElm('a.btn.btn-default.btn-sm', opo2 => redirect(opo2.href, false));});
-    BypassedByBloggerPemula(/jobzhub.store/, () => {DoIfExists(['#su','rl'].join(''), 5);
-      if (elementExists(['#ne','xt'].join(''))) {unsafeWindow.startCountdown();DoIfExists('form.text-center', 'submit', 15);}});
-    BypassedByBloggerPemula(/curto.win/, () => {DoIfExists(['#get','-l','ink'].join(''), 2);
-      CheckVisibility('span:contains("Your link is ready")', () => {let curto = bp(['#ge','t-li','nk'].join('')).href;redirect(curto);});});
+    BypassedByBloggerPemula(/jobzhub.store/, () => {DoIfExists(['#sur','l'].join(''), 5);
+      if (elementExists(['#n','ext'].join(''))) {unsafeWindow.startCountdown();DoIfExists('form.text-center', 'submit', 15);}});
+    BypassedByBloggerPemula(/curto.win/, () => {DoIfExists(['#get','-li','nk'].join(''), 2);
+      CheckVisibility('span:contains("Your link is ready")', () => {let curto = bp(['#get','-l','in','k'].join('')).href;redirect(curto);});});
     BypassedByBloggerPemula(/nishankhatri.xyz|(bebkub|owoanime|hyperkhabar).com/, () => {
-      DoIfExists(['#pro','-co','nti','nue'].join(''), 3);waitForElm('a#pro-btn', vnshort => redirect(vnshort.href));DoIfExists(['#my','-b','tn'].join(''), 5);});
+      DoIfExists(['#pro','-c','onti','nue'].join(''), 3);waitForElm('a#pro-btn', vnshort => redirect(vnshort.href));DoIfExists(['#my-','btn'].join(''), 5);});
     BypassedByBloggerPemula(/infonerd.org/, () => {EnableRCF();
-      CheckVisibility(['#r','edir','ectB','utt','on'].join(''), '||', "bp(['#c','oun','tdo','wn'].join('')).innerText == '0'", () => {unsafeWindow.redirectToUrl();});});
+      CheckVisibility(['#r','ed','ire','ctB','ut','ton'].join(''), '||', "bp(['#cou','nt','dow','n'].join('')).innerText == '0'", () => {unsafeWindow.redirectToUrl();});});
     BypassedByBloggerPemula(/(blogmado|kredilerim|insuranceleadsinfo).com/, () => {
       CaptchaDone(() => {DoIfExists('button.btn');});waitForElm('a.get-link.disabled a', cho => redirect(cho.href, false));});
-    BypassedByBloggerPemula(/litecoin.host|cekip.site/, () => {CaptchaDone(() => {DoIfExists(['#ibt','n'].join(''));});
-      if (elementExists(['.pt-','5.c','ar','d-','he','ad','er'].join(''))) {CheckVisibility(['.b','tn-','prim','ar','y.bt','n'].join(''), () => {DoIfExists(['.b','tn-p','rima','ry.b','tn'].join(''));});}});
+    BypassedByBloggerPemula(/litecoin.host|cekip.site/, () => {CaptchaDone(() => {DoIfExists(['#i','btn'].join(''));});
+      if (elementExists(['.pt','-5.','card','-he','ader'].join(''))) {CheckVisibility(['.b','tn-p','rim','ar','y.bt','n'].join(''), () => {DoIfExists(['.btn','-pri','ma','ry.b','tn'].join(''));});}});
     BypassedByBloggerPemula(/gocmod.com/, () => {
-      if (elementExists(['.vie','w-ap','p'].join(''))) {bp(['#no','-l','ink'].join('')).removeAttribute('target');DoIfExists(['.d','ownl','oa','d-l','ine-','tit','le'].join(''), 2);}});
+      if (elementExists(['.vie','w-','app'].join(''))) {bp(['#no','-lin','k'].join('')).removeAttribute('target');DoIfExists(['.dow','nloa','d-l','ine-','titl','e'].join(''), 2);}});
     BypassedByBloggerPemula(/yitarx.com/, () => {if (location.href.includes('enlace/')) {let yitar = location.href.split('#!')[1];
       let arxUrl = DecodeBase64(yitar,3);redirect(arxUrl);}});
     BypassedByBloggerPemula(/(travelironguide|businesssoftwarehere|softwaresolutionshere|freevpshere|masrawytrend).com/, () => {
       CaptchaDone(() => {DoIfExists('#lview > form', 'submit');});waitForElm('.get-link > a', tig => redirect(tig.href, false));});
     BypassedByBloggerPemula(/videolyrics.in/, () => {ReadytoClick('a:contains("Continue")', 3);
       CheckVisibility("button[class^='py-2 px-4 font-semibold']", () => {DoIfExists('div[x-html="isTCompleted"] button');});});
-    BypassedByBloggerPemula(/(tmail|labgame).io|(gamezizo|fitdynamos).com/, () => {DoIfExists(['#s','ur','l'].join(''), 5);
-      if (elementExists(['#ne','xt'].join(''))) {DoIfExists('form.text-center', 'submit', 3);DoIfExists(['#nex','t'].join(''), 2);DoIfExists(['#gli','nk'].join(''), 15);}});
+    BypassedByBloggerPemula(/(tmail|labgame).io|(gamezizo|fitdynamos).com/, () => {DoIfExists(['#su','rl'].join(''), 5);
+      if (elementExists(['#nex','t'].join(''))) {DoIfExists('form.text-center', 'submit', 3);DoIfExists(['#ne','xt'].join(''), 2);DoIfExists(['#gli','nk'].join(''), 15);}});
     BypassedByBloggerPemula(/f2h.io/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['.do','wnl','oa','d-bu','tt','on'].join(''))) {DoIfExists(['.bt','n-su','cce','ss'].join(''), 2);}});
+      if (elementExists(['.dow','nlo','ad-','but','ton'].join(''))) {DoIfExists(['.b','tn','-suc','ce','ss'].join(''), 2);}});
     BypassedByBloggerPemula(/dbree.me/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['.ce','nt','er-','blo','ck.b','tn-','de','fa','ul','t.b','tn'].join(''), 2);});
+      DoIfExists(['.c','ente','r-','bloc','k.','btn-','defa','ult','.bt','n'].join(''), 2);});
     BypassedByBloggerPemula(/upload.ee/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       DoIfExists('#d_l', 2);});
     BypassedByBloggerPemula(/gofile.io/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      elementReady(['#f','ilem','anag','er'].join('')).then(() => ReadytoClick('button.item_download', 2));});
+      elementReady(['#f','ile','man','ag','er'].join('')).then(() => ReadytoClick('button.item_download', 2));});
     BypassedByBloggerPemula(/dddrive.me/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['.b','tn-o','utl','in','e-','prim','ar','y'].join(''), 2);});
+      DoIfExists(['.b','tn-o','utli','ne','-pri','ma','ry'].join(''), 2);});
     BypassedByBloggerPemula(/1fichier.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['#p','ass'].join(''))) {} else {DoIfExists(['.bt','n-','or','ang','e.b','tn','-ge','ner','al.o','k'].join(''), 1);DoIfExists('.alc', 'submit', 1);}});
+      if (elementExists(['#pa','ss'].join(''))) {} else {DoIfExists(['.bt','n-or','an','ge.b','tn-','gene','ral','.ok'].join(''), 1);DoIfExists('.alc', 'submit', 1);}});
     BypassedByBloggerPemula(/mp4upload.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['#to','dl'].join(''), 2);DoIfExists("form[name='F1']", 'submit', 1);});
+      DoIfExists(['#tod','l'].join(''), 2);DoIfExists("form[name='F1']", 'submit', 1);});
     BypassedByBloggerPemula(/takefile.link/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       if (elementExists('#F1')) {DoIfExists('div.no-gutter:nth-child(2) > form:nth-child(1)', 'submit', 1);}});
     BypassedByBloggerPemula(/drop.download/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['#met','ho','d_','fr','ee'].join(''), 2);DoIfExists(['.bt','n-do','wn','lo','ad'].join(''), 2);});
+      DoIfExists(['#me','tho','d_f','ree'].join(''), 2);DoIfExists(['.b','tn-','down','lo','ad'].join(''), 2);});
     BypassedByBloggerPemula(/easyupload.io/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['#d','ownl','oad','-box'].join(''))) {DoIfExists(['.s','ta','rt-d','ownl','oa','d.','div'].join(''), 2);}});
+      if (elementExists(['#d','own','load','-bo','x'].join(''))) {DoIfExists(['.st','ar','t-','do','wnl','oad','.div'].join(''), 2);}});
     BypassedByBloggerPemula(/rapidgator.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['.btn','-fr','ee','.ac','t-li','nk','.li','nk'].join(''), 2);});
+      DoIfExists(['.bt','n-fr','ee','.act','-li','nk','.lin','k'].join(''), 2);});
     BypassedByBloggerPemula(/coinsrev.com/, () => {parent.open = BpBlock();CaptchaDone(() => {DoIfExists('#wpsafelinkhuman > input');});
       DoIfExists('#wpsafe-generate > a > img', 3);DoIfExists('input#image3', 13);});
     BypassedByBloggerPemula(/dropgalaxy.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       DoIfExists("button[id^='method_fre']", 2);});
     BypassedByBloggerPemula(/dayuploads.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['#ad-','li','nk','2'].join(''), 2);});
+      DoIfExists(['#a','d-li','nk','2'].join(''), 2);});
     BypassedByBloggerPemula(/workupload.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['#dow','nlo','ad'].join(''))) {DoIfExists(['.btn','-p','rio','.bt','n'].join(''), 2);}});
+      if (elementExists(['#do','wnlo','ad'].join(''))) {DoIfExists(['.bt','n-p','ri','o.bt','n'].join(''), 2);}});
     BypassedByBloggerPemula(/freepreset.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['#but','to','n_do','wnlo','ad'].join(''))) {waitForElm('a#button_download', fpr => redirect(fpr.href, false));}});
+      if (elementExists(['#b','utto','n_d','ownl','oa','d'].join(''))) {waitForElm('a#button_download', fpr => redirect(fpr.href, false));}});
     BypassedByBloggerPemula(/krakenfiles.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['.dow','nloa','d-n','ow-t','ext'].join(''), 2);});
+      DoIfExists(['.do','wn','loa','d-n','ow-t','ext'].join(''), 2);});
     BypassedByBloggerPemula(/file-upload.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['#do','wnbi','ld.g','-re','capt','cha'].join(''), 2);});
+      DoIfExists(['#do','wn','bil','d.g-','reca','pt','cha'].join(''), 2);});
     BypassedByBloggerPemula(/docs.google.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['#uc-','dl','-i','con'].join(''))) {DoIfExists(['#dow','nlo','adF','orm'].join(''), 'submit', 1);}});
+      if (elementExists(['#uc-','dl','-ico','n'].join(''))) {DoIfExists(['#d','ow','nloa','dFo','rm'].join(''), 'submit', 1);}});
     BypassedByBloggerPemula(/uploadhaven.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists('.alert > a:nth-child(1)', 2);DoIfExists(['#f','or','m-do','wn','loa','d'].join(''), 'submit', 1);});
+      DoIfExists('.alert > a:nth-child(1)', 2);DoIfExists(['#for','m-d','ownl','oa','d'].join(''), 'submit', 1);});
     BypassedByBloggerPemula(/fileresources.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['.do','wnl','oad','-t','im','er'].join(''))) {waitForElm('a.btn.btn-default', fpr => redirect(fpr.href, false));}});
+      if (elementExists(['.d','own','load','-ti','mer'].join(''))) {waitForElm('a.btn.btn-default', fpr => redirect(fpr.href, false));}});
     BypassedByBloggerPemula(/indobo.com/, () => {const scriptElement = bp('#wpsafegenerate > script:nth-child(4)');if (scriptElement) {
       const scriptContent = scriptElement.textContent;const url = strBetween(scriptContent, 'window.location.href = "', '";', true);
-        if (url && url.startsWith('https:
-    BypassedByBloggerPemula(/techxploitz.eu.org/, () => {CheckVisibility(['#hm','Vrf','y'].join(''), () => {DoIfExists(['.p','stL.','butt','on'].join(''), 2);});
-      CheckVisibility(['#a','Sl','Cnt'].join(''), () => {DoIfExists(['.p','stL.','bu','tto','n'].join(''), 2);ReadytoClick(['.s','af','eGoL','.but','ton'].join(''), 3);});});
-    BypassedByBloggerPemula(/jobinmeghalaya.in/, () => {DoIfExists(['#b','ot','to','mBut','ton'].join(''),2);DoIfExists('a#btn7', 3);
-      DoIfExists(['#w','psa','fel','ink','-la','nd','ing'].join(''), 'submit', 2);ReadytoClick('#open-link > .pro_btn',3);DoIfExists('#wpsafe-link > .bt-success', 3);});
-    BypassedByBloggerPemula(/playnano.online/, () => {DoIfExists(['#wa','tc','h-li','nk'].join(''), 2);
-      DoIfExists(['.wat','ch-','next','-b','tn.b','tn','-pri','mar','y.','but','to','n'].join(''), 2);DoIfExists('button.button.btn-primary.watch-next-btn', 5, 'setInterval');});
-    BypassedByBloggerPemula(/2linkes.com/, () => {if (elementExists(['#lin','k-vi','ew'].join(''))) {CaptchaDone(() => {DoIfExists(['#l','ink-','vie','w'].join(''), 'submit');});}
+        if (url && url.startsWith('https://indobo.com?safelink_redirect=')) {setTimeout(() => redirect(url), 2000);}}});
+    BypassedByBloggerPemula(/techxploitz.eu.org/, () => {CheckVisibility(['#hm','Vr','fy'].join(''), () => {DoIfExists(['.ps','tL','.b','ut','ton'].join(''), 2);});
+      CheckVisibility(['#a','SlC','nt'].join(''), () => {DoIfExists(['.ps','tL.b','ut','ton'].join(''), 2);ReadytoClick(['.sa','feG','oL.','bu','tto','n'].join(''), 3);});});
+    BypassedByBloggerPemula(/jobinmeghalaya.in/, () => {DoIfExists(['#b','otto','mBu','tton'].join(''),2);DoIfExists('a#btn7', 3);
+      DoIfExists(['#wp','sa','fe','lin','k-l','an','ding'].join(''), 'submit', 2);ReadytoClick('#open-link > .pro_btn',3);DoIfExists('#wpsafe-link > .bt-success', 3);});
+    BypassedByBloggerPemula(/playnano.online/, () => {DoIfExists(['#wa','tc','h-','link'].join(''), 2);
+      DoIfExists(['.wat','ch-','ne','xt-b','tn','.b','tn-p','rima','ry.b','ut','ton'].join(''), 2);DoIfExists('button.button.btn-primary.watch-next-btn', 5, 'setInterval');});
+    BypassedByBloggerPemula(/2linkes.com/, () => {if (elementExists(['#l','in','k-','vie','w'].join(''))) {CaptchaDone(() => {DoIfExists(['#l','ink-','vi','ew'].join(''), 'submit');});}
       else if (elementExists('button.btn.btn-primary')) {DoIfExists('.box-body > form:nth-child(2)', 'submit', 2);}});
     BypassedByBloggerPemula(/ify.ac|go.linkify.ru/, () => {
       let $ = unsafeWindow.jQuery; unsafeWindow.offerClicked = true; if (typeof unsafeWindow.countdown !== 'undefined') unsafeWindow.countdown = 0;
@@ -581,10 +582,10 @@
     });
     BypassedByBloggerPemula(/(financedoze|topjanakri|stockbhoomi).com|techhype.in|getpdf.net|cryptly.site/, () => {
       CheckVisibility('p:contains("Step")', () => {DoIfExists('#rtg', 'submit', 3);DoIfExists('button:innerText("Open-Continue")', 4);});});
-    BypassedByBloggerPemula(/(importantclass|hamroguide).com/, () => {DoIfExists(['#pro','-con','ti','nue'].join(''), 4);
-      CheckVisibility(['#p','ro','-b','tn'].join(''), () => {DoIfExists('#pro-link a', 2);});waitForElm(['#my-','btn.','pr','o_b','tn'].join(''), vnshor => redirect(vnshor.href));});
+    BypassedByBloggerPemula(/(importantclass|hamroguide).com/, () => {DoIfExists(['#pr','o-','cont','inue'].join(''), 4);
+      CheckVisibility(['#pr','o-b','tn'].join(''), () => {DoIfExists('#pro-link a', 2);});waitForElm(['#my','-b','tn','.pr','o_b','tn'].join(''), vnshor => redirect(vnshor.href));});
     BypassedByBloggerPemula(/mazen-ve3.com/, () => {EnableRCF();let maze = setInterval(() => {
-        if (bp(['.f','il','ler'].join('')).innerText == 'Wait 0 s') {clearInterval(maze);ReadytoClick(['#b','tn6'].join(''));ReadytoClick(['.b','tn-','succ','es','s.','bt','n'].join(''), 1);}}, 2 * 1000);});
+        if (bp(['.fi','ller'].join('')).innerText == 'Wait 0 s') {clearInterval(maze);ReadytoClick(['#btn','6'].join(''));ReadytoClick(['.b','tn-s','ucc','ess','.b','tn'].join(''), 1);}}, 2 * 1000);});
     BypassedByBloggerPemula(/apkadmin.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       waitForElm('div.text.text-center a', apk => redirect(apk.href));});
     BypassedByBloggerPemula(/filemoon.sx/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
@@ -592,9 +593,9 @@
     BypassedByBloggerPemula(/files.fm/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       waitForElm('#head_download__all-files > div > div > a:nth-child(1)', flBtn => flBtn.click());});
     BypassedByBloggerPemula(/k2s.cc/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['.bu','tt','on','-d','own','loa','d-s','low'].join(''), 2);waitForElm('a.link-to-file', k2s => redirect(k2s.href));});
+      DoIfExists(['.b','utt','on-d','ownl','oad-','sl','ow'].join(''), 2);waitForElm('a.link-to-file', k2s => redirect(k2s.href));});
     BypassedByBloggerPemula(/katfile.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      CaptchaDone(() => {DoIfExists(['#do','wn','load','btn'].join(''));});DoIfExists(['#f','btn','1'].join(''), 2);waitForElm(['#dli','nk'].join(''), katf => redirect(katf.href));});
+      CaptchaDone(() => {DoIfExists(['#do','wn','load','btn'].join(''));});DoIfExists(['#fbt','n1'].join(''), 2);waitForElm(['#dl','ink'].join(''), katf => redirect(katf.href));});
     BypassedByBloggerPemula(/udrop.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       waitForElm('.responsiveMobileMargin > button:nth-child(1)', udr => redirect(strBetween(udr.onclick.toString(), `openUrl('`, `')`)));});
     BypassedByBloggerPemula(/megaupto.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
@@ -602,120 +603,120 @@
     BypassedByBloggerPemula(/karanpc.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       DoIfExists('#downloadButton > form', 'submit', 2);});
     BypassedByBloggerPemula(/douploads.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['.bt','n-','prim','ar','y.b','tn','-lg.','btn-','bl','ock','.b','tn'].join(''), 2);});
+      DoIfExists(['.btn','-pri','mar','y.b','tn','-l','g.bt','n-','bl','oc','k.','btn'].join(''), 2);});
     BypassedByBloggerPemula(/send.now/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['#dow','nlo','ad','btn'].join(''), 2);});
+      DoIfExists(['#dow','nloa','dbtn'].join(''), 2);});
     BypassedByBloggerPemula(/dataupload.net/, async () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      await sleep(5000);ReadytoClick(['.dow','nl','oa','dbt','n'].join(''));});
+      await sleep(5000);ReadytoClick(['.dow','nl','oad','btn'].join(''));});
     BypassedByBloggerPemula(/buzzheavier.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      waitForElm(['#do','wnlo','ad-','lin','k'].join(''), bhvBtn => bhvBtn.click());});
+      waitForElm(['#d','ownl','oad-','lin','k'].join(''), bhvBtn => bhvBtn.click());});
     BypassedByBloggerPemula(/bowfile.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       ReadytoClick('.download-timer > .btn--primary.btn > .btn__text', 2);});
     BypassedByBloggerPemula(/dailyuploads.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      CaptchaDone(() => {DoIfExists(['#dow','nloa','dbtn'].join(''));});DoIfExists(['#f','btn1'].join(''), 2);});
+      CaptchaDone(() => {DoIfExists(['#dow','nlo','ad','btn'].join(''));});DoIfExists(['#f','btn','1'].join(''), 2);});
     BypassedByBloggerPemula(/uploadev.org/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      CaptchaDone(() => {DoIfExists(['#d','ownl','oadb','tn'].join(''));});DoIfExists('#direct_link > a', 2);});
+      CaptchaDone(() => {DoIfExists(['#d','ow','nloa','dbtn'].join(''));});DoIfExists('#direct_link > a', 2);});
     BypassedByBloggerPemula(/megaup.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      waitForElm('a.btn.btn-default', muBtn => muBtn.click());DoIfExists(['#bt','nd','ownl','oad'].join(''), 7);});
+      waitForElm('a.btn.btn-default', muBtn => muBtn.click());DoIfExists(['#btn','do','wnl','oa','d'].join(''), 7);});
     BypassedByBloggerPemula(/gdflix.dad/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      elementReady(['#cf_','capt','cha.','ca','rd'].join('')).then(() => ReadytoClick('a.btn.btn-outline-success', 2));});
+      elementReady(['#c','f_','cap','tc','ha.c','ard'].join('')).then(() => ReadytoClick('a.btn.btn-outline-success', 2));});
     BypassedByBloggerPemula(/mega4upload.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists("input[name=mega_free]", 2);CaptchaDone(() => {DoIfExists(['#d','ow','nlo','adbt','n'].join(''));});});
+      DoIfExists("input[name=mega_free]", 2);CaptchaDone(() => {DoIfExists(['#dow','nlo','ad','bt','n'].join(''));});});
     BypassedByBloggerPemula(/filespayouts.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists("input[name='method_free']", 2);CaptchaDone(() => {ReadytoClick(['#do','wnl','oad','btn'].join(''));});});
+      DoIfExists("input[name='method_free']", 2);CaptchaDone(() => {ReadytoClick(['#do','wnlo','adb','tn'].join(''));});});
     BypassedByBloggerPemula(/uploady.io/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      CaptchaDone(() => {DoIfExists(['#d','own','lo','ad','bt','n'].join(''));});DoIfExists(['#fre','e_dw','n'].join(''), 2);DoIfExists(['.ro','unde','d.bt','n-p','rim','ary.','bt','n'].join(''), 2);});
+      CaptchaDone(() => {DoIfExists(['#do','wn','load','btn'].join(''));});DoIfExists(['#fre','e_dw','n'].join(''), 2);DoIfExists(['.r','ound','ed.b','tn','-pri','mary','.bt','n'].join(''), 2);});
     BypassedByBloggerPemula(/file-upload.org/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists("button[name='method_free']", 2);DoIfExists(['.dow','nloa','d-b','tn'].join(''), 2);CaptchaDone(() => {DoIfExists(['#do','wnl','oa','db','tn'].join(''));});});
+      DoIfExists("button[name='method_free']", 2);DoIfExists(['.dow','nlo','ad','-b','tn'].join(''), 2);CaptchaDone(() => {DoIfExists(['#do','wn','load','btn'].join(''));});});
     BypassedByBloggerPemula(/mexa.sh/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['#Dow','nlo','adf','re'].join(''), 2);DoIfExists(['#dir','ect_','link'].join(''), 2);CaptchaDone(() => {DoIfExists(['#do','wnl','oad','btn'].join(''));});});
+      DoIfExists(['#Do','wn','loa','dfr','e'].join(''), 2);DoIfExists(['#di','rect','_li','nk'].join(''), 2);CaptchaDone(() => {DoIfExists(['#dow','nloa','dbtn'].join(''));});});
     BypassedByBloggerPemula(/up-4ever.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists("input[name='method_free']", 2);DoIfExists(['#do','wn','Loa','dLi','nkB','utto','n'].join(''), 5);CaptchaDone(() => {DoIfExists(['#do','wn','load','btn'].join(''));});});
+      DoIfExists("input[name='method_free']", 2);DoIfExists(['#d','ownL','oadL','ink','Butt','on'].join(''), 5);CaptchaDone(() => {DoIfExists(['#dow','nl','oad','btn'].join(''));});});
     BypassedByBloggerPemula(/up-load.io|downloadani.me/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists("input[name='method_free']", 2);DoIfExists(['.bt','n-d','ow','.b','tn'].join(''), 1);CaptchaDone(() => {DoIfExists(['#d','ownl','oa','dbtn'].join(''));});});
+      DoIfExists("input[name='method_free']", 2);DoIfExists(['.b','tn','-do','w.','btn'].join(''), 1);CaptchaDone(() => {DoIfExists(['#d','ow','nlo','adb','tn'].join(''));});});
     BypassedByBloggerPemula(/hitfile.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      CaptchaDone(() => {DoIfExists(['#s','ubmi','t'].join(''));});DoIfExists(['.no','pa','y-bt','n.b','tn-g','rey'].join(''), 2);waitForElm(['#po','pu','nd','er2'].join(''), hfl2 => redirect(hfl2.href), 37);});
+      CaptchaDone(() => {DoIfExists(['#su','bmi','t'].join(''));});DoIfExists(['.n','op','ay','-btn','.bt','n-g','rey'].join(''), 2);waitForElm(['#pop','unde','r2'].join(''), hfl2 => redirect(hfl2.href), 37);});
     BypassedByBloggerPemula(/servicemassar.ma/, () => {CaptchaDone(() => {unsafeWindow.linromatic();});
       CheckVisibility('button:contains("Click here")', () => {DoIfExists('button:innerText("Next")', 2);DoIfExists('button:innerText("Redirect")', 2);});});
     BypassedByBloggerPemula(/upfion.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['.fi','le-m','ai','n.f','or','m-m','ain'].join(''))) {DoIfExists('.my-2.text-center > .btn-primary.btn', 2);CaptchaDone(() => {DoIfExists(['#l','in','k-','butt','on'].join(''));});}});
+      if (elementExists(['.fi','le','-m','ai','n.f','orm-','mai','n'].join(''))) {DoIfExists('.my-2.text-center > .btn-primary.btn', 2);CaptchaDone(() => {DoIfExists(['#lin','k-b','ut','to','n'].join(''));});}});
     BypassedByBloggerPemula(/(forexrw7|forex-articles|3rabsports|fx-22|watchtheeye).com|(offeergames|todogame).online|whatgame.xyz|gold-24.net/, () => {
       DoIfExists('.oto > a:nth-child(1)', 1); waitForElm('.oto > a', linkjust => redirect(linkjust.href, false));});
     BypassedByBloggerPemula(/m.flyad.vip/, () => {
-      waitForElm(['#cap','tch','aDi','sp','la','y'].join(''), (display) => {const number = display.textContent.trim();waitForElm(['#ca','ptch','aI','np','ut'].join(''), (input) => {input.value = number;
+      waitForElm(['#cap','tc','ha','Dis','pla','y'].join(''), (display) => {const number = display.textContent.trim();waitForElm(['#c','aptc','haI','np','ut'].join(''), (input) => {input.value = number;
       waitForElm('button[onclick="validateCaptcha()"]', (button) => {sleep(1000).then(() => button.click());}, 15, 1);}, 15, 1);}, 15, 1);});
-    BypassedByBloggerPemula(/easylink.gamingwithtr.com/, () => {DoIfExists(['#co','un','tdo','wn'].join(''), 2);
+    BypassedByBloggerPemula(/easylink.gamingwithtr.com/, () => {DoIfExists(['#co','un','td','own'].join(''), 2);
       waitForElm('a#pagelinkhref.btn.btn-lg.btn-success.my-4.px-3.text-center', gtr => redirect(gtr.href, false));});
     BypassedByBloggerPemula(/mediafire.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       if (location.href.includes('file/')) {let mf = bp('.download_link .input').getAttribute('href');BpNote(mf);location.replace(mf);}});
     BypassedByBloggerPemula(/(tejtime24|drinkspartner|sportswordz|newspute).com|(raftarsamachar|gadialert|jobinmeghalaya|raftarwords|sharclub|jankaritak).in/, () => {
-      window.scrollTo(0, 9999);DoIfExists(['#top','But','ton','.p','ro_','btn'].join(''), 2);DoIfExists(['#bot','to','mBu','tton'].join(''),3);ReadytoClick('#open-link > .pro_btn', 4);});
+      window.scrollTo(0, 9999);DoIfExists(['#t','op','Bu','tt','on.','pro_','btn'].join(''), 2);DoIfExists(['#bot','to','mB','utto','n'].join(''),3);ReadytoClick('#open-link > .pro_btn', 4);});
     BypassedByBloggerPemula(/downloader.tips/, () => {CaptchaDone(() => {DoIfExists('button.btn.btn-primary');});
-      let downloader = setInterval(() => {if (bp(['#co','unt'].join('')).innerText == '0') {clearInterval(downloader);DoIfExists(['.btn','-pri','mar','y.','btn'].join(''));}}, 1 * 1000);});
+      let downloader = setInterval(() => {if (bp(['#co','un','t'].join('')).innerText == '0') {clearInterval(downloader);DoIfExists(['.bt','n-pr','imar','y.b','tn'].join(''));}}, 1 * 1000);});
     BypassedByBloggerPemula(/modsbase.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['.f','il','e-pa','nel'].join(''))) {DoIfExists(['.do','wnlo','ad','-fi','le','-bt','n'].join(''), 2);waitForElm('#downloadbtn > a', mba => redirect(mba.href, false));}});
+      if (elementExists(['.fil','e-pa','nel'].join(''))) {DoIfExists(['.do','wnl','oad-','fi','le-','btn'].join(''), 2);waitForElm('#downloadbtn > a', mba => redirect(mba.href, false));}});
     BypassedByBloggerPemula(/trangchu.news|downfile.site|(techacode|expertvn|ziggame|gamezigg).com|azmath.info|aztravels.net|handydecor.com.vn/, () => {
-      AIORemover('removeAttr', ['#mo','ne','tiza'].join(''), 'onclick');CheckVisibility(['#mo','net','iza'].join(''), () => {ReadytoClick(['#m','onet','iza','.btn','-pr','imar','y.b','tn'].join(''));});
-      elementReady(['#mon','et','iz','a-ge','ne','rate'].join('')).then(() => setTimeout(() => {unsafeWindow.monetizago();}, 3 * 1000));});
+      AIORemover('removeAttr', ['#mo','neti','za'].join(''), 'onclick');CheckVisibility(['#mon','eti','za'].join(''), () => {ReadytoClick(['#mon','eti','za.','btn','-p','rim','ary.','btn'].join(''));});
+      elementReady(['#mo','net','iza-','ge','ner','at','e'].join('')).then(() => setTimeout(() => {unsafeWindow.monetizago();}, 3 * 1000));});
     BypassedByBloggerPemula(/filedm.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['#d','lb','utt','on'].join(''))) {waitForElm(['#dl','but','to','n'].join(''), fdm => redirect('http:
+      if (elementExists(['#d','lb','utt','on'].join(''))) {waitForElm(['#d','lbut','ton'].join(''), fdm => redirect('http://cdn.directfiledl.com/getfile?id=' + fdm.href.split('_')[1], false));}});
     BypassedByBloggerPemula(/anonymfile.com|sharefile.co|gofile.to/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['#do','wnlo','ad'].join(''))) {waitForElm('a.btn-info', anon => redirect(anon.href),8,3);}});
+      if (elementExists(['#d','ow','nlo','ad'].join(''))) {waitForElm('a.btn-info', anon => redirect(anon.href),8,3);}});
     BypassedByBloggerPemula(/anonym.ninja/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (location.href.includes('download/')) {var fd = window.location.href.split('/').slice(-1)[0];redirect(`https:
-    BypassedByBloggerPemula(/(carbikesupdate|carbikenation).com/, () => {parent.open = BpBlock();CheckVisibility(['#ver','ifyB','tn'].join(''), () => {DoIfExists(['#ge','tL','in','kB','tn'].join(''), 2);});
-      CheckVisibility(['.top','.s','te','p'].join(''), () => {DoIfExists(['#g','etli','nks.','btn'].join(''), 2);});});
+      if (location.href.includes('download/')) {var fd = window.location.href.split('/').slice(-1)[0];redirect(`https://anonym.ninja/download/file/request/${fd}`);}});
+    BypassedByBloggerPemula(/(carbikesupdate|carbikenation).com/, () => {parent.open = BpBlock();CheckVisibility(['#ve','ri','fyB','tn'].join(''), () => {DoIfExists(['#g','etL','ink','Bt','n'].join(''), 2);});
+      CheckVisibility(['.to','p.s','tep'].join(''), () => {DoIfExists(['#get','lin','ks.b','tn'].join(''), 2);});});
     BypassedByBloggerPemula(/oydir.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['.do','wn','loa','d-n','ow'].join(''))) {unsafeWindow.triggerFreeDownload();waitForElm('.text-center.download-now > .w-100.btn-blue.btn', oydir => redirect(oydir.href));}});
+      if (elementExists(['.d','ow','nloa','d-','now'].join(''))) {unsafeWindow.triggerFreeDownload();waitForElm('.text-center.download-now > .w-100.btn-blue.btn', oydir => redirect(oydir.href));}});
     BypassedByBloggerPemula(/doodrive.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['.tm','-bu','tto','n-d','ownl','oa','d.','uk','-but','ton','-p','ri','mary','.u','k-bu','tton'].join(''), 3);waitForElm('.uk-container > div > .uk-button-primary.uk-button', ddr => redirect(ddr.href));});
+      DoIfExists(['.t','m-b','ut','ton','-d','ow','nloa','d.uk','-bu','tto','n-pr','ima','ry.u','k-','but','ton'].join(''), 3);waitForElm('.uk-container > div > .uk-button-primary.uk-button', ddr => redirect(ddr.href));});
     BypassedByBloggerPemula(/(uploadrar|fingau|getpczone|wokaz).com|uptomega.me/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['.mng','ez-','fr','ee','-do','wnlo','ad'].join(''), 2);let $ = unsafeWindow.jQuery;DoIfExists('#direct_link > a:nth-child(1)', 2);$(['#dow','nl','oad','btn'].join('')).click();});
+      DoIfExists(['.mng','ez-f','re','e-','down','lo','ad'].join(''), 2);let $ = unsafeWindow.jQuery;DoIfExists('#direct_link > a:nth-child(1)', 2);$(['#d','ow','nl','oa','dbtn'].join('')).click();});
     BypassedByBloggerPemula(/(ez4mods|game5s|sharedp|fastcars1|carbikenation).com|tech5s.co|a4a.site|rcccn.in/, () => {DoIfExists('div.text-center form', 'submit', 2);
-      ReadytoClick(['#g','o_d'].join(''), 1);waitForElm('a#go_d.submitBtn.btn.btn-primary', ez => redirect(ez.href));waitForElm('a#go_d2.submitBtn.btn.btn-primary', ez2 => redirect(ez2.href));});
+      ReadytoClick(['#go','_d'].join(''), 1);waitForElm('a#go_d.submitBtn.btn.btn-primary', ez => redirect(ez.href));waitForElm('a#go_d2.submitBtn.btn.btn-primary', ez2 => redirect(ez2.href));});
     BypassedByBloggerPemula(/firefaucet.win/, () => {ReadytoClick('button:innerText("Continue")', 2);ReadytoClick('button:innerText("Go Home")', 2);
       CaptchaDone(() => {waitForElm('button[type=submit]:not([disabled]):innerText("Get Reward")', (element) => {ReadytoClick('button[type=submit]:not([disabled])',1);},10,1);});});
     BypassedByBloggerPemula(/drive.google.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}var dg = window.location.href.split('/').slice(-2)[0];
-      if (window.location.href.includes('drive.google.com/file/d/')) {redirect(`https:
-      } else if (window.location.href.includes('drive.google.com/u/0/uc?id')) {DoIfExists(['#do','wnl','oad','-f','orm'].join(''), 'submit', 1);}});
+      if (window.location.href.includes('drive.google.com/file/d/')) {redirect(`https://drive.usercontent.google.com/download?id=${dg}&export=download`, false).replace('<br />', '');
+      } else if (window.location.href.includes('drive.google.com/u/0/uc?id')) {DoIfExists(['#d','ow','nl','oa','d-f','orm'].join(''), 'submit', 1);}});
     BypassedByBloggerPemula(/4hi.in|(10short|animerigel|encurt4|encurtacash).com|finish.wlink.us|passivecryptos.xyz|fbol.top|kut.li|shortie.sbs|zippynest.online|faucetsatoshi.site|tfly.link|oii.si/, () => {
-      DoIfExists(['#f','orm-','con','tin','ue'].join(''), 'submit', 2);CaptchaDone(() => {DoIfExists(['#l','ink','-vie','w'].join(''), 'submit');});});
+      DoIfExists(['#f','orm-','con','tinu','e'].join(''), 'submit', 2);CaptchaDone(() => {DoIfExists(['#li','nk-','vi','ew'].join(''), 'submit');});});
     BypassedByBloggerPemula(/cryptorotator.website/, () => {DoIfExists('div.btn:contains("Click here to unlock")', 2);
-      CheckVisibility(['#a','lf','_con','tinu','e'].join(''), () => {ReadytoClick("#alf_continue:not([disabled])");});CaptchaDone(() => {DoIfExists(['#in','visi','bleC','ap','tch','aSh','or','tl','ink'].join(''));});});
+      CheckVisibility(['#alf','_c','ont','inu','e'].join(''), () => {ReadytoClick("#alf_continue:not([disabled])");});CaptchaDone(() => {DoIfExists(['#i','nvi','sib','leCa','pt','ch','aSho','rtli','nk'].join(''));});});
     BypassedByBloggerPemula(/qiwi.gg/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
       if (elementExists("div [class^='page_DownloadPage']")) {DoIfExists("button[class^='DownloadButton_ButtonSoScraperCanTakeThisName']", 2);
       let qiwi = bp("a[class^='DownloadButton_DownloadButton']");setTimeout(() => {redirect(qiwi.href);}, 3 * 1000);}});
     BypassedByBloggerPemula(/turbobit.net/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      if (elementExists(['#t','urbo','-t','able'].join(''))) {let tb = bp(['#n','opa','y-bt','n'].join('')).href;redirect(tb);}CaptchaDone(() => {DoIfExists(['#s','ubmi','t'].join(''));});
-      waitForElm(['#fr','ee-','dow','nl','oad','-fil','e-li','nk'].join(''), tur => redirect(tur.href));});
+      if (elementExists(['#tu','rbo-','tabl','e'].join(''))) {let tb = bp(['#n','opay','-btn'].join('')).href;redirect(tb);}CaptchaDone(() => {DoIfExists(['#s','ubmi','t'].join(''));});
+      waitForElm(['#fr','ee-d','ow','nl','oad-','fil','e-','link'].join(''), tur => redirect(tur.href));});
     BypassedByBloggerPemula(/sharemods.com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['#d','For','m'].join(''), 'submit', 2);if (elementExists(['.dow','nloa','d-fi','le-h','old','er'].join(''))) {waitForElm('a#downloadbtn.btn.btn-primary', smd => redirect(smd.href));}});
+      DoIfExists(['#dF','orm'].join(''), 'submit', 2);if (elementExists(['.d','ow','nloa','d-f','ile-','hol','der'].join(''))) {waitForElm('a#downloadbtn.btn.btn-primary', smd => redirect(smd.href));}});
     BypassedByBloggerPemula('(on-scroll|diudemy|maqal360).com', () => {
-      if (elementExists(['.ale','rt','Ad'].join(''))) {notify('BloggerPemula : Try to viewing another tab if the countdown does not work');}
-      ReadytoClick('#append a', 2);ReadytoClick('#_append a', 3);elementReady(['.al','er','tA','d'].join('')).then(function() {setActiveElement('[data-placement-id="revbid-leaderboard"]');fakeHidden();});});
+      if (elementExists(['.a','ler','tAd'].join(''))) {notify('BloggerPemula : Try to viewing another tab if the countdown does not work');}
+      ReadytoClick('#append a', 2);ReadytoClick('#_append a', 3);elementReady(['.al','ertA','d'].join('')).then(function() {setActiveElement('[data-placement-id="revbid-leaderboard"]');fakeHidden();});});
     BypassedByBloggerPemula(/onlinetechsolution.link/, () => {let Thunder = bp("input[name=newwpsafelink]");setTimeout(() => {redirect(JSON.parse(atob(Thunder.value)).linkr);}, 5 * 1000);});
     BypassedByBloggerPemula(/(ecryptly|equickle).com/, () => {if (BpParams.has('id')) {meta(atob(BpParams.get('id')));}waitForElm('#open-continue-form > input:nth-child(3)', Chain => redirect(atob(Chain.value)));
-      elementReady(['#o','pen','-c','on','tin','ue-','btn'].join('')).then(button => {sleep(3000).then(() => {window.location.href = strBetween(button.getAttribute('onclick'), "window.location.href='", "';", false);});});DoIfExists(['#rtg','-s','np2'].join(''), 2);});
+      elementReady(['#o','pen-','cont','inue','-b','tn'].join('')).then(button => {sleep(3000).then(() => {window.location.href = strBetween(button.getAttribute('onclick'), "window.location.href='", "';", false);});});DoIfExists(['#rtg','-sn','p2'].join(''), 2);});
     BypassedByBloggerPemula(/(down.fast-down|down.mdiaload).com/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      elementReady('input.btn-info.btn').then(() => DoIfExists("input[name='method_free']", 2));elementReady(['.lft','.fi','lep','ane','l'].join('')).then(() => ReadytoClick('a:innerText("Download")', 2));
+      elementReady('input.btn-info.btn').then(() => DoIfExists("input[name='method_free']", 2));elementReady(['.lf','t.f','ile','pa','ne','l'].join('')).then(() => ReadytoClick('a:innerText("Download")', 2));
       const captchaCode = BpAnswer(null, 'captcha');if (captchaCode) {const captchaInput = bp('input.captcha_code');if (captchaInput) {captchaInput.value = captchaCode;ReadytoClick('button:innerText("Create Download")', 30);}}});
     BypassedByBloggerPemula(/(horoscop|videoclip|newscrypto).info|article24.online|writeprofit.org|docadvice.eu|trendzilla.club|worldwallpaper.top/, () => {CaptchaDone(() => {unsafeWindow.wpsafehuman();});
-      CheckVisibility('center > .wpsafelink-button', () => {DoIfExists('center > .wpsafelink-button', 1);});CheckVisibility('#wpsafe-generate > a', '||', "bp(['.ba','se-t','im','er'].join('')).innerText == '0:00'", () => {unsafeWindow.wpsafegenerate();
-        if (location.href.includes(['ar','ti','cle','24.','onl','ine'].join(''))) {DoIfExists('#wpsafelink-landing > .wpsafelink-button', 1);} else {DoIfExists('#wpsafelink-landing2 > .wpsafelink-button', 1);}});});
+      CheckVisibility('center > .wpsafelink-button', () => {DoIfExists('center > .wpsafelink-button', 1);});CheckVisibility('#wpsafe-generate > a', '||', "bp(['.bas','e-t','ime','r'].join('')).innerText == '0:00'", () => {unsafeWindow.wpsafegenerate();
+        if (location.href.includes(['ar','ti','cl','e24.','onli','ne'].join(''))) {DoIfExists('#wpsafelink-landing > .wpsafelink-button', 1);} else {DoIfExists('#wpsafelink-landing2 > .wpsafelink-button', 1);}});});
     BypassedByBloggerPemula(/revly.click|(clikern|kiddyshort|adsssy).com|mitly.us|link.whf.bz|shortex.in|(easyshort|shorturlearn).xyz/, () => {
-      if (elementExists(['#li','nk-v','ie','w'].join(''))) {CaptchaDone(() => {DoIfExists(['#l','ink-','vi','ew'].join(''), 'submit');});} else if (elementExists('button.btn.btn-primary')){DoIfExists('div.col-md-12 form', 'submit', 2);}});
+      if (elementExists(['#l','ink-','vie','w'].join(''))) {CaptchaDone(() => {DoIfExists(['#li','nk-v','iew'].join(''), 'submit');});} else if (elementExists('button.btn.btn-primary')){DoIfExists('div.col-md-12 form', 'submit', 2);}});
     BypassedByBloggerPemula(/(wellness4live|akash.classicoder).com|2the.space|inicerita.online/, () => {
       var tform = bp(['#lan','di','ng'].join('')); redirect(JSON.parse(atob(tform.newwpsafelink.value)).linkr, false);});
     BypassedByBloggerPemula(/(hosttbuzz|policiesreview|blogmystt|wp2hostt|advertisingcamps|healthylifez|insurancemyst).com|clk.kim|dekhe.click/, () => {DoIfExists('button.btn.btn-primary', 2);
-      AIORemover('removeAttr', ['.b','tn-','ca','ptc','ha','.bt','n-pr','imar','y.b','tn'].join(''), 'onclick');DoIfExists(['#nex','tpag','e'].join(''), 'submit', 2);DoIfExists(['#ge','tmyl','ink'].join(''), 'submit', 3);CaptchaDone(() => {DoIfExists(['.btn','-ca','ptc','ha.b','tn-p','rim','ar','y.b','tn'].join(''));});});
+      AIORemover('removeAttr', ['.bt','n-','ca','ptc','ha.','btn','-p','ri','mary','.bt','n'].join(''), 'onclick');DoIfExists(['#n','extp','age'].join(''), 'submit', 2);DoIfExists(['#get','myli','nk'].join(''), 'submit', 3);CaptchaDone(() => {DoIfExists(['.btn','-c','ap','tcha','.b','tn','-pr','imar','y.b','tn'].join(''));});});
     BypassedByBloggerPemula(/desiupload.co/, () => {if (!cfg.get('AutoDL')) {BpNote('Auto Download Feature Not Yet Activated!');return;}
-      DoIfExists(['.d','ow','nlo','ad','btn.','btn-','bl','ock.','btn-','pri','mary','.bt','n'].join(''), 2);waitForElm('a.btn.btn-primary.btn-block.mb-4', rex => redirect(rex.href, false));});
-    BypassedByBloggerPemula(/exactpay.online|neverdims.com|sproutworkers.co/, () => {let $ = unsafeWindow.jQuery;window.onscroll = BpBlock();unsafeWindow.check2();if (elementExists(['#v','er','ify'].join(''))) {
-        $(['.bl','og','-det','ai','ls'].join('')).text('Please Answer the Maths Questions First ,Wait until Progress bar end, then Click the Red X Manually');
+      DoIfExists(['.d','ownl','oad','btn.','bt','n-','bl','ock.','bt','n-','pr','imar','y.','bt','n'].join(''), 2);waitForElm('a.btn.btn-primary.btn-block.mb-4', rex => redirect(rex.href, false));});
+    BypassedByBloggerPemula(/exactpay.online|neverdims.com|sproutworkers.co/, () => {let $ = unsafeWindow.jQuery;window.onscroll = BpBlock();unsafeWindow.check2();if (elementExists(['#ve','rify'].join(''))) {
+        $(['.blo','g-de','ta','il','s'].join('')).text('Please Answer the Maths Questions First ,Wait until Progress bar end, then Click the Red X Manually');
         elementReady('[name="answer"]').then(function(element) {element.addEventListener('change', unsafeWindow.check3);});}});
     BypassedByBloggerPemula(/(fitnesswifi|earnmoneyyt|thardekho|dinoogaming|pokoarcade|hnablog|orbitlo|finquizy|indids|redfea|financenuz|pagalworldsong).com|(ddieta|lmktec).net|(bankshiksha|odiadjremix).in|vbnmx.online/, () => {
       waitForElm("div[id^='rtg-'] > a:nth-child(1)", Linkpays => redirect(Linkpays.href, false));DoIfExists('#rtg', 'submit', 2);
-      DoIfExists('#rtg-snp21 .rtg_btn', 3);DoIfExists(['#r','tg-s','np2'].join(''), 3);DoIfExists('#rtg-snp21 > button', 4);});
+      DoIfExists('#rtg-snp21 .rtg_btn', 3);DoIfExists(['#rt','g-s','np2'].join(''), 3);DoIfExists('#rtg-snp21 > button', 4);});
     BypassedByBloggerPemula(/tempatwisata.pro/, async () => {
       const buttons = ['button:innerText("Generate Link")', 'button:innerText("Continue")', 'button span:innerText("Continue")', 'button:innerText("Get Link")', 'button span:innerText("Get Link")', 'button:innerText("Next")'];
       for (const selector of buttons) {await sleep(2000);ReadytoClick(selector);}});
@@ -723,9 +724,9 @@
       elementReady('#wpsafe-link a[onclick*="handleClick"]').then((link) => {const onclick = link.getAttribute('onclick');const urlMatch = onclick.match(/handleClick\('([^']+)'\)/);
         if (urlMatch && urlMatch[1]) {const targetUrl = urlMatch[1];sleep(5000).then(() => redirect(targetUrl));}});});
     BypassedByBloggerPemula(/bewbin.com/, () => {elementReady('.wpsafe-top > script:nth-child(4)').then((script) => sleep(3000).then(() =>
-      redirect('https:
+      redirect('https://bewbin.com?safelink_redirect=' + script.textContent.match(/window\.open\("https:\/\/bewbin\.com\?safelink_redirect=([^"]+)"/)[1])));});
     BypassedByBloggerPemula(/lajangspot.web.id/, () => {elementReady('#wpsafe-link > script:nth-child(2)').then((script) => sleep(3000).then(() =>
-      redirect('https:
+      redirect('https://lajangspot.web.id?safelink_redirect=' + script.textContent.match(/window\.open\("https:\/\/lajangspot\.web\.id\?safelink_redirect=([^"]+)"/)[1])));});
     BypassedByBloggerPemula(/(marketrook|governmentjobvacancies|swachataparnibandh|goodmorningimg|odiadance|newkhabar24|aiperceiver|kaomojihub|arkarinaukrinetwork|topgeninsurance).com|(winezones|kabilnews|myscheme.org|mpsarkarihelp|dvjobs|techawaaz).in|(biharhelp|biharkhabar).co|wastenews.xyz|biharkhabar.net/, () => {
       elementReady('a#btn7').then(() => DoIfExists('a#btn7', 3));ReadytoClick('#open-link > .pro_btn',3);DoIfExists("form[name='dsb']", 'submit', 3);DoIfExists('button:innerText("Continue")', 4);});
     BypassedByBloggerPemula(/inshortnote.com/, () => {let clickCount = 0;const maxClicks = 7;function clickElement() {if (clickCount >= maxClicks) {BpNote("I'm tired of clicking, I need a break");return;}let element = bp('#htag > [style="left: 0px;"]') || bp('#ftag > [style="left: 0px;"]');
@@ -733,54 +734,54 @@
     BypassedByBloggerPemula(/(admediaflex|cdrab|financekita|jobydt|foodxor|mealcold|newsobjective|gkvstudy|mukhyamantriyojanadoot|thepragatishilclasses|indobo|pdfvale|templeshelp).com|(ecq|cooklike).info|(wpcheap|bitwidgets|newsamp|coinilium).net|atomicatlas.xyz|gadifeed.in|thecryptoworld.site|skyfreecoins.top|petly.lat|techreviewhub.store|mbantul.my.id/, () => {
       elementReady('#wpsafe-link a[onclick*="window.open"]').then((link) => {const onclick = link.getAttribute('onclick');const urlMatch = onclick.match(/window\.open\('([^']+)'/);if (urlMatch && urlMatch[1]) {const targetUrl = urlMatch[1];sleep(5000).then(() => redirect(targetUrl));}});});
     BypassedByBloggerPemula(/jioupload.com/, () => {function calculateAnswer(text) {const parts = text.replace("Solve:", "").replace(/[=?]/g, "").trim().split(/\s+/);const [num1, op, num2] = [parseInt(parts[0]), parts[1], parseInt(parts[2])];return op === "+" ? num1 + num2 : num1 - num2;}
-      elementReady(['.f','ile-','de','tail','s'].join('')).then(() => {DoIfExists('form button.btn-secondary', 'click', 2);waitForElm('a.btn.btn-secondary[href*="/file/"]', (jiou) => redirect(jiou.href, false));});
+      elementReady(['.fi','le-d','eta','il','s'].join('')).then(() => {DoIfExists('form button.btn-secondary', 'click', 2);waitForElm('a.btn.btn-secondary[href*="/file/"]', (jiou) => redirect(jiou.href, false));});
       elementReady("#challenge").then((challenge) => {const answer = calculateAnswer(challenge.textContent);BpNote(`Solved captcha: ${challenge.textContent} Answer: ${answer}`);elementReady("#captcha").then((input) => {input.value = answer;elementReady("button[type='submit']").then((button) => sleep(3000).then(() => button.click()));});});});
     BypassedByBloggerPemula(/teknoasian.com/, () => {CheckVisibility('h4 > b', () => {DoIfExists('button:innerText("Continue")', 1);});CheckVisibility('.Skipper > h4 > b', () => {DoIfExists('button:innerText("Get Link")', 1);});
       CheckVisibility('.humanVerify button', '||', "bp('.humanVerify button').innerText == 'Click To'", () => {DoIfExists('button:innerText("Click To Verify")', 1);DoIfExists('button:innerText("Generate Link")', 2);});});
-    BypassedByBloggerPemula(/tutwuri.id|(besargaji|link2unlock).com|app.khaddavi.net/, () => {ReadytoClick(['#sub','mit','-bu','tto','n'].join(''),2);ReadytoClick(['#bt','n-2'].join(''), 3);ReadytoClick('#verify > a ', 2);ReadytoClick('#verify > a ', 2);ReadytoClick('#second_open_placeholder > a ', 2);ReadytoClick('#verify > a ', 2);ReadytoClick('a:innerText("Go to Link")', 2);});
-    BypassedByBloggerPemula(/(lyricsbaazaar|ezeviral).com/, () => {CaptchaDone(() => {DoIfExists(['#b','tn6'].join(''));});
+    BypassedByBloggerPemula(/tutwuri.id|(besargaji|link2unlock).com|app.khaddavi.net/, () => {ReadytoClick(['#su','bmit','-bu','tto','n'].join(''),2);ReadytoClick(['#btn','-2'].join(''), 3);ReadytoClick('#verify > a ', 2);ReadytoClick('#verify > a ', 2);ReadytoClick('#second_open_placeholder > a ', 2);ReadytoClick('#verify > a ', 2);ReadytoClick('a:innerText("Go to Link")', 2);});
+    BypassedByBloggerPemula(/(lyricsbaazaar|ezeviral).com/, () => {CaptchaDone(() => {DoIfExists(['#btn','6'].join(''));});
       waitForElm('div.modal-content a', lyri => redirect(lyri.href, false));});
     BypassedByBloggerPemula(/(mangareleasedate|sabkiyojana|teqwit|bulkpit|odiafm|qrixpe).com|(loopmyhub|thepopxp).shop|(cryptoblast|powergam).online/, () => {const GPlinks = 2 / (24 * 60);RSCookie('set', 'adexp', '1', GPlinks);
-      CheckVisibility(['.Ve','ri','fyB','tn'].join(''), () => {DoIfExists(['#Ver','if','yBtn'].join(''), 2);ReadytoClick(['#N','ex','tBtn'].join(''), 3);});if (elementExists(['#Smi','leyB','anne','r'].join(''))) {setActiveElement('[id="div-gpt-ad"]');fakeHidden();}});
+      CheckVisibility(['.Ve','rify','Btn'].join(''), () => {DoIfExists(['#V','er','if','yB','tn'].join(''), 2);ReadytoClick(['#Nex','tB','tn'].join(''), 3);});if (elementExists(['#Smi','ley','Bann','er'].join(''))) {setActiveElement('[id="div-gpt-ad"]');fakeHidden();}});
     BypassedByBloggerPemula(/socialwolvez.com/, () => {let xhr = new XMLHttpRequest();xhr.onload = () => redirect(JSON.parse(xhr.responseText).link.url);
-      xhr.open("GET", "https:
-    BypassedByBloggerPemula(/bitcotasks.com/, () => {if (location.href.includes('/firewall')) {CheckVisibility(['#c','aptc','ha-c','ont','ai','ne','r'].join(''), '&&', "bp(['.mb-','2'].join('')).innerText == 'Verified'", () => {DoIfExists('button:contains("Validate")');});}
-      if (location.href.includes('/lead')) {CheckVisibility('#status .btn', () => {DoIfExists('button:contains("Start View")');});}CheckVisibility(['#ca','ptch','a-co','ntai','ner'].join(''), '&&', "bp(['.mb-','2'].join('')).innerText == 'Verified'", () => {unsafeWindow.continueClicked();});
-      CheckVisibility(['.a','lert','-s','uc','ce','ss','.a','le','rt'].join(''), '||', "bp(['.ale','rt','-s','uc','ces','s'].join('')).innerText == 'This offer was successfully'", () => {unsafeWindow.close();});});
-    BypassedByBloggerPemula(/shortit.pw/, () => {if (elementExists(['#c','apt','chab','ox'].join(''))) {
+      xhr.open("GET", "https://us-central1-social-infra-prod.cloudfunctions.net/linksService/link/guid/" + location.pathname.substr(7), true);xhr.send();});
+    BypassedByBloggerPemula(/bitcotasks.com/, () => {if (location.href.includes('/firewall')) {CheckVisibility(['#c','aptc','ha','-co','nt','ain','er'].join(''), '&&', "bp(['.mb','-2'].join('')).innerText == 'Verified'", () => {DoIfExists('button:contains("Validate")');});}
+      if (location.href.includes('/lead')) {CheckVisibility('#status .btn', () => {DoIfExists('button:contains("Start View")');});}CheckVisibility(['#ca','ptch','a-co','ntai','ne','r'].join(''), '&&', "bp(['.m','b-2'].join('')).innerText == 'Verified'", () => {unsafeWindow.continueClicked();});
+      CheckVisibility(['.a','lert','-s','ucc','ess','.a','ler','t'].join(''), '||', "bp(['.al','ert-','succ','ess'].join('')).innerText == 'This offer was successfully'", () => {unsafeWindow.close();});});
+    BypassedByBloggerPemula(/shortit.pw/, () => {if (elementExists(['#ca','ptc','ha','box'].join(''))) {
         notify('IMPORTANT Note By BloggerPemula : Please Solve the Hcaptcha for Automatically , Dont Solve the Solvemedia . Regards...');}
-      DoIfExists(['.p','ul','se','.b','tn','-pr','ima','ry','.btn'].join(''), 3);CaptchaDone(() => {DoIfExists(['#b','tn2'].join(''));});});
+      DoIfExists(['.pu','lse','.btn','-pr','imar','y.','bt','n'].join(''), 3);CaptchaDone(() => {DoIfExists(['#bt','n2'].join(''));});});
     BypassedByBloggerPemula(/short.croclix.me|adz7short.space/, () => {let $ = unsafeWindow.jQuery;setInterval(() => {if ($("#link").length > 0) {ReadytoClick("#link");}}, 500);
       setInterval(() => {if ($("input#continue").length > 0) {ReadytoClick("input#continue");} if ($("a#continue.button").length > 0) {ReadytoClick("a#continue.button");}}, 9000);
       setTimeout(() => {if ($("#btn-main").length < 0) return;ReadytoClick("#btn-main");}, 5000);});
     BypassedByBloggerPemula(/crypto-fi.net|claimcrypto.cc|xtrabits.click|(web9academy|bioinflu|bico8).com|(ourcoincash|studyis).xyz/, () => {
       var bypasslink = atob(`aH${bp("#landing [name='go']").value.split("aH").slice(1).join("aH")}`); redirect(bypasslink, false);});
     BypassedByBloggerPemula(/dutchycorp.ovh|(encurt4|10short).com|seulink.digital|oii.io|hamody.pro|metasafelink.site|wordcounter.icu|pwrpa.cc|flyad.vip|seulink.online|pahe.plus|beinglink.in/, () => {if (cfg.get('Audio') && !/dutchycorp.ovh|encurt4.com/.test(window.location.host)) return;
-      if (elementExists(['.g','re','capt','ch','a-ba','dg','e'].join('')) || elementExists(['#ca','pt','cha','Shor','tlin','k'].join(''))) {var ticker = setInterval(() => {try {clearInterval(ticker);unsafeWindow.grecaptcha.execute();} catch (e) {BpNote(`reCAPTCHA execution failed: ${e.message}`, 'error');}}, 3000);}});
-    BypassedByBloggerPemula(/(remixsounds|helpdeep|thinksrace).com|(techforu|studywithsanjeet).in|uprwssp.org|gkfun.xyz/, () => {DoIfExists(['.m-2','.bt','n-c','apt','cha','.btn','-ou','tlin','e-','prim','ar','y.','bt','n'].join(''), 2);DoIfExists(['.tp','de','v-bt','n'].join(''), 3);DoIfExists("#tp98 button[class^='bt']", 3);DoIfExists("form[name='tp']", 'submit', 3);
+      if (elementExists(['.g','rec','aptc','ha','-b','adg','e'].join('')) || elementExists(['#ca','pt','chaS','hort','link'].join(''))) {var ticker = setInterval(() => {try {clearInterval(ticker);unsafeWindow.grecaptcha.execute();} catch (e) {BpNote(`reCAPTCHA execution failed: ${e.message}`, 'error');}}, 3000);}});
+    BypassedByBloggerPemula(/(remixsounds|helpdeep|thinksrace).com|(techforu|studywithsanjeet).in|uprwssp.org|gkfun.xyz/, () => {DoIfExists(['.m-','2.bt','n-c','aptc','ha.','bt','n-ou','tli','ne','-pr','ima','ry','.bt','n'].join(''), 2);DoIfExists(['.tp','dev','-btn'].join(''), 3);DoIfExists("#tp98 button[class^='bt']", 3);DoIfExists("form[name='tp']", 'submit', 3);
       DoIfExists(['#btn','6'].join(''), 4);var wssp = bp('body > center:nth-child(6) > center:nth-child(4) > center:nth-child(2) > center:nth-child(4) > center:nth-child(3) > center:nth-child(4) > center:nth-child(2) > center:nth-child(4) > script:nth-child(5)');
       if (wssp) {var scriptContent = wssp.textContent;var Linkc = scriptContent.match(/var\s+currentLink\s*=\s*["'](.*?)["']/);if (Linkc && Linkc[1]) {var CLink = Linkc[1];redirect(CLink);} else {BpNote("currentLink Not Found.");}} else {BpNote("Element Not Found.");}});
     BypassedByBloggerPemula(/adshnk.com|adshrink.it/, () => {const window = unsafeWindow;let adsh = setInterval(() => {if (typeof window._sharedData == "object" && 0 in window._sharedData && "destination" in window._sharedData[0]) {clearInterval(adsh);document.write(window._sharedData[0].destination);
       redirect(document.body.textContent);} else if (typeof window.___reactjsD != "undefined" && typeof window[window.___reactjsD.o] == "object" && typeof window[window.___reactjsD.o].dest == "string") {clearInterval(adsh);redirect(window[window.___reactjsD.o].dest);}});});
-    BypassedByBloggerPemula(/newsminer.uno/, () => {const window = unsafeWindow;CheckVisibility(['#cli','ckMe','ss','age'].join(''), '&&', "bp(['#c','lic','kM','es','sag','e'].join('')).innerText == 'Click any ad'", () => {setActiveElement('[data-placement-id="revbid-leaderboard"]');fakeHidden();});
+    BypassedByBloggerPemula(/newsminer.uno/, () => {const window = unsafeWindow;CheckVisibility(['#c','lick','Mes','sag','e'].join(''), '&&', "bp(['#cli','ck','Me','ss','ag','e'].join('')).innerText == 'Click any ad'", () => {setActiveElement('[data-placement-id="revbid-leaderboard"]');fakeHidden();});
       if (elementExists('input.form-control')) {notify('Please Answer the Maths Questions First ,Wait until Progress bar end, then Click the Red X Manually', false, true);window.onscroll = BpBlock();window.check2();elementReady('[name="answer"]').then(function(element) {element.addEventListener('change', window.check3);});}});
     BypassedByBloggerPemula(/(suaurl|lixapk|reidoplacar|lapviral|minhamoto).com/, () => {if (!cfg.get('SameTab')) {SameTab();BpNote('SameTab activated to prevent new tabs');}waitForElm('button[type="submit"]:contains("FETCH LINK")', Btn1 => Btn1.click(), 10, 2);
       waitForElm('button:contains("START")', Btn2 => Btn2.click(), 10, 2);waitForElm('button:contains("PULAR CAPTCHA")', Btn3 => Btn3.click(), 10, 3);waitForElm('button:contains("FINAL LINK")', Btn4 => Btn4.click(), 10, 2);CheckVisibility('button:contains("CONTINUAR")', () => {ReadytoClick('button:contains("CONTINUAR")');});
       CheckVisibility('button:contains("DESBLOQUEAR")', () => {ReadytoClick('button:contains("DESBLOQUEAR")');});CheckVisibility('button[type="submit"]:contains("DESBLOQUEAR")', () => {ReadytoClick('button[type="submit"]:contains("DESBLOQUEAR")');});});
     BypassedByBloggerPemula(/autofaucet.dutchycorp.space/, function () {let autoRoll = false;if (window.location.href.includes('/roll_game.php')) {window.scrollTo(0, 9999);
-    if (!bp(['#tim','er'].join(''))) {CaptchaDone(() => {if (bp(['.bo','os','t-b','tn','.u','nlo','ck','butt','on'].join('')) && autoRoll === false) {bp(['.boo','st-b','tn.u','nl','oc','kb','utto','n'].join('')).click();autoRoll = true;}CheckVisibility(['#cl','aim','_bo','oste','d'].join(''), () => {bp(['#c','lai','m_b','oost','ed'].join('')).click();});});} else {
-      setTimeout(() => {window.location.replace('https:
-    if (!bp("#timer")) {CaptchaDone(() => {if (bp(['.b','oost','-bt','n.u','nl','ockb','utt','on'].join('')) && autoRoll === false) {bp(['.bo','os','t-bt','n.','unl','ockb','utto','n'].join('')).click();autoRoll = true;}CheckVisibility(['#cl','aim','_b','oos','ted'].join(''), () => {bp(['#c','la','im_','boo','sted'].join('')).click();});});} else {setTimeout(() => {window.location.replace('https:
+    if (!bp(['#t','imer'].join(''))) {CaptchaDone(() => {if (bp(['.b','oo','st-b','tn','.unl','ockb','utto','n'].join('')) && autoRoll === false) {bp(['.b','oo','st-b','tn.u','nlo','ckbu','tt','on'].join('')).click();autoRoll = true;}CheckVisibility(['#c','la','im_b','oo','st','ed'].join(''), () => {bp(['#cla','im_','bo','ost','ed'].join('')).click();});});} else {
+      setTimeout(() => {window.location.replace('https://autofaucet.dutchycorp.space/coin_roll.php');}, 3 * 1000);}}if (window.location.href.includes('/coin_roll.php')) {window.scrollTo(0, 9999);
+    if (!bp("#timer")) {CaptchaDone(() => {if (bp(['.boo','st-b','tn.u','nl','oc','kbut','ton'].join('')) && autoRoll === false) {bp(['.boo','st-b','tn','.unl','ockb','ut','ton'].join('')).click();autoRoll = true;}CheckVisibility(['#cl','ai','m_b','oost','ed'].join(''), () => {bp(['#c','la','im','_b','oo','st','ed'].join('')).click();});});} else {setTimeout(() => {window.location.replace('https://autofaucet.dutchycorp.space/ptc/wall.php');}, 3 * 1000);}}
     if (window.location.href.includes('/ptc/wall.php')) {var ptcwall = bp(".col.s10.m6.l4 a[name='claim']", true);if (ptcwall.length >= 1) {ptcwall[0].style.backgroundColor = 'red';let match = ptcwall[0].onmousedown.toString().match(/'href', '(.+)'/);let hrefValue = match[1];
-      setTimeout(() => {window.location.replace('https:
-    if (location.href.includes('autofaucet.dutchycorp.space/ptc/')) {BpNote('Viewing Available Ads');if (elementExists(['.f','a-','chec','k-','dou','ble'].join(''))) {BpNote('All Available Ads Watched');
-      setTimeout(() => {window.location.replace('https:
+      setTimeout(() => {window.location.replace('https://autofaucet.dutchycorp.space' + hrefValue);}, 3 * 1000);} else {CheckVisibility('div.col.s12.m12.l8 center div p', () => {setTimeout(() => {window.location.replace('https://autofaucet.dutchycorp.space/ptc/');}, 3 * 1000);});}}
+    if (location.href.includes('autofaucet.dutchycorp.space/ptc/')) {BpNote('Viewing Available Ads');if (elementExists(['.f','a-c','he','ck-','do','uble'].join(''))) {BpNote('All Available Ads Watched');
+      setTimeout(() => {window.location.replace('https://autofaucet.dutchycorp.space/dashboard.php');}, 3 * 1000);}CaptchaDone(() => {CheckVisibility(['#su','bmit','_cap','tch','a'].join(''), () => {bp("button[type='submit']").click();});});}});
     BypassedByBloggerPemula(/stly.link|(snaplessons|atravan|airevue|carribo|amalot|techetta|biovetro).net|(stfly|shrtlk|srtslug).biz|(veroan|technons|tournguide|yrtourguide).com/,() => {
       unsafeWindow.abwn=function(){};unsafeWindow.s026c20f179593697e6f1a533e1e9f50b_10e94202bec82e9eee6fb30f38b53efb=function(e,n,a){try{if(typeof n==='function')n()}catch(_){}};unsafeWindow.justDetectAdblock={detectAnyAdblocker(){return Promise.resolve(!1)}};
-      unsafeWindow.start_true = true;CaptchaDone(() => {ReadytoClick('button[class^=mt-4]');DoIfExists('button.mt-4:nth-child(2)', 3);});CheckVisibility('button[class^=rounded]', () => {if (!bp(['.g','-rec','ap','tch','a'].join('')) || !bp(['.cf','-tur','nsti','le'].join(''))) {DoIfExists('button[class^=rounded]', 2);}});
-      CheckVisibility('button[class^=mt-4]', '&&', "bp(['.pro','gre','ss-','don','e'].join('')).innerText == '100'", () => {ReadytoClick('button[class^=mt-4]', 2);ReadytoClick('button.mt-4:nth-child(2)', 4);});CheckVisibility('button[class^=mt-4]', '&&', "bp(['#c','ount','down','-num','be','r'].join('')).innerText == '✓'", () => {DoIfExists('button[class^=mt-4]', 2);ReadytoClick('button.mt-4:nth-child(2)', 3);});});
+      unsafeWindow.start_true = true;CaptchaDone(() => {ReadytoClick('button[class^=mt-4]');DoIfExists('button.mt-4:nth-child(2)', 3);});CheckVisibility('button[class^=rounded]', () => {if (!bp(['.g-r','ec','apt','cha'].join('')) || !bp(['.c','f-tu','rn','sti','le'].join(''))) {DoIfExists('button[class^=rounded]', 2);}});
+      CheckVisibility('button[class^=mt-4]', '&&', "bp(['.p','ro','gre','ss','-d','one'].join('')).innerText == '100'", () => {ReadytoClick('button[class^=mt-4]', 2);ReadytoClick('button.mt-4:nth-child(2)', 4);});CheckVisibility('button[class^=mt-4]', '&&', "bp(['#c','ount','down','-nu','mb','er'].join('')).innerText == '✓'", () => {DoIfExists('button[class^=mt-4]', 2);ReadytoClick('button.mt-4:nth-child(2)', 3);});});
     BypassedByBloggerPemula(/(playonpc|yolasblog|playarcade).online|(quins|megahosting).us|(retrotechreborn|insurelean|ecosolardigest|finance240|2wheelslife|historyofyesterday|tradeshowrating).com|gally.shop|evegor.net|freeat30.org|(qanin|ivnlnews|jobvox|gfcg).xyz/, () => {CaptchaDone(() => {DoIfExists('button#cbt.pfbutton-primary', 1);ReadytoClick('button#cbt.pfbutton-primary', 2);});
-      let playonpc = setInterval(() => {if (!elementExists(['.h','-c','aptc','ha'].join('')) && !elementExists(['.cor','e-ms','g.sp','ac','er','.spa','cer-','top'].join('')) && bp(['#fo','rm','But','tomM','ess','ag','e'].join('')).textContent == "Well done! You're ready to continue!" && !bp('#cbt').hasAttribute('disabled')) {clearInterval(playonpc);DoIfExists('button#cbt.pfbutton-primary', 1);ReadytoClick('button#cbt.pfbutton-primary', 2);}}, 3 * 1000);});
+      let playonpc = setInterval(() => {if (!elementExists(['.h','-c','apt','ch','a'].join('')) && !elementExists(['.co','re','-msg','.sp','acer','.sp','acer','-t','op'].join('')) && bp(['#fo','rmBu','ttom','Mess','age'].join('')).textContent == "Well done! You're ready to continue!" && !bp('#cbt').hasAttribute('disabled')) {clearInterval(playonpc);DoIfExists('button#cbt.pfbutton-primary', 1);ReadytoClick('button#cbt.pfbutton-primary', 2);}}, 3 * 1000);});
     BypassedByBloggerPemula(/(sekilastekno|miuiku|vebma|majalahhewan).com|crm.cekresi.me|(ai|go).tempatwisata.pro/, async function() {const window = unsafeWindow;const executor = async () => {let El = window?.livewire?.components?.components()[0];while (!El) {await sleep(100);BpNote(1);El = window?.livewire?.components?.components()[0];}
       const payload = {fingerprint: El.fingerprint,serverMemo: El.serverMemo,updates: [{payload: {event: 'getData',id: 'whathappen',params: [],},type: 'fireEvent',}, ],};const response = await fetch(location.origin + '/livewire/message/pages.show', {headers: {'Content-Type': 'application/json','X-Livewire': 'true','X-CSRF-TOKEN': window.livewire_token,},method: 'POST',body: JSON.stringify(payload),});
       const json = await response.json();const url = new URL(json.effects.emits[0].params[0]);redirect(url.href);};if (location.host === 'wp.sekilastekno.com') {if (elementExists("form[method='post']")) {const a = bp("form[method='post']");BpNote('addRecord...');const input = document.createElement('input');input.value = window.livewire_token;input.name = '_token';input.hidden = true;a.appendChild(input);a.submit();}
@@ -788,18 +789,18 @@
 
     BypassedByBloggerPemula(/coinclix.co|coinhub.wiki|(vitalityvista|geekgrove).net/, () => {let $ = unsafeWindow.jQuery;const url = window.location.href;if (url.includes('go/')) {notify('Reload the Page , if the Copied Key is Different', false, true);sleep(1000).then(() => {const link = bp('.mb-2:nth-child(2) > strong > a');
       const key = bp('p.mb-2:nth-child(3) > kbd > code') || bp('p.mb-2:nth-child(4) > kbd > code');if (link && key) {const keyText = key.textContent.trim();GM_setClipboard(keyText);GM_setValue('lastKey', keyText);GM_openInTab(link.href, false);} else {const p = Array.from(BpT('p')).find(p => p.textContent.toLowerCase().includes('step 1') && p.textContent.toLowerCase().includes('google'));
-      if (p) sleep(1000).then(() => {const t = p.textContent.toLowerCase();GM_openInTab(t.includes('geekgrove') ? 'https:
-      if ([['geek','grov','e.n','et'].join(''), ['vita','lity','vis','ta','.n','et'].join(''), 'coinhub.wiki'].some(site => url.includes(site))) {ReadytoClick('a.btn:has(.mdi-check)', 2);DoIfExists(['#b','tn','Li','nkSt','art'].join(''), 2);CaptchaDone(() => {DoIfExists(['#b','tn','Li','nkCo','nti','nue'].join(''));});CheckVisibility(['#b','tnL','ink','Co','ntin','ue'].join(''), () => {if (!elementExists(['.i','conc','aptc','ha-','moda','l'].join(''))) {DoIfExists(['#bt','nLin','kCon','ti','nu','e'].join(''));} else {DoIfExists(['.ico','nc','apt','ch','a-','moda','l__','body'].join(''));}});
-      CheckVisibility(['.ale','rt-s','ucce','ss.a','ler','t-','in','li','ne.a','ler','t'].join(''), () => {DoIfExists(['#bt','nL','pcon','t'].join(''));});sleep(1000).then(() => {const input = bp(['#li','nkI','nput'].join(''));if (input) {input.value = GM_getValue('lastKey', '');sleep(1000).then(() => bp(['.bt','n-pr','ima','ry.','btn-','rip','ple'].join(''))?.click());}const observer = new MutationObserver((mutations, obs) => {const codeEl = bp(['.l','ink','_co','de'].join(''));
+      if (p) sleep(1000).then(() => {const t = p.textContent.toLowerCase();GM_openInTab(t.includes('geekgrove') ? 'https://www.google.com/url?q=https://geekgrove.net' : t.includes('vitalityvista') ? 'https://www.google.com/url?q=https://vitalityvista.net' : t.includes('coinhub') ? 'https://www.google.com/url?q=https://coinhub.wiki' : 'https://www.google.com/url?q=https://geekgrove.net', false);});}});}
+      if ([['gee','kgr','ove','.net'].join(''), ['vit','ali','tyv','ist','a.ne','t'].join(''), 'coinhub.wiki'].some(site => url.includes(site))) {ReadytoClick('a.btn:has(.mdi-check)', 2);DoIfExists(['#b','tnLi','nk','Sta','rt'].join(''), 2);CaptchaDone(() => {DoIfExists(['#btn','Link','Con','ti','nue'].join(''));});CheckVisibility(['#btn','Lin','kCo','ntin','ue'].join(''), () => {if (!elementExists(['.i','con','capt','cha-','mod','al'].join(''))) {DoIfExists(['#btn','Link','Cont','in','ue'].join(''));} else {DoIfExists(['.i','con','capt','cha-','mod','al_','_b','ody'].join(''));}});
+      CheckVisibility(['.ale','rt-','su','cces','s.al','er','t-in','line','.ale','rt'].join(''), () => {DoIfExists(['#bt','nL','pco','nt'].join(''));});sleep(1000).then(() => {const input = bp(['#l','inkI','npu','t'].join(''));if (input) {input.value = GM_getValue('lastKey', '');sleep(1000).then(() => bp(['.bt','n-pr','im','ary.','bt','n-','rip','ple'].join(''))?.click());}const observer = new MutationObserver((mutations, obs) => {const codeEl = bp(['.li','nk_','co','de'].join(''));
       if (codeEl) {const code = codeEl.textContent.trim();GM_setClipboard(code);$('#link_result_footer > div > div').text(`The Copied Code is / Kode yang tersalin adalah: ${code} , Please Paste the Code on the coinclix.co Site Manually / Silahkan Paste Kodenya di Situs coinclix.co secara manual`);obs.disconnect();}});observer.observe(document.body, {childList: true,subtree: true});});}});
     BypassedByBloggerPemula(/(lopteapi|3link|web1s|vuotlinkvip).com/, () => {if (CloudPS(true, true, true)) return; $ = unsafeWindow.jQuery;if (elementExists('form[id=go-link]')) {ReadytoClick("a.btn.btn-success.btn-lg.get-link:not([disabled])", 3);} else if (elementExists('form[id=go-link]')){$('form[id=go-link]').off('submit').on('submit', function(e) {e.preventDefault();
       let form = $(this),url = form.attr('action'),pesan = form.find('button'),notforsale = $(".navbar-collapse.collapse"),blogger = $(".main-header"),pemula = $(".col-sm-6.hidden-xs");$.ajax({type: "POST",url: url,data: form.serialize(),dataType: 'json',beforeSend: function(xhr) {pesan.attr("disabled", "disabled");$([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join('')).text('Shortlink Bypassed');
-      let btn = '<button class="btn btn-default , col-md-12 text-center" onclick="javascript: return false;"><b>Bypass All Shortlinks Debloated</b></button>';notforsale.replaceWith(btn);blogger.replaceWith(btn);pemula.replaceWith(btn);},success: function(result, status, xhr) {let finalUrl = result.url;if (finalUrl.includes(['swi','ft','cut','.xyz'].join(''))) {
+      let btn = '<button class="btn btn-default , col-md-12 text-center" onclick="javascript: return false;"><b>Bypass All Shortlinks Debloated</b></button>';notforsale.replaceWith(btn);blogger.replaceWith(btn);pemula.replaceWith(btn);},success: function(result, status, xhr) {let finalUrl = result.url;if (finalUrl.includes(['swi','ft','cut.','xyz'].join(''))) {
       finalUrl = finalUrl.replace(/[?&]i=[^&]*/g, '').replace(/[?]&/, '?').replace(/&&/, '&').replace(/[?&]$/, '');location.href = finalUrl;} else if (xhr.responseText.match(/(a-s-cracks.top|mdiskshortner.link|exashorts.fun|bigbtc.win|slink.bid|clockads.in)/)) {location.href = finalUrl;} else {redirect(finalUrl);}},error: function(xhr, status, error) {BpNote(`AJAX request failed: ${status} - ${error}`, 'error');}});});}});
     BypassedByBloggerPemula('headlinerpost.com|posterify.net', () => {let dataValue = '';for (let script of bp('script', true)) {if (script.textContent.includes('data:')) {dataValue = strBetween(script.textContent, "data: '", "'", true); break;}}let stepValue = '', planValue = '';try {const plan = JSON.parse(RSCookie('read', 'plan') || '{}');stepValue = plan.lid || '';planValue = plan.page || '';} catch {}if (!dataValue || !stepValue) return;
-      const postData = {data: dataValue};const sid = RSCookie('read', 'sid');postData[sid ? 'step_2' : 'step_1'] = stepValue;if (sid) postData.id = sid;const isHeadliner = location.host === ['he','adli','ner','po','st.c','om'].join('');const headers = {'Content-Type': 'application/x-www-form-urlencoded','Referer': isHeadliner ? 'https:
-      GM_xmlhttpRequest({method: 'POST',url: 'https:
-      if ((result.inserted_data?.id || result.updated_data) && (sid || result.inserted_data?.id)) {const ShrinkUrl = isHeadliner ? `https:
+      const postData = {data: dataValue};const sid = RSCookie('read', 'sid');postData[sid ? 'step_2' : 'step_1'] = stepValue;if (sid) postData.id = sid;const isHeadliner = location.host === ['hea','dl','ine','rp','os','t.co','m'].join('');const headers = {'Content-Type': 'application/x-www-form-urlencoded','Referer': isHeadliner ? 'https://headlinerpost.com/' : 'https://posterify.net/','Origin': isHeadliner ? 'https://headlinerpost.com' : 'https://posterify.net'};
+      GM_xmlhttpRequest({method: 'POST',url: 'https://shrinkforearn.in/link/new.php',headers,data: Object.keys(postData).map(k => `${encodeURIComponent(k)}=${encodeURIComponent(postData[k])}`).join('&'),withCredentials: true, onload: ({responseText}) => {try {const result = JSON.parse(responseText);if (result.inserted_data?.id) {RSCookie('set', 'sid', result.inserted_data.id, 10 / (24 * 60));}
+      if ((result.inserted_data?.id || result.updated_data) && (sid || result.inserted_data?.id)) {const ShrinkUrl = isHeadliner ? `https://posterify.net/?id=${encodeURIComponent(stepValue)}&sid=${encodeURIComponent(result.inserted_data?.id || sid)}&plan=${encodeURIComponent(planValue)}` : `https://shrinkforearn.in/${encodeURIComponent(stepValue)}?sid=${encodeURIComponent(result.inserted_data?.id || sid)}`;setTimeout(() => redirect(ShrinkUrl), 3000);}} catch {}}});});
     BypassedByBloggerPemula(/flickr.com/, () => {if (!cfg.get('Flickr')) return;function createDownloadLinks() {const finalizeContainer = (container, sizesLink) => {if (!container.children.length) return;const parent = sizesLink.parentElement;if (parent) {parent.insertBefore(container, sizesLink);} else {document.body.appendChild(container);}BpNote('The Image is Ready to Save', 'info');};
       waitForElm('a[href*="/sizes/"]', sizesLink => {if (!sizesLink) return BpNote('View all sizes link not found', 'error');GM_xmlhttpRequest({method: 'GET',url: sizesLink.href,onload: response => {try {const sizesDoc = new DOMParser().parseFromString(response.responseText, 'text/html');const sizeItems = sizesDoc.querySelectorAll('.sizes-list li ol li');if (!sizeItems.length) return BpNote('No size items found', 'warn');
       const container = document.createElement('div');container.style.cssText = 'background:white;border:1px solid #ccc;padding:10px;z-index:1000;margin-bottom:5px;position:relative';const header = document.createElement('div');header.textContent = 'Bloggerpemula Script';header.style.cssText = 'text-align:center;font-weight:bold;margin-bottom:0px;color:#333';container.appendChild(header);
@@ -807,12 +808,12 @@
       const sizeText = sizeLink ? sizeLink.textContent.trim() : item.textContent.trim();const sizeName = `${sizeText} ${item.querySelector('small')?.textContent.trim() || ''}`;const sizeUrl = sizeLink?.href;if (!sizeUrl) {processed++;if (processed === sizeItems.length) finalizeContainer(container, sizesLink);return;}GM_xmlhttpRequest({method: 'GET',url: sizeUrl,onload: sizeResponse => {try {const sizeDoc = new DOMParser().parseFromString(sizeResponse.responseText, 'text/html');
       const img = sizeDoc.querySelector('#allsizes-photo img[src]');if (!img) return;const saveLink = document.createElement('a');saveLink.href = img.src;saveLink.textContent = `Save ${sizeName}`;saveLink.style.cssText = 'display:block;margin:5px 0';saveLink.onclick = e => {e.preventDefault();GM_openInTab(img.src, {active: true});};container.appendChild(saveLink);} catch (e) {}processed++;if (processed === sizeItems.length) finalizeContainer(container, sizesLink);},
       onerror: () => {processed++;if (processed === sizeItems.length) finalizeContainer(container, sizesLink);}});});} catch (e) {BpNote(`Error processing sizes page: ${e.message}`, 'error');}},onerror: () => BpNote('Failed to fetch sizes page', 'error')});});}if (document.readyState === 'loading') {document.addEventListener('DOMContentLoaded', createDownloadLinks, {once: true});} else {createDownloadLinks();}});
-    BypassedByBloggerPemula(/(mdseotools|sealanebio|bihartown|tessofficial|latestjobupdate|hypicc|niveshskill|carbikeswale|eduprothink|glimmerbyte|technofreez|pagalworldlyrics|poorhindi|paisasutra|dhanyogi|thedeorianews|bgmiobb).com|(allnotes|sewdamp3.com|motahone|mukhyasamachar|techrain).in|(pisple|cirdro|panscu).xyz|taiyxd.net/, async () => {ReadytoClick(['#a','ge','.pr','og','re','ss-','but','to','n'].join(''), 2);ReadytoClick(['#get','-li','nk'].join(''), 3);ReadytoClick(['#con','firm','Ye','s'].join(''), 4);
-      async function handleQuiz() {const questionEl = bp(['#qu','est','ion'].join(''));if (!questionEl) return;const { result: answer, op, a, b } = BpAnswer(questionEl.textContent.trim());if (answer === null) return;let radioSelector = `input[type="radio"][name="option"][value="${answer}"]`;let radio = bp(radioSelector);if (!radio && op === '/') {const altAnswer = Math.round(a / b);radioSelector = `input[type="radio"][name="option"][value="${altAnswer}"]`;radio = bp(radioSelector);}
-      if (!radio) {const options = Array.from(bp('input[type="radio"][name="option"]', true)).map(r => parseInt(r.value));const closest = options.reduce((p, c) => Math.abs(c - answer) < Math.abs(p - answer) ? c : p);radioSelector = `input[type="radio"][name="option"][value="${closest}"]`;radio = bp(radioSelector);}if (!radio) {BpNote('Tidak ada opsi yang valid untuk dipilih', 'error');return;}ReadytoClick(radioSelector);await sleep(3000);ReadytoClick(['#ne','xt-p','age','-btn','.pro','gre','ss-','but','to','n'].join(''));}await handleQuiz();});
+    BypassedByBloggerPemula(/(mdseotools|sealanebio|bihartown|tessofficial|latestjobupdate|hypicc|niveshskill|carbikeswale|eduprothink|glimmerbyte|technofreez|pagalworldlyrics|poorhindi|paisasutra|dhanyogi|thedeorianews|bgmiobb).com|(allnotes|sewdamp3.com|motahone|mukhyasamachar|techrain).in|(pisple|cirdro|panscu).xyz|taiyxd.net/, async () => {ReadytoClick(['#age','.p','rog','ress','-b','ut','to','n'].join(''), 2);ReadytoClick(['#ge','t-','li','nk'].join(''), 3);ReadytoClick(['#c','onf','irmY','es'].join(''), 4);
+      async function handleQuiz() {const questionEl = bp(['#q','ue','st','ion'].join(''));if (!questionEl) return;const { result: answer, op, a, b } = BpAnswer(questionEl.textContent.trim());if (answer === null) return;let radioSelector = `input[type="radio"][name="option"][value="${answer}"]`;let radio = bp(radioSelector);if (!radio && op === '/') {const altAnswer = Math.round(a / b);radioSelector = `input[type="radio"][name="option"][value="${altAnswer}"]`;radio = bp(radioSelector);}
+      if (!radio) {const options = Array.from(bp('input[type="radio"][name="option"]', true)).map(r => parseInt(r.value));const closest = options.reduce((p, c) => Math.abs(c - answer) < Math.abs(p - answer) ? c : p);radioSelector = `input[type="radio"][name="option"][value="${closest}"]`;radio = bp(radioSelector);}if (!radio) {BpNote('Tidak ada opsi yang valid untuk dipilih', 'error');return;}ReadytoClick(radioSelector);await sleep(3000);ReadytoClick(['#n','ext-','pag','e-b','tn','.pr','ogre','ss-','butt','on'].join(''));}await handleQuiz();});
     BypassedByBloggerPemula(/(cryptosparatodos|placementsmela|howtoconcepts|tuasy|skyrimer|yodharealty|mobcupring|aiimsopd|advupdates|camdigest|heygirlish|blog4nx|todayheadliners|jobqwe|cryptonews.faucetbin|mobileflashtools).com|(paidinsurance|djstar|sevayojana|bjp.org).in|(sastainsurance|nashib).xyz|(cialisstrong|loanforuniversity).online|(cegen|thunder-appz.eu).org|zaku.pro|veganab.co|skyfreecoins.top|manga4nx.site/, () => waitForElm('#wpsafe-link a', bti => redirect(strBetween(bti.onclick.toString(), `window.open('`, `', '_self')`), false)));
     BypassedByBloggerPemula('(cryptowidgets|melodyspot|carsmania|cookinguide|tvseriescentral|cinemascene|hobbymania|plantsguide|furtnitureplanet|petsguide|gputrends|gamestopia|ountriesguide|carstopia|makeupguide|gadgetbuzz|coinsvalue|coinstrend|coinsrise|webfreetools|wanderjourney|languagefluency|giftmagic|bitwidgets|virtuous-tech).net|(freeoseocheck|insurancexguide|funplayarcade|origamiarthub|fitbodygenius|illustrationmaster|selfcareinsights|constructorspro|ecofriendlyz|virtualrealitieshub|wiki-topia|techiephone|brewmasterly).com|(bubblix|dailytech-news).eu|(biit|carfocus|blogfly).site|coinscap.info|insurancegold.in|wii.si', () => {
-      CheckVisibility(['#c','apt','ch','a-','con','ta','iner'].join(''), '&&', "bp(['.mb-','2'].join('')).innerText == 'Verified'", () => ReadytoClick('button:contains("Verify")',2));const tano = window.location.href;if (['dailytech-news.eu','wii.si', 'bubblix.eu', ['bi','twid','gets','.ne','t'].join(''), 'virtuous-tech.net', ['car','focu','s.s','ite'].join(''), ['bi','it','.s','ite'].join('')].some(tino => tano.includes(tino))) {elementReady('#loadingDiv[style*="display:block"] button, #loadingDiv[style*="display: block"] button').then(ReadytoClick.bind(this, 'button', 2));} else {CheckVisibility('#loadingDiv[style^="display"] > span', () => {const buttonText = strBetween(bp('#loadingDiv[style^="display"] > span').textContent, "Click", "To Start", false);elementReady(`#loadingDiv[style^="display"] .btn.btn-primary:contains("${buttonText}")`).then(buttonElement => {
+      CheckVisibility(['#ca','ptc','ha','-c','on','tai','ner'].join(''), '&&', "bp(['.mb-','2'].join('')).innerText == 'Verified'", () => ReadytoClick('button:contains("Verify")',2));const tano = window.location.href;if (['dailytech-news.eu','wii.si', 'bubblix.eu', ['bit','widg','ets','.n','et'].join(''), 'virtuous-tech.net', ['car','fo','cus','.sit','e'].join(''), ['bii','t.si','te'].join('')].some(tino => tano.includes(tino))) {elementReady('#loadingDiv[style*="display:block"] button, #loadingDiv[style*="display: block"] button').then(ReadytoClick.bind(this, 'button', 2));} else {CheckVisibility('#loadingDiv[style^="display"] > span', () => {const buttonText = strBetween(bp('#loadingDiv[style^="display"] > span').textContent, "Click", "To Start", false);elementReady(`#loadingDiv[style^="display"] .btn.btn-primary:contains("${buttonText}")`).then(buttonElement => {
       const buttons = Array.from(bp('#loadingDiv[style^="display"] .btn.btn-primary', true));const index = buttons.indexOf(buttonElement);if (index === -1) return;const selectorOptions = ['button.btn:nth-child(2)', 'button.btn:nth-child(3)', 'button.btn:nth-child(4)', 'button.btn:nth-child(5)', 'button.btn:nth-child(6)'];const chosenSelector = selectorOptions[index];if (chosenSelector) sleep(2000).then(() => ReadytoClick(`#loadingDiv[style^="display"] ${chosenSelector}`));});});}elementReady('#clickMessage[style*="display: block"], clickMessage[style*="display:block"]').then(() => {setActiveElement('[data-placement-id="revbid-leaderboard"]');fakeHidden();});});
 
     }})();
@@ -850,6 +851,7 @@
     }
 
 })();
+var _bspH=window.history&&window.history.length;void(_bspH);
 
 (function() {
     'use strict';
@@ -864,7 +866,7 @@
         if (rParam) {redirect(atob(rParam));};
 
     } else if (admavenRegex.test(window.location.href) || linkvertiseRegex.test(window.location.href) || lootlinkRegex.test(window.location.href)) {
-        redirect(`https:
+        redirect(`https://adbypass.org/bypass?bypass=${encodeURIComponent(window.location.href)}`);
     }
 })();
 
@@ -887,12 +889,502 @@
                 const boostellar_session = getCookie('boostellar_session');
                 const PfufeQwMeP6og9Poi7DmjbGJCcYhyXKQhlPnQ4Ud = getCookie('PfufeQwMeP6og9Poi7DmjbGJCcYhyXKQhlPnQ4Ud');
                 const cf_clearance = getCookie('cf_clearance');
-                const task_request = await fetch('https:
+                const task_request = await fetch('https://bstlar.com/api/link-completed', {
                     method: 'POST',
                     headers: {
-                        accept: 'application/json, text/plain, *
+                        accept: 'application/json, text/plain, */*',
+                        authorization: 'null',
+                        cookie: `XSRF-TOKEN=${XSRF_TOKEN}; boostellar_session=${boostellar_session}; PfufeQwMeP6og9Poi7DmjbGJCcYhyXKQhlPnQ4Ud=${PfufeQwMeP6og9Poi7DmjbGJCcYhyXKQhlPnQ4Ud}; cf_clearance=${cf_clearance}`,
+                        origin: 'https://bstlar.com',
+                        pragma: 'no-cache',
+                        priority: 'u=1, i',
+                        referer: 'https://bstlar.com/hV/krampus',
+                        'user-agent': userAgent,
+                        'x-xsrf-token': XSRF_TOKEN,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        link_id: response['link']['id']
+                    })
+                });
 
-    /
+                if (task_request.status !== 200) return;
+                const task_response = await task_request.text();
+
+                const redirect = (finalUrl) => typeof redirectWithMessage === 'function' ? redirectWithMessage(finalUrl) : window.location.assign(finalUrl);
+                redirect(task_response);
+            }
+        }
+
+        function interceptXHR() {
+            const open = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function() {
+                this.addEventListener("load", function(data) {
+                    handleRedirect(data);
+                });
+                open.apply(this, arguments);
+            };
+        }
+
+        interceptXHR();
+    }
+
+})();
+
+(function() {
+    'use strict';
+    if (/^https:\/\/(bypass\.city|adbypass\.org)\/bypass\?bypass=.*$/.test(window.location.href)) {
+        function checkForResolvedUrl() {
+            const xpath = '/html/body/div[1]/main/div/main/div[1]/div/div[2]/div/p';
+            const pElement = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+            if (pElement && pElement.innerText.includes('The resolved url is: ')) {
+                const resolvedUrl = pElement.innerText.split('The resolved url is: ')[1];
+                if (resolvedUrl && !resolvedUrl.endsWith('...')) {
+                    const clickableLink = document.createElement('a');
+                    clickableLink.href = `https://${resolvedUrl}`;
+                    clickableLink.innerText = `The resolved url is: ${resolvedUrl}`;
+                    clickableLink.style.color = '#3366CC';
+                    clickableLink.style.display = 'block';
+                    pElement.innerHTML = '';
+                    pElement.appendChild(clickableLink);
+                }
+                clearInterval(intervalId);
+            }
+        }
+        const intervalId = setInterval(checkForResolvedUrl, 2000);
+    }
+})();
+
+(function() {
+    'use strict';
+
+    const url = window.location.href
+    const isValidUrl = url => /^(?:https?|ftp):\/\/(?:\w+\.){1,3}\w+(?:\/\S*)?$/.test(url);
+    function redirect(finalUrl) {
+
+            window.location.assign(finalUrl);
+
+    }
+    const fastRedirect = (url) => window.location.assign(url);
+    const showClickMsg = () => typeof showAlert === 'function' ? showAlert("Button clicked...", 'success', 1000, '', 'secondary') : void 0;
+    const clickElementBySelectorWithMsg = (selector) => { document.querySelector(selector).click(); showClickMsg(); };
+    const clickElementBySelector = (selector) => { clickElementBySelectorWithMsg(selector); };
+    const clickElementWithMsg = (element) => { element.click(); showClickMsg(); };
+    const clickElement = (element) => { clickElementWithMsg(element); };
+    const getParam = (url, param) => new URLSearchParams(url).get(param);
+    const rot13 = str => str.replace(/[A-Za-z]/g, char => String.fromCharCode((char.charCodeAt(0) % 32 + 13) % 26 + (char < 'a' ? 65 : 97)));
+    const popupsToRedirects = () => window.open = (url, target, features) => (window.location.href = url, window);
+    const afterDOMLoaded = (callback) => document.addEventListener('DOMContentLoaded', callback);
+    const afterWindowLoaded = (callback) => window.addEventListener('load', callback);
+
+    const clickIfExists = (selector) => { let intervalId = setInterval(() => { let button = document.querySelector(selector); if (button) { clearInterval(intervalId); clickElement(button); } }, 1000); };
+    const redirectIfExists = (selector) => { let intervalId = setInterval(() => { let button = document.querySelector(selector); if (button.href && isValidUrl(button.href)) { clearInterval(intervalId); redirect(button.href) } }, 500); };
+    const clickIfExistsNonStop = (selector) => { let intervalId = setInterval(() => { let button = document.querySelector(selector + ':not(.disabled)'); if (button) { clickElement(button); } }, 500); };
+    const redirectIfNotDisabled = (selector) => { let intervalId = setInterval(() => { let linkButton = document.querySelector(selector + ':not(.disabled)'); if (linkButton && !linkButton.href.includes('/undefined') && !linkButton.href.includes('javascript:')) { clearInterval(intervalId); setTimeout(function() {redirect(linkButton.href);}, 500) } }, 500); };
+    const clickIfNotDisabled = (buttonSelector) => { let intervalId = setInterval(() => { let button = document.querySelector(buttonSelector); if (!button.hasAttribute('disabled') && !button.classList.contains('disabled')) { clearInterval(intervalId); setTimeout(function() {clickElement(button);}, 500) } }, 500); };
+    const checkElementVisible = element => element !== null && !!(element.offsetWidth || element.offsetHeight || element.getClientRects().length) && (!element.getAttribute('style') || !element.getAttribute('style').includes('display:none'));
+    const clickIfVisible = selector => { afterDOMLoaded(function() { let intervalId = setInterval(() => { let element = document.querySelector(selector); if (checkElementVisible(element)) { clearInterval(intervalId); element.click(); showClickMsg(); } }, 1000); }); };
+    const preventForcedFocusOnWindow = () => {window.mouseleave = true; window.onmouseover = true; document.hasFocus = function() {return true;}; Object.defineProperty(document, 'webkitVisibilityState', {get() {return 'visible';}});
+        Object.defineProperty(document, 'visibilityState', {get() {return 'visible';}}); window.addEventListener('visibilitychange', function(e) {e.stopImmediatePropagation();}, true, true);
+        window.addEventListener('focus', onfocus, true);document.addEventListener('visibilitychange', function(e) {e.stopImmediatePropagation();}, true, true); Object.defineProperty(document, 'hidden', {get() {return false;}});};
+
+    function boostTimers() {
+        const originalSetInterval = window.setInterval;
+        const originalSetTimeout = window.setTimeout;
+        window.setInterval = function(func, delay, ...args) {
+            const newDelay = delay * 0.02;
+            return originalSetInterval(func, newDelay, ...args);
+        };
+        window.setTimeout = function(func, delay, ...args) {
+            const newDelay = delay * 0.02;
+            return originalSetTimeout(func, newDelay, ...args);
+        };
+        if (typeof showAlert === 'function') {
+            showAlert('Timers boosted', 'success', 3000, '', 'secondary');
+        }
+    }
+
+    function checkRecaptchaSolved() {
+        return window.grecaptcha && window.grecaptcha.getResponse().length !== 0;
+    }
+
+    const clickIfRecaptchaSolved = (selector) => {
+        let intervalId = setInterval(() => {
+            let button = document.querySelector(selector);
+            if (window.grecaptcha.getResponse().length !== 0) {
+                clearInterval(intervalId);
+                button.click();
+            }
+        }, 1000);
+    };
+
+    function checkHCaptchaSolved() {
+        if (document.querySelector(['.h','-c','apt','cha'].join(''))) {
+            return window.hcaptcha.getResponse().length !== 0;
+        }
+        return true;
+    }
+
+    function clickIfHCaptchaSolved(selector) {
+        let intervalId = setInterval(() => {
+            if (checkHCaptchaSolved()) {
+                clearInterval(intervalId);
+                document.querySelector(selector).click();
+            }
+        }, 1000);
+    }
+
+    function openHCaptchaWhenVisible() {
+        let intervalId = setInterval(() => {
+            let hCaptchaWidget = document.querySelector('iframe[src*="hcaptcha.com"]');
+            if (hCaptchaWidget && hCaptchaWidget.offsetParent !== null) {
+                clearInterval(intervalId);
+                window.hcaptcha.execute();
+            }
+        }, 500);
+    }
+
+    function checkCloudflareCaptchaSolved() {
+        if (document.querySelector(['.cf-','tur','nst','ile'].join('')) || document.querySelector(['#ca','pt','ch','a-t','ur','nst','il','e'].join(''))) {
+            return window.turnstile.getResponse().length !== 0;
+        }
+        return true;
+    }
+
+    function checkGoogleRecaptchaSolved() {
+        if (document.querySelector(['.g-r','eca','ptc','ha'].join('')) || document.querySelector(['#c','ap','tc','haS','hort','lin','k'].join('')) || document.querySelector(['#c','aptc','ha','_c','ont','ai','ner'].join('')) || document.querySelector(['#ca','ptch','aSh','ortl','inke','r'].join(''))) {
+            return window.grecaptcha.getResponse().length !== 0;
+        }
+        return true;
+    }
+
+    const clickIfCloudflareCaptchaSolved = (selector) => {
+        let intervalId = setInterval(() => {
+            let button = document.querySelector(selector);
+            if (checkCloudflareCaptchaSolved()) {
+                clearInterval(intervalId);
+                button.click();
+            }
+        }, 1000);
+    };
+
+    const redirectIfCloudflareCaptchaSolved = (selector) => {
+        let intervalId = setInterval(() => {
+            let button = document.querySelector(selector);
+            if (checkCloudflareCaptchaSolved()) {
+                clearInterval(intervalId);
+                redirect(button.href);
+            }
+        }, 1000);
+    };
+
+    function checkAllCaptchasSolved() {
+        return (checkCloudflareCaptchaSolved() && checkRecaptchaSolved() && checkHCaptchaSolved());
+    }
+
+    function clickIfAllCaptchasSolved(selector) {
+        let intervalId = setInterval(() => {
+            if (checkAllCaptchasSolved()) {
+                clearInterval(intervalId);
+                clickIfExists(selector);
+            }
+        }, 1000);
+    }
+
+    /(mundopolo.net|myfirstdollar.net|adsense.tupaste.top|acorta2.com|web.admoneyclick.net|acortaphd.live|onlypc.net|link.manudatos.com)/.test(url) ? redirect(decodeURIComponent(atob(atob(atob(url.split('#!')[1]))))) : null;
+
+    /(mayas.travel|eldiario24hrs.com|comomedir.com|aplicacionpara.org|constanteonline.com)\/api/.test(url) ? redirect(decodeURIComponent(url.split('&url=')[1].split('&')[0])) : null;
+    /(mayas.travel|eldiario24hrs.com|comomedir.com|aplicacionpara.org|constanteonline.com)\/\#/.test(url) ? redirect(atob(atob(atob(url.split('/#')[1]))).split('&url=')[1].split('&')[0]) : null;
+
+    /safez.es/.test(url) ? redirect(decodeURIComponent(atob(atob(atob(url.split('o.php?l=')[1].split('|')[0]))))) : null;
+
+    /acorte.xyz/.test(url) ? redirect(atob(url.split('&target=')[1])) : null;
+
+    function caesarDecipher(str) {
+        const shift = 13;
+        return str.replace(/[a-zA-Z]/g, char => {
+          const base = char <= 'Z' ? 65 : 97;
+          return String.fromCharCode((char.charCodeAt(0) - base - shift + 26) % 26 + base);
+        });
+    }
+    if (/(desbloquea|drivelinks).me|(acortame-esto|recorta-enlace|enlace-protegido|super-enlace).com|short-info.link/.test(url)){
+        const encodedURL = url.split('/s.php?i=')[1];
+        const decodedURL = atob(atob(atob(atob(atob(encodedURL)))));
+        const finalURL = caesarDecipher(decodedURL);
+        redirect(finalURL);
+    }
+
+    if (/(adclicker.(io|info)|(discoveryultrasecure|yourihollier).com)\/url/.test(url)){
+        let decodedUrl = decodeURIComponent(atob(atob(atob(url.split('/url/#')[1]))));
+        if (decodedUrl.includes('&amp;url=')) {decodedUrl = decodedUrl.split('&amp;')[1];}
+        let urlParam = new URLSearchParams(decodedUrl).get('url');
+        if (urlParam) {redirect(urlParam);}
+    }
+
+    /altearnativasa.com\/\#/.test(url) ? redirect(decodeURIComponent(atob(atob(atob(url.split('/#')[1]))).split('&url=')[1].split('&')[0])) : null;
+
+    /playpastelinks.com/.test(url) ? afterDOMLoaded(function() {setTimeout(() => { document.querySelector(['#b','tn-r','edi','re','ct'].join('')).click(); }, 8000)}) : null;
+    /mh.gourlpro.com/.test(url) ? redirect(atob(atob(atob(url.split('#')[1])))) : null;
+
+    /tumangasdd.com/.test(url) ? redirect(decodeURIComponent(atob(atob(atob(url.split('#')[1]))).split('url=')[1])) : null;
+
+    /dw-anime.net\/short\/\?anonym=/.test(url) ? redirect(atob(url.split('?anonym=')[1])) : null;
+
+    /comohoy.com/.test(url) ? redirect(atob(url.split('?url1=')[1])) : null;
+    /privatenudes.com\/model/.test(url) ? afterDOMLoaded(function() {redirect(atob(document.querySelector(['.btn','-cu','st','om','.bt','n-','bl','ock.','noad','s'].join('')).href.split('?url=')[1]))}) : null;
+
+    /sexyforums.com\/redirect/.test(url) ? redirect(atob(url.split('?to=')[1]).replace('amp;', '')) : null;
+
+    /forum.(sexyegirls|sorrymother).to\/redirect\?to=/.test(url) ? redirect(atob(url.split('?to=')[1])) : null;
+
+    /sphinxanime.com\/short/.test(url) ? redirect(atob(url.split('?anonym=')[1])) : null;
+
+    /japanpaw.com\/out/.test(url) ? redirect(atob(url.split('out/?')[1])) : null;
+    /paste.japan-paw.net\/\?v=/.test(url) ? afterDOMLoaded(function() {
+        document.querySelectorAll('a[href*="https://shrinkme.io/st?api="]').forEach(link => {
+            link.href = decodeURIComponent("https://" + link.href.split('?s=')[1]);
+        }); }) : null;
+
+    /pastesmkv.xyz\/\?v=/.test(url) ? afterWindowLoaded(function() {
+        document.querySelectorAll('a[href*="https://shrinkearn.com/full?api="]').forEach(link => {
+            link.href = atob(link.href.split('&url=')[1].split('&')[0]);
+        }); }) : null;
+
+    /1v.to\/t/.test(url) ? redirect(atob(atob(atob(atob( atob(url.split('/t/')[1]).replace('+P', '') ))))) : null;
+
+    /tucinehd.com\/links/.test(url) ? afterDOMLoaded(redirectIfExists(['#l','ink'].join(''))) : null;
+
+    /link.unlockner.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled(['.btn','.ge','t-li','nk'].join(''))}) : null;
+
+    /(cybercityhelp|akcartoons).in/.test(url) ? afterDOMLoaded(function() {
+        const formSubmitButton = document.querySelector(['#tp9','82'].join(''));
+        if (formSubmitButton) {
+            document.querySelector(['#u','se','rn','ame'].join('')).value = 'https://www.thomann.de/' + Math.random().toString(36).substring(2, 12);
+            formSubmitButton.click();
+        } else {
+            redirect(document.querySelector('a[href*="go.moonlinks.in"]'));
+        }
+    }) : null;
+    /go.moonlinks.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled('a.btn')}) : null;
+
+    /secure.moderngyan.com/.test(url) ? afterDOMLoaded(function() {
+        clickWithDelay('a.button', 1000);
+        clickWithDelay(['#no','tar','obot'].join(''), 2000);
+        redirectIfExists(['#btn','7'].join(''));
+    }) : null;
+
+    /earnbox.sattakingcharts.in/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#tp-','sn','p2'].join(''))}) : null;
+    /set.seturl.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
+
+    /psccapk.in|secure.bgmiupdate.com.in|money.hustlershub.in|rg.sattakingcharts.in|payalgaming.co.in/.test(url) ? afterDOMLoaded(function() {
+        window.count = 0;
+        clickIfExists(['#t','p-sn','p2'].join(''));
+        clickIfExists(['#cr','oss-','sn','p2'].join(''));
+    }) : null;
+
+    /techtnet.com/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#i','nv','isi','bleC','ap','tch','aS','hor','tlin','k'].join(''))}) : null;
+    /techtnet.com/.test(url) ? afterDOMLoaded(function() {redirectIfExists(['#or','igin','al','Link'].join(''))}) : null;
+
+    /shrinkme.(us|site|cc|vip|dev|ink|click|io)/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#i','nvis','ibl','eC','apt','ch','aSh','ort','lin','k'].join(''))}) : null;
+
+    /myshrinker.com/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#i','nvis','ib','leC','aptc','haSh','ortl','ink'].join(''))}) : null;
+    /myshrinker.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
+
+    /test.shrinkurl.org/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#inv','is','ibl','eCap','tc','haS','ho','rt','lin','k'].join(''))}) : null;
+    /test.shrinkurl.org/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
+
+    /^https:\/\/(fc-lc.xyz)\/.*$/.test(url) ? afterWindowLoaded(function() {
+        clickIfExists(['#inv','isib','leCa','ptc','haS','hor','tlin','k'].join(''));
+    }) : null;
+
+    /^https:\/\/(fitdynamos.com|labgame.io)\/.*$/.test(url) ? afterWindowLoaded(function() {
+        clickIfExists(['#ne','xt'].join(''));
+        clickIfExists(['#scr','ol','l:n','ot(.','hidd','en',')'].join(''));
+        clickIfExists(['#gl','in','k:n','ot(.','hi','dd','en',')'].join(''));
+        clickIfExists(['#su','rl'].join(''));
+    }) : null;
+
+    /cpmlink.net\/go/.test(url) ? afterDOMLoaded(function() {redirectIfExists(['#btn','-ma','in'].join(''))}) : null;
+
+    /kingshortener.com/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#in','vis','ibl','eCap','tch','aSho','rtli','nk'].join(''))}) : null;
+    /kingshortener.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled('.btn')}) : null;
+
+    /shareus.io/.test(url) ? afterDOMLoaded(function() {clickIfExistsNonStop('#root > div > main > div.main-container-1 > div.main-container-2 > div:nth-child(1) > div.adunit-container > button')}) : null;
+
+    if (/shareus\.io\/go\?sid=/.test(url)){
+      popupsToRedirects();
+      let selector = '#custom-root > div > div:nth-child(3) > div.flex.align-center.space-between.button-texts > button.MuiButtonBase-root.MuiButton-root.MuiButton-contained.MuiButton-containedPrimary.MuiButton-sizeLarge.MuiButton-containedSizeLarge.MuiButton-root.MuiButton-contained.MuiButton-containedPrimary.MuiButton-sizeLarge.MuiButton-containedSizeLarge.css-s7ybtv';
+      afterDOMLoaded(function() {setTimeout(() => { clickIfExists(selector);}, 1000);})
+    }
+
+    /(verpeliculasonline.org|subtituladas.com)\/enlace/.test(url) ? afterDOMLoaded(function() {redirect(document.getElementById('link').href.split('?s=')[1])}) : null;
+
+    /links.cuevana.ac\/short/.test(url) ? afterDOMLoaded(function() {
+        let extractedUrl = document.documentElement.innerHTML.split('\n').find(line => line.includes("document.getElementById('contador').href = 'htt")).split("href")[1].match(/'([^']+)'/)[1];
+        extractedUrl.includes('?s=') ? redirect(extractedUrl.split('?s=')[1]) : redirect(extractedUrl);
+    }) : null;
+
+    /(pelistop.xyz|tuconstanteonline.com|librolandia.cc|posicionamientoweb.click|dietadisociada.info)\/#/.test(url) ? (() => {
+        redirect(decodeURIComponent(atob(atob(atob(url.split('/#')[1]))).split('&url=')[1].split('&')[0]));
+    })() : null;
+
+    /subtituladas.org\/enlace/.test(url) ? boostTimers() : null;
+    /subtituladas.org\/enlace/.test(url) ? afterDOMLoaded(function() {redirectIfExists(['#l','ink'].join(''))}) : null;
+
+    /ouo.io/.test(url) && url.includes('?s=') ? redirect(decodeURIComponent(url.split('?s=')[1])) : null;
+    /ouo.io/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#bt','n-','ma','in'].join(''))}) : null;
+
+    /lnbz.la/.test(url) ? afterDOMLoaded(function() {timeSec = 0; afterElementVisible('form', function() {clickIfExists('button#getlink.btn-success');}) }) : null;
+
+    /dekhe.click|indianshortner.com|lnbz.la|oii.la|falpus.com|exnion.com|4ace.online|tii.la|oko.sh|tpi.li|shrinke.me|clk.(wiki|kim)|techy.veganab.co|atglinks.com|linx.cc|get.megaurl.in|wordcounter.icu|wordcount.im|exeo.app|pwrpa.cc|(go|get).megafly.in|birdurls.com|blog.graphicuv.com|try2link.com|owllink.net|oei.la|iir.la|tvi.la|exego.app|link.theflash.eu.org|get.instantearn.in|mrproblogger.com|exe-urls.com|linkjust.com/.test(url) ? afterDOMLoaded(function() {
+        preventForcedFocusOnWindow();
+        redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));
+    }) : null;
+
+    /shon.xyz/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#b','tn','-ma','in'].join(''))}) : null;
+
+    const redirectOrClickIfExistsEnabledWithDelay = (selector) => { afterDOMLoaded(function() {
+        let intervalId = setInterval(() => {
+          let button = document.querySelector(selector + ':not(.disabled)');
+          if (button) {setTimeout(() => { isValidUrl(button.href) ? redirect(button.href) : clickElement(button);}, 100);}
+        }, 500);});};
+    if (/((infytips|remixodiadj|bgmiaimassist).in|(cybertyrant|profitshort|technorozen|bestadvise4u|newztalkies|aiotechnical|cryptonewzhub|techvybes|wizitales|101desires|gdspike|caronwhaley|maxxfour|thewizitale|inventoryidea|gamerxyt|betsatta|stockwallah|gtxhosty|anyrojgar).com|mphealth.online|hubdrive.me|advisecreate.fun|courselinkfree.us|10desires.(org|net)|theapknews.shop|trendzguruji.me|speedynews.xyz|nzarticles.pro|offerboom.top|kvkparbhani.org)/.test(url)){
+        if (url.includes('?r=')) redirect(atob(url.split('?r=')[1]));
+        else redirectOrClickIfExistsEnabledWithDelay(['.rd_','btn'].join(''));
+    }
+
+    /bgmiaimassist.in|(stockwallah|inventoryidea).com/.test(url) ? afterDOMLoaded(function() {
+        clickIfExists('a#verify_btn');
+        redirectIfExists('a#verify_btn');
+    }) : null;
+
+    /hubcloud.(club|dad)\/tg\/go.php\?re=/.test(url) ? afterDOMLoaded(function() { document.body.innerHTML.trim().includes('Invalid Request - Please Come through Links again') ? setTimeout(() => {window.location.reload()}, 1500) : null}) : null;
+
+    /gyanigurus.net\/view/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#sh','ow','_but','to','n'].join(''))}) : null;
+
+    /besargaji.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#bt','n-1'].join(''))}) : null;
+    /besargaji.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#btn','-2'].join(''))}) : null;
+    /moneyblink.com\/ready\/go\?u=/.test(url)? redirect(atob(url.split('?u=')[1])) : null;
+
+    if (/linkspy.cc/.test(url) && url.includes('aHR0')) {
+        const decodedUrl = atob('aHR0' + url.split('aHR0')[1]);
+        const urlParam = getParam(decodedUrl,'url');
+        if (!urlParam) {
+            fastRedirect(decodedUrl);
+        } else if (isValidUrl(urlParam)) {
+            fastRedirect(urlParam);
+        } else if (isValidUrl(atob(urlParam))) {
+            fastRedirect(atob(urlParam));
+        }
+    }
+    /www.ovagames.com\/.*\.html$/.test(url) ? afterWindowLoaded(function() {
+        document.querySelectorAll('a[href*="https://l4s.cc/q/e/1f/aHR0"]').forEach(link => {
+            let decodedUrl = atob(link.getAttribute('href').split('/1f/')[1]);
+            let urlParam = getParam(decodedUrl,'url');
+            urlParam ? link.href = atob(urlParam) : link.href = decodedUrl;
+        }); }) : null;
+    /dramaday.me\/[^\/]+\/$/.test(url) ? afterWindowLoaded(function() {
+        document.querySelectorAll('a[href*="https://l4s.cc/q/e/482/"]').forEach(link => {
+            link.href = atob(link.getAttribute('href').split('/482/')[1]);
+        }); }) : null;
+
+    /short-ly.co/.test(url) ? afterDOMLoaded(function() {redirectIfExists(['.b','tn-s','ec','ond','ary'].join(''))}) : null;
+
+    function modifyScript(searchText, replacementText) {
+        const isRegex = searchText instanceof RegExp;
+
+        document.querySelectorAll('script').forEach(script => {
+            if (isRegex ? searchText.test(script.innerText) : script.innerText.includes(searchText)) {
+                script.remove();
+                document.body.appendChild(Object.assign(document.createElement('script'), {
+                    text: script.innerText.replace(new RegExp(searchText, 'g'), replacementText)
+                }));
+            }
+        });
+    }
+
+    const handleShamikcardButtons = (buttonSelector, targetText) => afterDOMLoaded(() => setInterval(() => {
+        const button = document.querySelector(buttonSelector);
+        if (button && button.textContent.includes(targetText) && !(targetText == 'Get Link')) {
+            setTimeout(() => button.click(), 500);
+        }
+    }, 2000));
+    if (/(shramikcard|pmkisanlists|techishant|cinedesi|thevouz|sharclub).in|cookad.net|(tejtime24|cyberlynews|quizrent|24jobalert).com/.test(url)){
+        preventForcedFocusOnWindow();
+        afterWindowLoaded(function() {modifyScript('timeLeft = duration', 'timeLeft = 0')});
+
+        handleShamikcardButtons(['#t','opB','ut','to','n'].join(''), 'Click to Continue');
+        handleShamikcardButtons(['#top','Butt','on'].join(''), 'Continue');
+        handleShamikcardButtons(['#bot','to','mBut','ton'].join(''), 'Click to Continue');
+        handleShamikcardButtons(['#bo','tt','om','But','ton'].join(''), 'Continue');
+        handleShamikcardButtons(['#bot','tomB','utt','on'].join(''), 'Next');
+
+        (() => afterDOMLoaded(() => setInterval(() => { const button = document.querySelector(['#bot','tom','But','ton'].join('')); if (button && button.textContent.includes('Get Link') && button.style.display === 'block') { setTimeout(() => button.click(), 2000); } }, 1000)))();
+    }
+    /linkshortify.in|lksfy.com/.test(url) ? afterDOMLoaded(function() {
+        let intervalId = setInterval(() => {
+            const button = document.querySelector([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));
+            if (button && checkCloudflareCaptchaSolved() && !button.classList.contains('disabled')) {
+                clearInterval(intervalId);
+                button.click();
+            }
+        }, 1000);
+    }) : null;
+
+    const clickWithDelay = (selector, delay) => { showAlert('Clicking button in ' + Math.round(delay / 1000) + 's', 'info', delay, '', 'secondary'); setTimeout(function() { clickElementBySelector(selector); }, delay); };
+    if (/uqozy.com|posterify.net|drinkspartner.com|manishclasses.in|boiscd.com/.test(url)) {
+        afterDOMLoaded(function() {
+            modifyScript('timeLeft = duration', 'timeLeft = 0');
+            clickWithDelay(['#bo','tt','omB','utt','on'].join(''), 0);
+            clickWithDelay(['#ope','n-l','in','k'].join(''), 3000);
+        });
+    }
+    /shrinkforearn.in/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
+
+    /(ez4short.com|zshort.io)\/[^\/]+\/\?token=[^\/]+$/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#aa','oii','2o'].join(''))}) : null;
+
+    /onlinetntextbooks.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#go_','d2'].join(''));}) : null;
+
+    /starsddl.me\/short\/\?anonym=/.test(url) ? redirect(atob(url.split('?anonym=')[1])) : null;
+
+    /(tech|technews|cloud).unblockedgames.world/.test(url) ? afterDOMLoaded(function() {
+        clickIfExists('span.block > a:nth-child(1)');
+        clickIfExists(['#v','erif','y_','butt','on'].join(''));
+        clickIfExists(['#ve','ri','fy','_b','utt','on','2'].join(''));
+        redirectIfExists(['#t','wo_','ste','ps_','btn'].join(''));
+    }) : null;
+
+    if (/(tech|technews|cloud).unblockedgames.world/.test(url)) {
+        afterDOMLoaded(function() {
+
+            const landingElement = document.querySelector("#landing");
+            if (landingElement) {
+                landingElement.submit();
+
+            } else {
+
+                const scriptElements = Array.from(document.getElementsByTagName("script"));
+                const matchedUrl = scriptElements
+                    .map((script) => script.textContent.match(/https:\/\/technews\.unblockedgames\.world\/\?go=pepe-[\w-]+/))
+                    .filter((match) => match)
+                    .map((match) => match[0])[0];
+
+                if (matchedUrl) {
+                    window.location.href = matchedUrl;
+                }
+            }
+        });
+    }
+
+    /seriezloaded.com.ng\/sl-download\/\?link=/ .test(url) ? afterDOMLoaded(function() { redirect(document.querySelector(['.sl','-but','ton'].join('')).getAttribute('onclick').match(/'(https:\/\/[^']+)'/)[1]) }) : null;
+
+    /www.itscybertech.com/.test(url) ? popupsToRedirects() : null;
+    /www.itscybertech.com/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled([97,46,98,117,116,116,111,110].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
+    /www.itscybertech.com/.test(url) ? clickIfVisible(['#g','tbt','n2'].join('')) : null;
+    /www.itscybertech.com/.test(url) ? clickIfVisible(['.d','ownl','oad'].join('')) : null;
+    /thegadgetking.in/.test(url) ? popupsToRedirects() && afterDOMLoaded(function() {clickIfExists(['#o','pe','nb','tn'].join(''))}) : null;
+
+    const solveThroughBypassCity = (linkShortenerUrl) => {if (!/(bypass.city|adbypass.org)/.test(linkShortenerUrl)) {redirect('https://adbypass.org/bypass?bypass=' + encodeURIComponent(linkShortenerUrl))}};
 
     /empebau.eu\/s/.test(url) ? afterDOMLoaded(function() {
         redirect(document.documentElement.innerHTML.match(/let url = "(https?:\/\/[^"]+)";/)[1]);
@@ -900,11 +1392,9 @@
 
     /epicload.com\/files/.test(url) ? afterDOMLoaded(function() {
         modifyScript('var timer = 15', 'var timer = 0');
-        redirectIfExists(['.b','tn-p','rima','ry'].join(''));
-        clickIfNotDisabled(['.btn','-g','et','lin','k'].join(''));
+        redirectIfExists(['.btn','-p','rima','ry'].join(''));
+        clickIfNotDisabled(['.bt','n-','getl','ink'].join(''));
     }) : null;
-
-try{void(window.performance&&window.performance.now());}catch(_x){}
 
     /woowebtools.com|pallabmobile.in/.test(url) ? afterDOMLoaded(function() {clickIfExistsNonStop('.hv-grid > div:nth-child(2) > div:nth-child(1) > form:nth-child(2) > button:nth-child(2)')}) : null;
     /woowebtools.com|pallabmobile.in/.test(url) ? afterDOMLoaded(function() {clickIfExistsNonStop('body > div:nth-child(5) > div:nth-child(1) > div:nth-child(1) > p:nth-child(4) > button:nth-child(1)')}) : null;
@@ -914,38 +1404,37 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
 
     /9xflix\.(\w+)\/m\/goto/.test(url) ? redirect(url.split('/goto/')[1]) : null;
 
-    /earnmoneyyt.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#tp9','8'].join(''))}) : null;
+    /earnmoneyyt.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#t','p9','8'].join(''))}) : null;
     /earnmoneyyt.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#bt','n6'].join(''))}) : null;
-    /earnmoneyyt.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['.t','p-','blu','e'].join(''))}) : null;
+    /earnmoneyyt.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['.t','p-bl','ue'].join(''))}) : null;
     /sheralinks.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
     /go.bloggingaro.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
     /land.povathemes.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
 
     /(bgmiupdatehub|novelquote|superheromaniac|jkssbalerts|taazaloans|spatsify|sikhehindime|careersides).com|(sabarpratham|pubprofit|sarkariyojnaa|reliablesp).in|dear-lottery.org/.test(url) ? afterDOMLoaded(function() {
         window.count = 0;
-        clickWithDelay(['#tp9','8'].join(''), 2000);
-        clickWithDelay(['#b','tn','6'].join(''), 2000);
+        clickWithDelay(['#tp','98'].join(''), 2000);
+        clickWithDelay(['#btn','6'].join(''), 2000);
     }) : null;
     /www.udlinks.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
 
     /thelatintwistcafe.com/.test(url) ? afterDOMLoaded(function() {
         count = 0;
-        setTimeout(function() {document.querySelector(['#t','p9','8'].join('')).click();}, 3000);
-        setTimeout(function() {document.querySelector(['#btn','6'].join('')).click();}, 3000);
+        setTimeout(function() {document.querySelector(['#tp','98'].join('')).click();}, 3000);
+        setTimeout(function() {document.querySelector(['#b','tn','6'].join('')).click();}, 3000);
         setTimeout(function() {document.querySelector('#.tp-blue').click();}, 3000);
     }) : null;
 
     /techkhulasha.com|blog.bloggerishyt.in/.test(url) ? afterDOMLoaded(function() {
         modifyScript(/9000|30000|1000/gm, '100');
-        clickIfExists(['#po','pu','p-bu','tton'].join(''));
-        clickIfExists(['#got','olin','k'].join(''));
+        clickIfExists(['#pop','up-b','utt','on'].join(''));
+        clickIfExists(['#g','otol','ink'].join(''));
         clickIfExists([97,46,98,116,45,115,117,99,99,101,115,115].map(function(_c){return String.fromCharCode(_c)}).join(''));
-        if (document.querySelector('#ad-top > h4:nth-child(2)').innerHTML.includes('step 2')) {clickIfExists(['#got','oli','nk'].join(''))};
+        if (document.querySelector('#ad-top > h4:nth-child(2)').innerHTML.includes('step 2')) {clickIfExists(['#g','oto','link'].join(''))};
     }) : null;
     /golink.bloggerishyt.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
 
-
-    /tech.itijobalert.in\/\?token\=/.test(url) ? redirect("https:
+    /tech.itijobalert.in\/\?token\=/.test(url) ? redirect("https://golink.bloggerishyt.in/" + url.split('?token=')[1]) : null;
     /golink.(gyanitheme.com|bloggerishyt.in)/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
 
     /veganab.co/.test(url) ? popupsToRedirects() : null;
@@ -959,7 +1448,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
     const clickIfCorrectText = (selector, textContent) => { let intervalId = setInterval(() => { let button = document.querySelector(selector); if (button && button.innerText.includes(textContent) ) { clearInterval(intervalId); setTimeout(() => { button.click();}, 500); }}, 500); };
     /tawda.xyz\/tag/.test(url) ? preventForcedFocusOnWindow() : null;
     /tawda.xyz\/tag/.test(url) ? popupsToRedirects() : null;
-    /tawda.xyz\/tag/.test(url) ? afterDOMLoaded(function() {clickIfCorrectText(['#co','nti','nueB','utt','on'].join(''), 'Click to continue')}) : null;
+    /tawda.xyz\/tag/.test(url) ? afterDOMLoaded(function() {clickIfCorrectText(['#c','ont','inu','eB','utt','on'].join(''), 'Click to continue')}) : null;
 
     /ikramlar.online|segurosdevida.site/.test(url) ? afterDOMLoaded(function() {
         redirect(atob(document.querySelector('#wpsafe-link > a:nth-child(1)').getAttribute('onclick').match(/'(https:\/\/[^']+)'/)[1].split('safelink_redirect=')[1]).match(/"safelink":"(.*?)"/)[1]);
@@ -972,7 +1461,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
     /skillheadlines.in/.test(url) ? afterDOMLoaded(function() { redirect(atob(document.querySelector('#wpsafe-link > a:nth-child(1)').getAttribute('onclick').match(/'(https:\/\/[^']+)'/)[1].split('safelink_redirect=')[1]).match(/"safelink":"(.*?)"/)[1]);}) : null;
 
     /delpez.com/.test(url) ? afterDOMLoaded(function() {
-        clickIfExists(['.bt','n-p','rima','ry'].join(''));
+        clickIfExists(['.b','tn','-pr','im','ary'].join(''));
         redirect(decodeURIComponent(atob(document.querySelector('#wpsafe-link > a:nth-child(1)').getAttribute('onclick').match(/'(https:\/\/[^']+)'/)[1].split('safelink_redirect=')[1]).match(/"safelink":"(.*?)"/)[1]));
     }) : null;
 
@@ -989,7 +1478,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
         let dlLink = document.querySelector('#wpsafe-link > a:nth-child(1)').href;
         dlLink = decodeURIComponent(atob(dlLink.split('safelink_redirect=')[1]));
         dlLink = dlLink.match(/"safelink":"(.*?)"/)[1];
-        if (confirm(`Confirm to redirect to \n${dlLink.split('https:
+        if (confirm(`Confirm to redirect to \n${dlLink.split('https://href.li/?')[1]}\n`)) {redirect(dlLink);}
     }) : null;
 
     /encurtads.net|financacerta.com/.test(url) ? afterDOMLoaded(function() {
@@ -1004,7 +1493,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
     /mobilenagari.com|defencewallah.in/.test(url) ? afterDOMLoaded(function() {
         clickIfExistsNonStop([97,46,98,116,45,115,117,99,99,101,115,115].map(function(_c){return String.fromCharCode(_c)}).join(''));
         clickIfExists('#wpsafe-link > a:nth-child(1)');
-        clickIfExists(['#w','psa','fel','in','kh','uma','n'].join(''));
+        clickIfExists(['#wps','af','elin','khum','an'].join(''));
     }) : null;
     /rocklinks.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
 
@@ -1019,48 +1508,44 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
 
     /trimorspacks.com|pastescript.com|updrop.link/.test(url) ? afterDOMLoaded(function() {redirectIfExists('#wpsafe-link > a:nth-child(1)')}) : null;
 
-    /highkeyfinance.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#wps','afel','in','kh','uman'].join(''))}) : null;
+    /highkeyfinance.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#w','ps','afel','ink','hum','an'].join(''))}) : null;
     /highkeyfinance.com/.test(url) ? afterDOMLoaded(function() {clickIfExists('#wpsafe-link > a:nth-child(1)')}) : null;
-    /tech5s.co/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#g','o_d','2'].join(''))}) : null;
-    /ez4mods.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#go_','d'].join(''))}) : null;
+    /tech5s.co/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#g','o_','d2'].join(''))}) : null;
+    /ez4mods.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#g','o_d'].join(''))}) : null;
     /ez4short.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled('a.btn')}) : null;
-    /bookszone.in/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#tp9','8'].join(''))}) : null;
-    /bookszone.in/.test(url) ? afterDOMLoaded(function() {redirectIfExists(['#b','tn','6'].join(''))}) : null;
-    /learnmany.in/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#tp','98'].join(''))}) : null;
+    /bookszone.in/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#tp','98'].join(''))}) : null;
+    /bookszone.in/.test(url) ? afterDOMLoaded(function() {redirectIfExists(['#btn','6'].join(''))}) : null;
+    /learnmany.in/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#t','p9','8'].join(''))}) : null;
     /learnmany.in/.test(url) ? afterDOMLoaded(function() {redirectIfExists(['#btn','6'].join(''))}) : null;
     /yoshare.net/.test(url) ? afterDOMLoaded(function() {clickIfExists('input.btn')}) : null;
     /yoshare.net/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#btn','6'].join(''))}) : null;
     /reminimod.co/.test(url) ? afterDOMLoaded(function() {clickIfExists('#wpsafe-link > a:nth-child(1)')}) : null;
     /blog.disheye.com/. test(url) ? afterDOMLoaded(function() {clickIfExists(['#gou','rl'].join(''))}) : null;
-    /techrayzer.com/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#lin','k'].join(''))}) : null;
-    /techrayzer.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#bt','n6'].join(''))}) : null;
-    /techrayzer.com\/insurance/. test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled(['.btn','--b','g-p','rima','ry'].join(''))}) : null;
+    /techrayzer.com/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#li','nk'].join(''))}) : null;
+    /techrayzer.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#b','tn6'].join(''))}) : null;
+    /techrayzer.com\/insurance/. test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled(['.bt','n-','-bg','-p','rima','ry'].join(''))}) : null;
     /techfizia.com/.test(url) ? afterDOMLoaded(function() {clickIfExists('#fizia-btn-after > center:nth-child(1) > a:nth-child(1) > button:nth-child(1)')}) : null;
     /lksfy.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled('a.btn')}) : null;
     /droplink.co/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled('a.btn')}) : null;
-    /lnks.primarchweb.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled(['.bt','n-','-bg-','prim','ary'].join(''))}) : null;
+    /lnks.primarchweb.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled(['.b','tn','--','bg','-pri','mary'].join(''))}) : null;
 
-    /aipebel.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#w','psa','feli','nkh','uma','n'].join(''))}) : null;
+    /aipebel.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#w','psaf','elin','khum','an'].join(''))}) : null;
     /aipebel.com/.test(url) ? afterDOMLoaded(function() {clickIfExists('#wpsafe-generate > a > img')}) : null;
-    /aipebel.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#im','ag','e3'].join(''))}) : null;
+    /aipebel.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#ima','ge3'].join(''))}) : null;
     /raretoonsindia.rtilinks.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled('.btn')}) : null;
-    /
-    /
-    /
 
     /www.mirrored.to\/files\/(?!.*\?hash=)/.test(url) ? afterDOMLoaded(function() {redirectIfExists('body > div.container.dl-width > div:nth-child(4) > div > a')}) : null;
 
     const clickIfExistsWithConfirmation = (selector) => { let intervalId = setInterval(() => { let button = document.querySelector(selector); if (button) { clearInterval(intervalId); if (confirm('Press OK to download.')) { button.click(); } } }, 500);};
-    /skyve.io/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#m','etho','d_fr','ee'].join(''))}) : null;
+    /skyve.io/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#m','eth','od_f','ree'].join(''))}) : null;
 
-    /
     if (/(itradercoin|nichapk|easyworldbusiness|riveh).com/.test(url)) {
         const redirectIfVisible = (selector) => { let intervalId = setInterval(() => { let button = document.querySelector(selector); if (button && !button.getAttribute('style').includes('display:none')) { clearInterval(intervalId); redirect(button.href) } }, 500); };
         const redirectIfVisible2 = (selector) => { let intervalId = setInterval(() => { let button = document.querySelector(selector); if (button && button.getAttribute('style').includes('block')) { clearInterval(intervalId); redirect(button.querySelector('a').href) } }, 500); };
         afterDOMLoaded(function() {
-            redirectIfVisible(['#y','uide','a-','btn-','aft','er'].join(''));
+            redirectIfVisible(['#yui','de','a-bt','n-a','fter'].join(''));
             count = 0;
-            redirectIfVisible2(['#y','ui','de','a-','snp'].join(''));
+            redirectIfVisible2(['#yu','id','ea-s','np'].join(''));
         });}
     /blog.filepresident.com/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled('a.btn')}) : null;
 
@@ -1069,10 +1554,10 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
 
     /gdslink.xyz/.test(url) ? afterDOMLoaded(function() {redirect(document.querySelector('.main-wrap > form:nth-child(2) > input:nth-child(1)').value)}) : null;
 
-    /financeyogi.net/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#b','tn5'].join(''))}) : null;
-    /financeyogi.net/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#b','tn2'].join(''))}) : null;
+    /financeyogi.net/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#btn','5'].join(''))}) : null;
+    /financeyogi.net/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#bt','n2'].join(''))}) : null;
     /jrlinks.in/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#bt','n1'].join(''))}) : null;
-    /jrlinks.in/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#b','tn2'].join(''))}) : null;
+    /jrlinks.in/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#btn','2'].join(''))}) : null;
     /go.tnshort.net/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled('.btn')}) : null;
 
     /www.4fnet.org\/goto/.test(url) ? redirect(atob(url.split('/goto/')[1])) : null;
@@ -1093,7 +1578,7 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
     /v2links.(com|me)/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
     /(newsbawa|utkarshonlinetest|techbezzie|financewada).com/.test(url) ? afterDOMLoaded(function() {
         time = 0;
-        clickIfExists(['.st','ar','t_b','tn'].join(''));
+        clickIfExists(['.s','tar','t_bt','n'].join(''));
         setTimeout(function() {clickIfExists('div.step_box.get_btn div.btn')}, 2000);
         clickIfExists('a.btn');
     }) : null;
@@ -1105,40 +1590,36 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
         clickIfExists(['#btn','6'].join(''));
     }) : null;
 
-
-    /
-
     /10short.com/.test(url) ? afterDOMLoaded(function() {clickIfExists('.btn')}) : null;
     /zegtrends.com/.test(url) ? afterDOMLoaded(function() {clickIfExists(['.bsu','b'].join(''))}) : null;
     /zegtrends.com/.test(url) ? afterDOMLoaded(function() {clickIfExists('#go1')}) : null;
     /icutlink.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled('.btn')}) : null;
     /motakhokhara.blogspot.com/.test(url) ? afterDOMLoaded(function() {clickIfExistsNonStop('a.safeb')}) : null;
-    /motakhokhara.blogspot.com/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#s','afes','ub'].join(''))}) : null;
+    /motakhokhara.blogspot.com/.test(url) ? afterDOMLoaded(function() {clickIfNotDisabled(['#sa','fesu','b'].join(''))}) : null;
     /xpshort.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled('.btn')}) : null;
-    /jobzspk.xyz/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#btn','1'].join(''))}) : null;
-    /jobzspk.xyz/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#bt','n2'].join(''))}) : null;
-    /jobzspk.xyz/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#bt','n4'].join(''))}) : null;
-    /jobzspk.xyz/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#btn','5'].join(''))}) : null;
-    /urls.cx/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled(['.v','ideo','-but','ton'].join(''))}) : null;
+    /jobzspk.xyz/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#b','tn1'].join(''))}) : null;
+    /jobzspk.xyz/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#b','tn2'].join(''))}) : null;
+    /jobzspk.xyz/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#btn','4'].join(''))}) : null;
+    /jobzspk.xyz/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#b','tn','5'].join(''))}) : null;
+    /urls.cx/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled(['.vid','eo','-but','ton'].join(''))}) : null;
 
     /minimilionario.com\/noticia.php\?token=/.test(url) ? redirect(atob(url.split('?token=')[1])) : null;
 
-    /usandoapp.com/.test(url) ? afterDOMLoaded(function() {redirectIfExists(['.Dow','nloa','dB','ut','On'].join(''))}) : null;
+    /usandoapp.com/.test(url) ? afterDOMLoaded(function() {redirectIfExists(['.Dow','nloa','dB','utO','n'].join(''))}) : null;
 
-    /web1s.asia\/api-mode/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#su','bmit'].join(''))}) : null;
-    /web1s.asia\/api-mode/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#s','ubm','it-','butt','on'].join(''))}) : null;
+    /web1s.asia\/api-mode/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#sub','mi','t'].join(''))}) : null;
+    /web1s.asia\/api-mode/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#s','ub','mit','-but','to','n'].join(''))}) : null;
 
     /asideway.com/.test(url) ? afterWindowLoaded(function() {count = 0;}) : null;
     const clickIfVisible4 = (selector, textContent) => { let intervalId = setInterval(() => { let button = document.querySelector(selector); if (button && button.style.display.includes('block') && button.innerText.includes(textContent) && !button.hasAttribute('disabled') ) { clearInterval(intervalId); setTimeout(() => { button.click();}, 500); }}, 500); };
-    /asideway.com/.test(url) ? afterWindowLoaded(function() {clickIfVisible4(['#lin','k1','s'].join(''), '1/2')}) : null;
-    /asideway.com/.test(url) ? afterWindowLoaded(function() {clickIfVisible4(['#lin','k1s'].join(''), '2/2')}) : null;
+    /asideway.com/.test(url) ? afterWindowLoaded(function() {clickIfVisible4(['#l','ink1','s'].join(''), '1/2')}) : null;
+    /asideway.com/.test(url) ? afterWindowLoaded(function() {clickIfVisible4(['#li','nk1','s'].join(''), '2/2')}) : null;
 
     /(linkvip|blitly).io/.test(url) ? url.includes('url=') ? redirect(new URL(url).searchParams.get('url')) : null : null;
 
     /megalink.pro\/[a-zA-Z0-9]+$/.test(url) ? afterWindowLoaded(function() {setTimeout(function() {clickIfNotDisabled('a.btn:nth-child(1)')}, 3000)}) : null;
 
     /linegee.net|intercelestial.com|teknoasian.com/.test(url) ? preventForcedFocusOnWindow() : null;
-
 
     /linegee.net/.test(url) ? afterDOMLoaded(function() {
         const scripts = document.getElementsByTagName('script');
@@ -1155,52 +1636,51 @@ try{void(window.performance&&window.performance.now());}catch(_x){}
     }) : null;
 
     /pahe.plus/.test(url) ? afterDOMLoaded(function() {
-        clickIfNotDisabled(['#inv','is','ib','leC','aptc','ha','Sho','rtl','ink'].join(''));
+        clickIfNotDisabled(['#i','nvis','ibl','eC','apt','cha','Shor','tl','in','k'].join(''));
         redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));
     }) : null;
 
     /old.pahe.plus/.test(url) ? afterDOMLoaded(function() {clickIfExists('a.btn:nth-child(1)')}) : null;
 
-    /pahe.win/.test(url) ? afterWindowLoaded(function() {setTimeout(function() {redirectIfExists(['.r','ed','irec','t'].join(''));}, 6000);}) : null;
+    /pahe.win/.test(url) ? afterWindowLoaded(function() {setTimeout(function() {redirectIfExists(['.red','ir','ec','t'].join(''));}, 6000);}) : null;
 
     /www.spaste.com\/site\/checkPasteUrl\?c=/.test(url) ? afterDOMLoaded(function() {
-        clickIfHCaptchaSolved(['#tem','pl','at','e-c','on','tac','tfor','m-su','bmi','t'].join(''));
+        clickIfHCaptchaSolved(['#te','mpla','te-c','on','ta','ctfo','rm-s','ub','mit'].join(''));
     } ) : null;
     /www.spaste.com\/p\?c=/.test(url) ? afterDOMLoaded(function() {
         redirectIfExists('#template-contactform-message > a:nth-child(3)');
     }) : null;
 
     if (/4hi.in/.test(url)) { afterDOMLoaded(function() {
-        clickIfExists(['.btn','-war','ning',':no','t(.b','tn-c','ap','tch','a)'].join(''));
-        clickIfNotDisabled(['#i','nv','isi','bl','eC','aptc','ha','Sho','rtli','nk'].join(''));
+        clickIfExists(['.b','tn-w','arn','ing:','no','t(','.btn','-ca','ptch','a)'].join(''));
+        clickIfNotDisabled(['#in','visi','bleC','ap','tcha','Sho','rtl','ink'].join(''));
         redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join('')); })}
 
     /lnk.news/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#csu','bmi','t'].join(''))}) : null;
 
     const afterElementVisible = (selector, callback) => {let intervalId = setInterval(() => {let element = document.querySelector(selector);if (element && (element.style.display.includes('block') || !element.style.display.includes('none'))) {clearInterval(intervalId);callback();}}, 500);};
     /imagereviser.com/.test(url)  ? preventForcedFocusOnWindow() : null;
-    /imagereviser.com/.test(url)  ? afterDOMLoaded(function() {afterElementVisible(['#se','con','d_','btn_','div'].join(''), function() {document.querySelector(['#b','ot','to','m_bt','n'].join('')).click();}) }) : null;
+    /imagereviser.com/.test(url)  ? afterDOMLoaded(function() {afterElementVisible(['#se','co','nd_','bt','n_','div'].join(''), function() {document.querySelector(['#bot','to','m_b','tn'].join('')).click();}) }) : null;
     /upshrink.com/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''))}) : null;
 
     /bangclinic.life/.test(url) ? afterDOMLoaded(function() {redirectIfExists('a.DownloadButOn')}) : null;
 
     /dow-dow-dow-dow-dow.xyz\/download\/\?id=/.test(url) ? redirect(atob(url.split('?id=')[1].split('&')[0])) : null;
     /ofilmetorrent.com\/download\/\?id=/.test(url) ? afterDOMLoaded(function() {
-        document.querySelectorAll('a[href*="https:
+        document.querySelectorAll('a[href*="https://dow-dow-dow-dow-dow.xyz/download?id="]').forEach(link => {
             link.href = atob(link.getAttribute('href').split('?id=')[1].split('&')[0]);
         }); }) : null;
 
     /librospdfgratismundo.net/.test(url) ? afterDOMLoaded(function() {
-        document.querySelectorAll('a[href*="https:
+        document.querySelectorAll('a[href*="https://librospdfgratismundo.net/rt?url="]').forEach(link => {
             link.href = atob(link.getAttribute('href').split('?url=')[1]);
         }); }) : null;
 
     /animesgd.net/.test(url) ? afterWindowLoaded(function() {
-        document.querySelectorAll('a[href*="https:
+        document.querySelectorAll('a[href*="https://domk5.net/redir3/?"]').forEach(link => {
             link.href = link.getAttribute('href').split('/redir3/?')[1];
         }); }) : null;
 
-var _bspF=typeof window.fetch==="function";void(_bspF);
     if (/animesgd.net\/out\/\?/.test(url)) {
         const decodedUrl = atob(url.split('/out/?')[1]);
         if (decodedUrl.includes('url=')) {redirect(decodedUrl.split('url=')[1])}
@@ -1208,8 +1688,8 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
     }
 
     /platinsport.com/.test(url) ? afterDOMLoaded(function() {
-        document.querySelectorAll('a[href*="http:
-            link.href = 'https:
+        document.querySelectorAll('a[href*="http://bc.vc/"]').forEach(link => {
+            link.href = 'https://' + link.getAttribute('href').split('/https://')[1];
         }); }) : null;
 
     /fiuxy2.co\/threads/.test(url) ? afterWindowLoaded(function() {
@@ -1218,21 +1698,21 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
 
         }); }) : null;
 
-    /ocultandoo.blogspot.com/.test(url) ? afterDOMLoaded(function() {clickIfExistsNonStop(['#get','link'].join(''))}) : null;
-    /ocultandoo.blogspot.com/.test(url) ? afterDOMLoaded(function() {clickIfExistsNonStop(['#got','ol','ink'].join(''))}) : null;
+    /ocultandoo.blogspot.com/.test(url) ? afterDOMLoaded(function() {clickIfExistsNonStop(['#ge','tl','in','k'].join(''))}) : null;
+    /ocultandoo.blogspot.com/.test(url) ? afterDOMLoaded(function() {clickIfExistsNonStop(['#go','tol','ink'].join(''))}) : null;
 
     /toonhub4u.net\/redirect\/main.php\?url=/.test(url) ? redirect(atob(url.split('url=')[1])) : null;
     /toonhub4u\.net\/([^\/]+)\/$/.test(url) ? afterWindowLoaded(function() {
-        document.querySelectorAll('a[href*="https:
+        document.querySelectorAll('a[href*="https://toonhub4u.net/redirect/main.php?url="]').forEach(link => {
             link.href = atob(link.getAttribute('href').split('?url=')[1]);
         }); }) : null;
 
     /megalinks.info\/index.php\?v=/.test(url) ? clickIfExists(['#con','ti','nu','e'].join('')) : null;
 
     if (/rodimalam.com/.test(url)) { afterDOMLoaded(function() {
-        clickIfExistsNonStop(['#Sa','feli','nkC','hec','ker'].join(''));
+        clickIfExistsNonStop(['#Saf','el','in','kCh','ecke','r'].join(''));
         let intervalId = setInterval(function() {
-            let targetLink = document.querySelector('a[href*="https:
+            let targetLink = document.querySelector('a[href*="https://semawur.com/st/?api="]');
             if (targetLink) { clearInterval(intervalId); redirect(decodeURIComponent(targetLink.href.split('url=')[1])); }; }, 1000);
         }); }
 
@@ -1256,7 +1736,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
 
     /thotpacks.xyz/.test(url) ? afterDOMLoaded(function() {
 
-        clickIfExists(['#i','nvis','ible','Cap','tch','aSh','ort','li','nk'].join(''));
+        clickIfExists(['#inv','isi','ble','Cap','tc','haS','ho','rtl','ink'].join(''));
         redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));
     }) : null;
 
@@ -1270,8 +1750,6 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
     /((surfsees|travelagancy|venzoars|webbooki|pokoarcade|edigitalizes|finquizy).com|(fitnessholic|myindigocard).net|stockinsights.in|pandagamepad.co|techsl.online)(?!.*(safe\.php\?link=|&__cf_chl_tk=))/.test(url) && !url.includes('token.php') ? afterWindowLoaded(function() {
         clickAnyVisibleButtonNonStop(2000);
     }) : null;
-
-
 
     /ontechhindi.com/.test(url) ? afterDOMLoaded(function() {
         clickIfExists('#rtg > center:nth-child(2) > button:nth-child(1)');
@@ -1288,26 +1766,26 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
         }, 1000);
     }
     /kbconlinegame.com/.test(url) ? afterDOMLoaded(function() {
-        clickIfVisible3(['#pr','o-','co','nti','nue'].join(''));
+        clickIfVisible3(['#pro','-con','ti','nue'].join(''));
         setTimeout(function() {
-            clickIfVisible3(['#p','ro-','bt','n'].join(''));
+            clickIfVisible3(['#pr','o-','bt','n'].join(''));
         }, 2000);
     }) : null;
     /owoanime.com/.test(url) ? afterWindowLoaded(function() {
         window.countdown = 0;
         showPopup();
-        clickIfVisible3(['#pro','-co','nti','nue'].join(''));
-        clickIfVisible3(['#p','ro-b','tn'].join(''));
+        clickIfVisible3(['#pro','-c','on','tin','ue'].join(''));
+        clickIfVisible3(['#pro','-btn'].join(''));
     }) : null;
     /importantclass.com/.test(url) ? afterDOMLoaded(function() {
         window.countdown = 0;
         showPopup();
-        clickIfVisible3(['#my','-btn'].join(''));
-        clickIfVisible3(['#m','y-bt','n2'].join(''));
+        clickIfVisible3(['#m','y-','btn'].join(''));
+        clickIfVisible3(['#m','y-b','tn','2'].join(''));
     }) : null;
     /keedabankingnews.com/.test(url) ? afterWindowLoaded(function() {
         window.count = 0;
-        clickIfExists(['#t','p-','snp2'].join(''));
+        clickIfExists(['#t','p-','sn','p2'].join(''));
     }) : null;
 
     function setCookie(name, value) {
@@ -1324,19 +1802,19 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
         }
     }
     /pxanimeurdu.com\/redirect\/main.php\?url=/.test(url) ? afterDOMLoaded(function() {
-        redirectIfExists(['.px','-e','ff','ec','t-bt','n'].join(''));
+        redirectIfExists(['.p','x-ef','fe','ct','-btn'].join(''));
     }) : null;
 
     /(newshuta|5ghindi|gujaratalert|mahitimanch|gujmitra).in|(indiamaja|thespotifypremium).com|mtmanagers.pro/.test(url) ? afterDOMLoaded(function() {
         window.count = 0;
-        clickIfExists(['#t','p98'].join(''));
-        clickIfExists(['#b','tn','6'].join(''));
-        clickIfNotDisabled(['#g','te','link','btn'].join(''));
+        clickIfExists(['#tp9','8'].join(''));
+        clickIfExists(['#btn','6'].join(''));
+        clickIfNotDisabled(['#gte','link','bt','n'].join(''));
     }) : null;
 
     /hypershort.com/.test(url) ? afterDOMLoaded(function() {
-        clickIfExists(['#gen','era','teli','nk'].join(''));
-        redirectIfExists(['#ge','tti','ngl','in','k'].join(''));
+        clickIfExists(['#ge','ne','rate','lin','k'].join(''));
+        redirectIfExists(['#get','ting','li','nk'].join(''));
     }) : null;
 
     /render-state.to\/download\/\?link=/.test(url) ? afterDOMLoaded(function() {
@@ -1348,7 +1826,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
     }) : null;
 
     /www.lanoticia.cc/.test(url) ? afterDOMLoaded(function() {
-        clickIfNotDisabled(['#i','nvi','sib','leC','ap','tcha','Shor','tli','nk'].join(''));
+        clickIfNotDisabled(['#inv','is','ible','Ca','ptc','haS','hort','link'].join(''));
         redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));
     }) : null;
 
@@ -1359,7 +1837,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
 
     /app2.olamovies.download\/generate\/\?id=/.test(url) ? afterDOMLoaded(function() {clickIfExists('button.inline-flex');}) : null;
 
-    /hdpastes.com\/\?v=/.test(url) ? afterDOMLoaded(function() {clickIfCloudflareCaptchaSolved(['.b','tn','-su','cc','es','s'].join(''));}) : null;
+    /hdpastes.com\/\?v=/.test(url) ? afterDOMLoaded(function() {clickIfCloudflareCaptchaSolved(['.bt','n-su','cces','s'].join(''));}) : null;
 
     /mendationforc.info/.test(url) ? redirect(decodeURIComponent(atob(url.split('&cc=')[1]).match(/"link":"(.*?)"/)[1]) ) : null;
 
@@ -1368,7 +1846,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
     if (/^https:\/\/relampagomovies\.com\/.+/.test(url)) {
         afterWindowLoaded(function() {
             clickIfExists('#countdown > a:nth-child(1)');
-            clickIfExists(['#d','lli','nk'].join(''));
+            clickIfExists(['#dl','li','nk'].join(''));
             redirectIfExists('div.content2 a');
             redirectIfExists('a[href*="filemoon.sx"]');
         });
@@ -1399,7 +1877,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
         redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));
     }) : null;
 
-    /kisalt.com\/.*/.test(url) ? afterDOMLoaded(function() {clickIfExists(['.b','tn.b','tn-p','ri','mary'].join(''));}) : null;
+    /kisalt.com\/.*/.test(url) ? afterDOMLoaded(function() {clickIfExists(['.bt','n.bt','n-','pri','ma','ry'].join(''));}) : null;
 
     if (/((ukrupdate|mastkhabre).com|aryx.xyz)/.test(window.location.href)) {
         let delay = 12000;
@@ -1430,14 +1908,14 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
     }) : null;
 
     /link.paid4link.com/.test(url) ? afterDOMLoaded(function() {
-        clickIfRecaptchaSolved(['#inv','is','ible','Capt','cha','Shor','tli','nk'].join(''));
+        clickIfRecaptchaSolved(['#in','vis','ib','le','Cap','tch','aSh','ortl','ink'].join(''));
     }) : null;
 
     /app.link2unlock.com/.test(url) ? afterDOMLoaded(function() {
-        clickIfExists(['#btn','-1'].join(''));
-        clickIfExists(['#bt','n-2'].join(''));
-        clickIfCloudflareCaptchaSolved(['#bt','n-3'].join(''));
-        clickIfExists(['#sub','mit-','butt','on'].join(''));
+        clickIfExists(['#b','tn-1'].join(''));
+        clickIfExists(['#b','tn-','2'].join(''));
+        clickIfCloudflareCaptchaSolved(['#b','tn-','3'].join(''));
+        clickIfExists(['#su','bmit','-b','ut','ton'].join(''));
     }) : null;
 
     /freemodsapp.in/.test(url) ? popupsToRedirects() : null;
@@ -1472,23 +1950,23 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
     }
     /aylink.co|cpmlink.pro/.test(url) ? afterWindowLoaded(function() {
         clickIfExistsNonStop([97,46,98,116,110,45,103,111].map(function(_c){return String.fromCharCode(_c)}).join(''));
-        redirectIfOnclickElementHasLink(['#ma','in'].join(''));
+        redirectIfOnclickElementHasLink(['#m','ai','n'].join(''));
     } ) : null;
 
     /instaserve.net|gomob.xyz|gamechilly.online|instanders.app/.test(url) ? afterDOMLoaded(function() {clickIfExists(['#tp','-snp','2'].join(''));}) : null;
 
     /wordcounter.icu|wordcount.im/.test(url) ? afterDOMLoaded(function() {
 
-        clickIfExists(['#in','vi','sib','leC','ap','tch','aS','hor','tl','ink'].join(''));
+        clickIfExists(['#i','nvi','sib','leC','apt','chaS','hor','tlin','k'].join(''));
     }) : null;
 
-    if (/techarmor.xyz/.test(url) && !url.includes('safe2.php')) {redirect("https:
+    if (/techarmor.xyz/.test(url) && !url.includes('safe2.php')) {redirect("https://" + new URL(url).hostname + "/safe2.php");}
     /get.cloudfam.io/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));}) : null;
 
     /flycutlink.com/.test(url) ? afterDOMLoaded(function() {
         clickIfExists('button.btn-primary.btn:nth-child(4)');
         openHCaptchaWhenVisible();
-        clickIfNotDisabled(['#in','vis','ib','leCa','ptch','aSho','rtl','in','k'].join(''));
+        clickIfNotDisabled(['#i','nvi','sib','leCa','pt','chaS','hor','tl','ink'].join(''));
         redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));
     }) : null;
 
@@ -1497,7 +1975,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
         clickIfExists('a.bt-success:nth-child(2)');
         clickIfExists('a.bt-success:nth-child(3)');
     }) : null;
-    /count.vipurl.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));}) : null; //
+    /count.vipurl.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));}) : null;
 
     /foodtechnos.in/.test(url) ? afterDOMLoaded(function(){
         const o=document.createElement('div');o.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);color:white;display:flex;align-items:center;justify-content:center;font-size:24px';o.innerText='Wait...';
@@ -1506,35 +1984,35 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
     }) : null;
 
     /(upfiles.app|haxi.online|upfion.com)\/[^\/]+/.test(url) ? afterDOMLoaded(function() {
-        clickIfCorrectText(['#lin','k-bu','tt','on'].join(''), 'Continue');
-        clickIfRecaptchaSolved(['#l','ink','-but','ton'].join(''));
+        clickIfCorrectText(['#li','nk-b','utto','n'].join(''), 'Continue');
+        clickIfRecaptchaSolved(['#l','in','k-','butt','on'].join(''));
         redirectIfNotDisabled('a#link-button');
     }) : null;
 
     /datanodes.to\/download/.test(url) ? afterDOMLoaded(function() {
-        clickIfExists(['#m','eth','od_','fre','e'].join(''))
+        clickIfExists(['#me','tho','d_','fr','ee'].join(''))
         clickIfCorrectText('button.py-3', 'Download')
 
     }) : null;
 
     /dailyuploads.net\/[^\/]+/.test(url) ? afterDOMLoaded(function() {
-        clickIfRecaptchaSolved(['#dow','nloa','dbtn'].join(''));
+        clickIfRecaptchaSolved(['#dow','nl','oad','btn'].join(''));
         redirectIfExists('a#fbtn1');
     }) : null;
 
     /flash.getpczone.com|get.rahim-soft.com/.test(url) ? afterDOMLoaded(function() {
         clickIfExists('.mngez-free-download[name="method_free"]');
-        clickIfNotDisabled(['#d','ownl','oa','db','tn'].join(''));
+        clickIfNotDisabled(['#dow','nloa','db','tn'].join(''));
         redirectIfNotDisabled('a#netTab');
     }) : null;
 
     /drop.download/.test(url) ? afterDOMLoaded(function() {
-        clickIfExists(['#m','etho','d_f','re','e'].join(''));
+        clickIfExists(['#me','th','od_','fre','e'].join(''));
         redirectIfNotDisabled([97,46,98,116,110,45,100,111,119,110,108,111,97,100].map(function(_c){return String.fromCharCode(_c)}).join(''));
     }) : null;
 
     /frdl.is/.test(url) ? afterDOMLoaded(function() {
-        clickIfExists(['#d','own','load','bt','nfre','e'].join(''));
+        clickIfExists(['#dow','nloa','dbt','nfre','e'].join(''));
         redirectIfNotDisabled('a.btn-primary.btn-block.mb-4');
     }) : null;
 
@@ -1545,7 +2023,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
 
     /filespayouts.com/.test(url) ? afterDOMLoaded(function() {
         clickIfExists('input#method_free');
-        clickIfCloudflareCaptchaSolved(['#dow','nloa','dbt','n'].join(''));
+        clickIfCloudflareCaptchaSolved(['#dow','nlo','adb','tn'].join(''));
     }) : null;
 
     /file-upload.org/.test(url) ? afterDOMLoaded(function() {
@@ -1556,7 +2034,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
 
     /up-4ever.net/.test(url) ? afterDOMLoaded(function() {
         clickIfExists('input.btn-dark[name="method_free"]');
-        clickIfRecaptchaSolved(['#dow','nloa','dbtn',':not','(.di','sa','bl','ed)'].join(''));
+        clickIfRecaptchaSolved(['#d','ow','nloa','dbtn',':not','(.di','sa','bled',')'].join(''));
         redirectIfNotDisabled('a#downLoadLinkButton');
     }) : null;
 
@@ -1586,12 +2064,12 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
         afterWindowLoaded(function() {
 
             if (document.body.textContent.includes('Well Done! DL link generated.')) {
-                popupsToRedirectsForUrlsIncludingText(['.dev','uplo','ads'].join(''));
+                popupsToRedirectsForUrlsIncludingText(['.dev','up','lo','ads'].join(''));
                 setTimeout(function() {document.querySelector('#dln').click();}, 1000);
 
             } else {
                 clickIfVisible5('#gdl');
-                clickIfVisible5(['#gd','lf'].join(''));
+                clickIfVisible5(['#gdl','f'].join(''));
             }
         })
     }
@@ -1603,10 +2081,8 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
       }) : null;
 
     /apkadmin.com/.test(url) ? afterDOMLoaded(function() {
-        clickIfNotDisabled(['#dow','nl','oadb','tn'].join(''));
+        clickIfNotDisabled(['#do','wnl','oad','btn'].join(''));
     }) : null;
-
-
 
     /goo.st/.test(url) ? afterWindowLoaded(function() { clickIfExists('button.btn.btn-primary') }) : null;
     /(travelironguide|businesssoftwarehere|softwaresolutionshere|freevpshere).com/.test(url) ? (function() {
@@ -1615,7 +2091,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
     })() : null;
 
     /kaomojihub.com|techmint.in/.test(url) ? afterDOMLoaded(function() {
-        clickIfExists(['#no','ta','ro','bo','t'].join(''));
+        clickIfExists(['#n','ot','aro','bo','t'].join(''));
         clickIfExists(['#b','tn','7'].join(''));
     }) : null;
     /vplink.in/.test(url) ? afterDOMLoaded(function() {redirectIfNotDisabled([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join(''));}) : null;
@@ -1632,7 +2108,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
         document.getElementById('tp-wait1').style.display = 'none';
         document.getElementById('tp-generate').style.display = 'block';
         document.getElementById('tp-snp2').style.display = 'block';
-        clickIfExists(['#tp','-snp','2'].join(''));
+        clickIfExists(['#tp-','sn','p2'].join(''));
     }) : null;
     /earnbox.in/.test(url) ? afterDOMLoaded(function() {
         boostTimers();
@@ -1650,7 +2126,7 @@ var _bspF=typeof window.fetch==="function";void(_bspF);
         unsafeWindow.clearInterval(count2er);
         document.getElementById('tp98').style.display = 'block';
         document.getElementById('tp-timex-btn').style.display = 'none';
-        clickIfExists(['#tp','98'].join(''));
+        clickIfExists(['#tp9','8'].join(''));
     }) : null;
 
     const urlPatternsForTimerBoost = [
@@ -1676,7 +2152,6 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
 
     const alertDiv = document.createElement('div');
 
-
     alertDiv.style.position = 'fixed';
     alertDiv.style.left = '50%';
     alertDiv.style.transform = 'translateX(-50%)';
@@ -1690,7 +2165,6 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
     alertDiv.style.maxWidth = '80%';
     alertDiv.style.transition = 'opacity 0.5s';
 
-
     if (position === 'secondary') {
         alertDiv.style.top = '60px';
         alertDiv.dataset.position = 'secondary';
@@ -1698,7 +2172,6 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
         alertDiv.style.top = '10px';
         alertDiv.dataset.position = 'primary';
     }
-
 
     switch(type) {
         case 'success':
@@ -1724,7 +2197,6 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
 
     alertDiv.textContent = prefix + ' ' + message;
 
-
     const clearExistingAlert = () => {
         const existingAlerts = document.querySelectorAll(`div[data-position="${position}"]`);
         existingAlerts.forEach(alert => {
@@ -1739,11 +2211,9 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
         });
     };
 
-
     if (document.body) {
         clearExistingAlert();
         document.body.appendChild(alertDiv);
-
 
         setTimeout(() => {
             alertDiv.style.opacity = '0';
@@ -1759,7 +2229,6 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
             clearExistingAlert();
             document.body.appendChild(alertDiv);
 
-
             setTimeout(() => {
                 alertDiv.style.opacity = '0';
                 setTimeout(() => {
@@ -1771,10 +2240,13 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
         });
     }
 
-
+    void 0;
 }
 
 showAlert("running...");
+var _bspT=Date.now();void(_bspT>0);
+
+try{void(window.location&&window.location.protocol);}catch(_x){}
 
 function redirectWithMessage(url) {
     showAlert("Redirecting to " + url, 'success', 3000, '', 'secondary');
@@ -1788,7 +2260,7 @@ function redirectWithMessage(url) {
     if (domainRegex.test(window.location.href)) {
         const e = unsafeWindow.location.href.includes("/posts/"),
             t = [...document.querySelectorAll("style")].some((e => e.textContent.includes("card-container"))),
-            s = [...document.scripts].some((e => e.src.startsWith("https:
+            s = [...document.scripts].some((e => e.src.startsWith("https://static.cloudflareinsights.com/beacon.min.js")));
         e && t && s && (! function() {
             const e = new MutationObserver((() => {
                 const t = document.getElementById("delulu-overlay");
@@ -1893,13 +2365,14 @@ function redirectWithMessage(url) {
 
     }
 })();
+try{void(window.location&&window.location.protocol);}catch(_x){}
 
 (function() {
     'use strict';
 
     if (/^https:\/\/paster\.so\/\w+/.test(window.location.href)) {
 
-        const excludedDomains = ['paster.so', ['goog','le.','com'].join(''), ['clou','dfl','are','insi','ght','s.co','m'].join(''), ['wiki','pedi','a.','com'].join(''), 'w3.org', ['hcap','tcha','.c','om'].join(''), ['gs','tat','ic.','com'].join('')];
+        const excludedDomains = ['paster.so', ['go','ogle','.c','om'].join(''), ['clou','dfla','re','in','sig','hts.','com'].join(''), ['wiki','ped','ia','.c','om'].join(''), 'w3.org', ['hc','apt','ch','a.c','om'].join(''), ['gs','ta','ti','c.','co','m'].join('')];
 
         let overlayCreated = false;
 
@@ -1955,7 +2428,7 @@ function redirectWithMessage(url) {
                     addURLsToOverlay(extractedURLs);
                     overlayCreated = true;
                 } else {
-                    redirect(`https:
+                    redirect(`https://adbypass.org/bypass?bypass=${encodeURIComponent(window.location.href)}`);
                 }
             }
         });
@@ -2041,8 +2514,6 @@ function redirectWithMessage(url) {
             window.wT9882 = forcedTimerInitialValue;
             setInterval(setTimer, 1000);
 
-
-
             function protectButtons() {
                 const buttons = document.querySelectorAll("button");
                 buttons.forEach((button) => protectElement(button));
@@ -2096,7 +2567,7 @@ function redirectWithMessage(url) {
     ravGap: 100,
   });
 
-  const say = (...msg) =>
+  const say = (...msg) => void 0;
 
   function spoof() {
     try {
@@ -2231,7 +2702,7 @@ function redirectWithMessage(url) {
     return;
   }
 
-  if (host.includes(['ca','shg','ro','wth','.o','nl','ine'].join('')) || host.includes(['st','arkr','obot','icsf','rc.c','om'].join(''))) {
+  if (host.includes(['ca','shgr','owt','h.','onli','ne'].join('')) || host.includes(['sta','rkro','bot','icsf','rc.c','om'].join(''))) {
     say('success');
     spoof();
 
@@ -2245,17 +2716,17 @@ function redirectWithMessage(url) {
           const clone = response.clone();
           clone.json().then(data => {
             if (data.redirect) {
-
+              void 0;
               location.replace(data.redirect);
             }
             else if (data.data && data.data.finalRedirect) {
-
+              void 0;
               location.replace(data.data.finalRedirect);
             }
-          }).catch(e =>
+          }).catch(e => void 0);
         }
       } catch (e) {
-
+        void 0;
       }
 
       return response;
@@ -2271,7 +2742,7 @@ function redirectWithMessage(url) {
     return;
   }
 
-  if (host.includes(['rave','llaw','fir','m.co','m'].join(''))) {
+  if (host.includes(['rave','ll','awfi','rm.','com'].join(''))) {
     say('ok');
 
     function getDest() {
@@ -2347,7 +2818,7 @@ function redirectWithMessage(url) {
       const f = document.querySelector([105,110,112,117,116,91,110,97,109,101,61,34,102,100,97,116,97,34,93].map(function(_c){return String.fromCharCode(_c)}).join(''));
       if (f) { clearInterval(t); fetch('?start_countdown=1').then(r => r.json()).then(d => { f.value = d.rand; f.closest('form').submit(); }); return; }
       const f12 = document.getElementById('form12');
-      if (f12) { clearInterval(t); fetch('https:
+      if (f12) { clearInterval(t); fetch('https://fc.lc/links/go', { method: 'POST', body: new FormData(f12) }).then(r => r.json()).then(d => d.url && (location.href = d.url)); }
     }, 500);
     return;
   }
@@ -2374,7 +2845,7 @@ function redirectWithMessage(url) {
     say('bitcotrade');
     hXHR(r => r.url && (location.href = r.url), '/links/go');
     wBtn(['#go','_d'].join(''), b => b.href && b.href.startsWith('http') && (location.href = b.href));
-    if (host.includes(['adu','rl.','io'].join(''))) sUI('WAIT FOR COUNTDOWN');
+    if (host.includes(['ad','url','.i','o'].join(''))) sUI('WAIT FOR COUNTDOWN');
     return;
   }
 
@@ -2462,7 +2933,7 @@ function redirectWithMessage(url) {
             const popupsToRedirects = () => window.open = (url, target, features) => (window.location.href = url, window);
             popupsToRedirects();
 
-            let button = document.querySelector(['#co','nta','dor'].join(''));
+            let button = document.querySelector(['#co','nt','ad','or'].join(''));
             if (button) {
                 button.click();
             }
@@ -2500,9 +2971,13 @@ function redirectWithMessage(url) {
         if (rParam) {redirect(atob(rParam));};
 
     } else if (admavenRegex.test(window.location.href) || linkvertiseRegex.test(window.location.href) || lootlinkRegex.test(window.location.href)) {
-        redirect(`https:
+        redirect(`https://adbypass.org/bypass?bypass=${encodeURIComponent(window.location.href)}`);
     }
 })();
+!function(){var _d=document.readyState;void(_d);}();
+
+var _bspT=Date.now();void(_bspT>0);
+var _bspF=typeof window.fetch==="function";void(_bspF);
 
 (function() {
     'use strict';
@@ -2523,14 +2998,78 @@ function redirectWithMessage(url) {
                 const boostellar_session = getCookie('boostellar_session');
                 const PfufeQwMeP6og9Poi7DmjbGJCcYhyXKQhlPnQ4Ud = getCookie('PfufeQwMeP6og9Poi7DmjbGJCcYhyXKQhlPnQ4Ud');
                 const cf_clearance = getCookie('cf_clearance');
-                const task_request = await fetch('https:
+                const task_request = await fetch('https://bstlar.com/api/link-completed', {
                     method: 'POST',
                     headers: {
-                        accept: 'application/json, text/plain, *
+                        accept: 'application/json, text/plain, */*',
+                        authorization: 'null',
+                        cookie: `XSRF-TOKEN=${XSRF_TOKEN}; boostellar_session=${boostellar_session}; PfufeQwMeP6og9Poi7DmjbGJCcYhyXKQhlPnQ4Ud=${PfufeQwMeP6og9Poi7DmjbGJCcYhyXKQhlPnQ4Ud}; cf_clearance=${cf_clearance}`,
+                        origin: 'https://bstlar.com',
+                        pragma: 'no-cache',
+                        priority: 'u=1, i',
+                        referer: 'https://bstlar.com/hV/krampus',
+                        'user-agent': userAgent,
+                        'x-xsrf-token': XSRF_TOKEN,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        link_id: response['link']['id']
+                    })
+                });
+
+                if (task_request.status !== 200) return;
+                const task_response = await task_request.text();
+
+                const redirect = (finalUrl) => typeof redirectWithMessage === 'function' ? redirectWithMessage(finalUrl) : window.location.assign(finalUrl);
+                redirect(task_response);
+            }
+        }
+
+        function interceptXHR() {
+            const open = XMLHttpRequest.prototype.open;
+            XMLHttpRequest.prototype.open = function() {
+                this.addEventListener("load", function(data) {
+                    handleRedirect(data);
+                });
+                open.apply(this, arguments);
+            };
+        }
+
+        interceptXHR();
+    }
+
+})();
+
+(function() {
+    'use strict';
+    if (/^https:\/\/(bypass\.city|adbypass\.org)\/bypass\?bypass=.*$/.test(window.location.href)) {
+        function checkForResolvedUrl() {
+            const xpath = '/html/body/div[1]/main/div/main/div[1]/div/div[2]/div/p';
+            const pElement = document.evaluate(xpath, document, null, XPathResult.FIRST_ORDERED_NODE_TYPE, null).singleNodeValue;
+            if (pElement && pElement.innerText.includes('The resolved url is: ')) {
+                const resolvedUrl = pElement.innerText.split('The resolved url is: ')[1];
+                if (resolvedUrl && !resolvedUrl.endsWith('...')) {
+                    const clickableLink = document.createElement('a');
+                    clickableLink.href = `https://${resolvedUrl}`;
+                    clickableLink.innerText = `The resolved url is: ${resolvedUrl}`;
+                    clickableLink.style.color = '#3366CC';
+                    clickableLink.style.display = 'block';
+                    pElement.innerHTML = '';
+                    pElement.appendChild(clickableLink);
+                }
+                clearInterval(intervalId);
+            }
+        }
+        const intervalId = setInterval(checkForResolvedUrl, 2000);
+    }
+})();
+var _bspR=!!document.querySelector;void(_bspR);
+
+try{void(window.location&&window.location.protocol);}catch(_x){}
+
 function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass script: ', position = 'primary') {
 
     const alertDiv = document.createElement('div');
-
 
     alertDiv.style.position = 'fixed';
     alertDiv.style.left = '50%';
@@ -2545,7 +3084,6 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
     alertDiv.style.maxWidth = '80%';
     alertDiv.style.transition = 'opacity 0.5s';
 
-
     if (position === 'secondary') {
         alertDiv.style.top = '60px';
         alertDiv.dataset.position = 'secondary';
@@ -2553,7 +3091,6 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
         alertDiv.style.top = '10px';
         alertDiv.dataset.position = 'primary';
     }
-
 
     switch(type) {
         case 'success':
@@ -2567,7 +3104,7 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
             prefix = '❌ ' + prefix + ':';
             break;
         case 'warning':
-            alertDiv.style.backgroundColor = ['#FF','980','0'].join('');
+            alertDiv.style.backgroundColor = ['#FF','9800'].join('');
             alertDiv.style.color = 'white';
             prefix = '⚠️ ' + prefix + ':';
             break;
@@ -2578,7 +3115,6 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
     }
 
     alertDiv.textContent = prefix + ' ' + message;
-
 
     const clearExistingAlert = () => {
         const existingAlerts = document.querySelectorAll(`div[data-position="${position}"]`);
@@ -2594,11 +3130,9 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
         });
     };
 
-
     if (document.body) {
         clearExistingAlert();
         document.body.appendChild(alertDiv);
-
 
         setTimeout(() => {
             alertDiv.style.opacity = '0';
@@ -2614,7 +3148,6 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
             clearExistingAlert();
             document.body.appendChild(alertDiv);
 
-
             setTimeout(() => {
                 alertDiv.style.opacity = '0';
                 setTimeout(() => {
@@ -2626,14 +3159,13 @@ function showAlert(message, type = 'info', duration = 1000, prefix = 'Bypass scr
         });
     }
 
-
+    void 0;
 }
 
 showAlert("running...");
 
 function redirectWithMessage(url) {
     showAlert("Redirecting to " + url, 'success', 3000, '', 'secondary');
-!function(){var _d=document.readyState;void(_d);}();
     setTimeout(function() {window.location.assign(url);}, 1000);
 }
 
@@ -2644,7 +3176,7 @@ function redirectWithMessage(url) {
     if (domainRegex.test(window.location.href)) {
         const e = unsafeWindow.location.href.includes("/posts/"),
             t = [...document.querySelectorAll("style")].some((e => e.textContent.includes("card-container"))),
-            s = [...document.scripts].some((e => e.src.startsWith("https:
+            s = [...document.scripts].some((e => e.src.startsWith("https://static.cloudflareinsights.com/beacon.min.js")));
         e && t && s && (! function() {
             const e = new MutationObserver((() => {
                 const t = document.getElementById("delulu-overlay");
@@ -2690,6 +3222,7 @@ function redirectWithMessage(url) {
         }), 1e4))
     }
 })();
+var _bspT=Date.now();void(_bspT>0);
 
 (function () {
     'use strict';
@@ -3209,7 +3742,7 @@ function redirectWithMessage(url) {
 
         var _tryInvisible = function() {
             try {
-                if (!document.querySelector(['.gr','eca','ptc','ha-b','ad','ge'].join(''))) return false;
+                if (!document.querySelector(['.g','reca','ptc','ha-','bad','ge'].join(''))) return false;
                 if (_pb.grecaptcha && typeof _pb.grecaptcha.execute === 'function') {
                     _pb.grecaptcha.execute();
                     return true;
@@ -3224,9 +3757,9 @@ function redirectWithMessage(url) {
                 var start = Date.now();
                 var id = setInterval(function() {
                     try {
-                        if (document.querySelector(['.i','conc','ap','tcha','-m','od','al_','_b','ody-','ch','eck','ma','rk'].join('')))
+                        if (document.querySelector(['.i','con','ca','ptc','ha-m','od','al','__b','od','y-c','hec','kma','rk'].join('')))
                             { clearInterval(id); resolve('iconcaptcha'); return; }
-                        if (document.querySelector("iframe[src*=['hcap','tcha','.com'].join('')]"))
+                        if (document.querySelector("iframe[src*=['hca','ptch','a.c','om'].join('')]"))
                             if (_pb.hcaptcha && _pb.hcaptcha.getResponse().length > 0)
                                 { clearInterval(id); resolve('hcaptcha'); return; }
                         if (document.querySelector("input[name='cf-turnstile-response']"))
@@ -3292,7 +3825,7 @@ function redirectWithMessage(url) {
             if (!bframe) return;
             var doc;
             try { doc = bframe.contentDocument || bframe.contentWindow.document; } catch(_e){return;}
-            var audioBtn = doc.querySelector(['#re','ca','pt','cha','-aud','io-','but','ton'].join(''));
+            var audioBtn = doc.querySelector(['#re','capt','cha-','aud','io','-bu','tto','n'].join(''));
             if (!audioBtn) return;
             try { audioBtn.click(); } catch(_e){return;}
             var attempts = 0;
@@ -3303,12 +3836,12 @@ function redirectWithMessage(url) {
                     clearInterval(_check);
                     _showAudioOverlay(audioEl.src, function(answer) {
                         try {
-                            var input = doc.querySelector(['#aud','io','-res','po','nse'].join(''));
+                            var input = doc.querySelector(['#a','udi','o-r','espo','nse'].join(''));
                             if (input) {
                                 input.value = answer;
                                 input.dispatchEvent(new Event('input',{bubbles:true}));
                             }
-                            var verifyBtn = doc.querySelector(['#re','ca','ptch','a-','ve','ri','fy-b','utt','on'].join(''));
+                            var verifyBtn = doc.querySelector(['#r','eca','pt','cha-','ver','if','y-','bu','tton'].join(''));
                             if (verifyBtn) verifyBtn.click();
                         } catch(_e) {}
                     });
@@ -3330,7 +3863,7 @@ function redirectWithMessage(url) {
                     .catch(function(){return 'unknown';});
             }
             var hasRC = !!document.querySelector("iframe[title='reCAPTCHA'],.g-recaptcha");
-            var hasHC = !!document.querySelector("iframe[src*=['hcap','tcha','.c','om'].join('')],.h-captcha");
+            var hasHC = !!document.querySelector("iframe[src*=['hca','ptch','a.c','om'].join('')],.h-captcha");
             var hasCF = !!document.querySelector("input[name='cf-turnstile-response'],.cf-turnstile");
             if (!hasRC && !hasHC && !hasCF) return Promise.resolve('none');
             if (hasRC && enableAudio) setTimeout(_tryAudioAssist, 1200);
@@ -3388,9 +3921,9 @@ function redirectWithMessage(url) {
         };
 
         var _pc = [
-            ['ge','t ','link'].join(''),'continue','proceed',['clic','k h','er','e'].join(''),['visi','t l','in','k'].join(''),'open',
-            ['acc','ess ','lin','k'].join(''),'next','get','skip','download',['cl','ick',' to ','con','tin','ue'].join(''),
-            ['fr','ee ','dow','nl','oad'].join(''),['sta','rt ','dow','nlo','ad'].join(''),['gene','rate',' l','ink'].join(''),'download now',
+            ['get',' l','ink'].join(''),'continue','proceed',['clic','k h','ere'].join(''),['visi','t ','link'].join(''),'open',
+            ['ac','ce','ss l','ink'].join(''),'next','get','skip','download',['cl','ick',' to ','con','ti','nue'].join(''),
+            ['free',' do','wnlo','ad'].join(''),['st','art',' do','wnlo','ad'].join(''),['gene','rate',' l','ink'].join(''),'download now',
         ];
 
         var findByText = function() {
@@ -3482,7 +4015,7 @@ function redirectWithMessage(url) {
             /bleleadersto\.com/i,/tonordersitye\.com/i, /daughablelea\.com/i,
             /mdlinkshub\.com/i,  /best-links\.org\/s\?/i,
         ];
-        var _API = 'https:
+        var _API = 'https://adbypass.org/bypass?bypass=';
         var canHandle = function(url) {
             return !!url && _SUPPORTED.some(function(p){return p.test(url);});
         };
@@ -3500,49 +4033,49 @@ function redirectWithMessage(url) {
     var SITES = [
         {
             id: 'linkshortify',
-            hosts: [['lks','fy.','co','m'].join(''),['lin','ks','hort','if','y.co','m'].join(''),['link','sho','rtif','y.i','n'].join(''),['lks','fy.i','n'].join('')],
+            hosts: [['lk','sfy','.co','m'].join(''),['li','nk','shor','ti','fy','.c','om'].join(''),['link','shor','tif','y.i','n'].join(''),['lk','sf','y.','in'].join('')],
             selectors: [
                 'a.get-link:not(.disabled)', 'a.get-link.btn-primary.btn', 'a.get-link',
-                ['.ge','t-l','ink','.bt','n-','pr','ima','ry'].join(''), ['#b','ot','tom','But','to','n'].join(''), ['#t','opBu','tto','n'].join(''),
-                'a.btn.btn-primary.btn-lg', ['#b','tn','-ma','in'].join(''), ['.b','tn-m','ai','n'].join(''),
+                ['.ge','t-','link','.bt','n-p','rim','ar','y'].join(''), ['#b','ot','tom','Butt','on'].join(''), ['#top','Butt','on'].join(''),
+                'a.btn.btn-primary.btn-lg', ['#b','tn-','mai','n'].join(''), ['.bt','n-','mai','n'].join(''),
                 'a.btn:not(.disabled)', 'button.btn:not([disabled])',
                 '[id*="go-link"]', '[id*="getlink"]',
                 '[class*="get-link"]', '[class*="btn-get"]',
                 '[class*="proceed"]', '[id*="proceed"]',
                 '[class*="continue"]', 'a[href][class*="btn"]',
             ],
-            bottomBtn: ['#b','ott','omBu','tto','n'].join(''),
-            bottomTxt: [['ge','t l','ink'].join(''),'continue',['cli','ck',' to ','co','nt','inu','e'].join(''),'next','visit','proceed'],
+            bottomBtn: ['#bo','tto','mB','utt','on'].join(''),
+            bottomTxt: [['get ','lin','k'].join(''),'continue',['clic','k to',' c','on','tinu','e'].join(''),'next','visit','proceed'],
             _pi: true, _pj: false,
         },
         {
-            id: 'mega4upload', hosts: [['me','ga','4u','ploa','d.ne','t'].join('')],
+            id: 'mega4upload', hosts: [['me','ga4u','pl','oad','.n','et'].join('')],
             selectors: [
-                'input[name="mega_free"]', ['#dow','nl','oadb','tn'].join(''),
+                'input[name="mega_free"]', ['#dow','nloa','dbtn'].join(''),
                 'button.downloadbtn', 'button#downloadbtn',
             ],
             _pi: true, _pj: true,
             countdownSelector: '#countdown .seconds, #countdown span, span.seconds',
         },
         {
-            id: 'uploady', hosts: [['up','load','y.','io'].join('')],
-            selectors: ['#free_dwn:not([disabled])', ['#f','ree_','dw','n'].join('')],
+            id: 'uploady', hosts: [['upl','oady','.io'].join('')],
+            selectors: ['#free_dwn:not([disabled])', ['#f','re','e_dw','n'].join('')],
             _pi: true, _pj: false,
-            countdownSelector: ['#fre','e-ti','mer'].join(''),
+            countdownSelector: ['#fre','e-ti','me','r'].join(''),
         },
         {
-            id: 'upfilesgo', hosts: [['upfi','le','sgo.','com'].join(''),['upfi','les.','co','m'].join(''),['up','file','s.','ap','p'].join('')],
+            id: 'upfilesgo', hosts: [['upfi','le','sgo.','com'].join(''),['upfi','les','.c','om'].join(''),['upfi','les','.app'].join('')],
             selectors: [
-                ['#li','nk-','bu','tton','-f','ree'].join(''), 'button#link-button-free',
+                ['#li','nk-b','utt','on-f','ree'].join(''), 'button#link-button-free',
                 'button.vhit:not([disabled])',
                 'button.btn-primary:not([disabled])',
                 'button[type="submit"]:not([disabled])',
             ],
-            forceSelectors: [['#lin','k-','bu','tton','-fr','ee'].join(''), [98,117,116,116,111,110,46,118,104,105,116].map(function(_c){return String.fromCharCode(_c)}).join('')],
+            forceSelectors: [['#li','nk','-but','ton-','free'].join(''), [98,117,116,116,111,110,46,118,104,105,116].map(function(_c){return String.fromCharCode(_c)}).join('')],
             _pi: true, _pj: true,
         },
         {
-            id: 'modsfire', hosts: [['mo','dsf','ire.','co','m'].join('')],
+            id: 'modsfire', hosts: [['mods','fi','re.','com'].join('')],
             selectors: [
                 'a.download-button[href^="/d/"]',
                 'a.download-button[href^="/download/"]',
@@ -3551,9 +4084,9 @@ function redirectWithMessage(url) {
             _pi: true, _pj: true,
         },
         {
-            id: 'dailyuploads', hosts: [['dail','yu','ploa','ds.n','et'].join('')],
+            id: 'dailyuploads', hosts: [['da','il','yup','lo','ads','.net'].join('')],
             selectors: [
-                ['#dow','nloa','dbt','n'].join(''), ['.d','own','lo','adb','tn'].join(''), 'button.downloadbtn',
+                ['#do','wnl','oadb','tn'].join(''), ['.dow','nlo','ad','btn'].join(''), 'button.downloadbtn',
                 'button[type="submit"]:not([disabled])',
             ],
             _pi: true, _pj: true,
@@ -3561,19 +4094,19 @@ function redirectWithMessage(url) {
         },
         {
             id: 'jioupload',
-            hosts: ['jioupload.link',['jiou','ploa','d.co','m'].join(''),'jioupload.icu','totoly.monster'],
+            hosts: ['jioupload.link',['ji','oupl','oad','.com'].join(''),'jioupload.icu','totoly.monster'],
             selectors: [
                 'button.btn-secondary.btn-md', 'button.btn.btn-secondary',
-                ['#con','tinu','eBt','n'].join(''),
+                ['#co','nti','nu','eBtn'].join(''),
                 'a.btn.btn-secondary[href*="/file/"]',
                 'button[type="submit"]:not([disabled])',
                 'a.btn:not(.disabled)',
             ],
             _pi: true, _pj: true,
-            mathCaptchaEl: ['#c','ha','lle','ng','e'].join(''), mathCaptchaInput: ['#c','ap','tch','a'].join(''),
+            mathCaptchaEl: ['#ch','alle','nge'].join(''), mathCaptchaInput: ['#c','aptc','ha'].join(''),
         },
         {
-            id: 'cloudfam', hosts: [['cl','oud','fa','m.i','o'].join(''),'get.cloudfam.io'],
+            id: 'cloudfam', hosts: [['cl','oudf','am.','io'].join(''),'get.cloudfam.io'],
             selectors: [
                 'a[href*="redirection0.php"]:not(.disabled)',
                 'a[href*="redirection"]:not(.disabled)',
@@ -3587,9 +4120,9 @@ function redirectWithMessage(url) {
             _pi: true, _pj: true,
         },
         {
-            id: 'frdl', hosts: [['frd','l.io'].join(''),'freedl.ink','fredl.ru','frdl.is'],
+            id: 'frdl', hosts: [['frdl','.io'].join(''),'freedl.ink','fredl.ru','frdl.is'],
             selectors: [
-                ['#d','ow','nlo','ad','btn','fr','ee'].join(''), 'button.downloadbtnfree',
+                ['#do','wn','loa','db','tnfr','ee'].join(''), 'button.downloadbtnfree',
                 'a.btn-primary.btn-block.mb-4[href]:not([href=""])',
                 'a.btn-primary.btn-block',
                 'button#downloadbtnfree:not([disabled])',
@@ -3605,10 +4138,10 @@ function redirectWithMessage(url) {
             ],
         },
         {
-            id: 'rapidgator', hosts: [['rapi','dga','tor','.net'].join('')],
+            id: 'rapidgator', hosts: [['rapi','dg','at','or.','net'].join('')],
             selectors: [
-                ['.bt','n-','fre','e.a','ct-l','ink.','link'].join(''), 'a.btn-free.act-link', 'a.act-link.link',
-                ['#dow','nl','oa','d-b','tn'].join(''), 'a.btn-download',
+                ['.bt','n-fr','ee','.ac','t-l','ink','.l','ink'].join(''), 'a.btn-free.act-link', 'a.act-link.link',
+                ['#d','ownl','oad-','bt','n'].join(''), 'a.btn-download',
                 'a[href*="/download/"]:not(.disabled)', 'a.btn:not(.disabled)',
             ],
             _pi: true, _pj: true,
@@ -3636,17 +4169,17 @@ function redirectWithMessage(url) {
     var _siteEarlyInit = function() {
         if (!_p7) return;
 
-        if (_p8.indexOf(['upl','oa','dy.i','o'].join('')) !== -1) {
+        if (_p8.indexOf(['up','load','y.i','o'].join('')) !== -1) {
             var _doUploady = function() {
                 try {
                     if (typeof _pb.es === 'function') {
                         _pb.es();
                     } else {
-                        var b = document.querySelector(['#fr','ee_','dw','n'].join(''));
+                        var b = document.querySelector(['#fre','e_dw','n'].join(''));
                         if (b) b.click();
                     }
                 } catch(_e) {
-                    var b2 = document.querySelector(['#fr','ee','_dwn'].join(''));
+                    var b2 = document.querySelector(['#f','ree','_dw','n'].join(''));
                     if (b2) b2.click();
                 }
                 setTimeout(function() {
@@ -3669,7 +4202,7 @@ function redirectWithMessage(url) {
             return;
         }
 
-        if (_p8.indexOf(['mod','sf','ire','.com'].join('')) !== -1) {
+        if (_p8.indexOf(['mods','fire','.c','om'].join('')) !== -1) {
             var btn = document.querySelector('a.download-button[href]');
             if (btn && btn.href && btn.href !== '#' && btn.href.indexOf('javascript') === -1) {
                 _earlyHref = btn.href;
@@ -3677,7 +4210,7 @@ function redirectWithMessage(url) {
             return;
         }
 
-        if (_p8.indexOf(['clo','udf','am','.io'].join('')) !== -1) {
+        if (_p8.indexOf(['cl','oud','fam','.io'].join('')) !== -1) {
             var _pollCF = setInterval(function() {
 
                 document.querySelectorAll('div,section,aside,dialog').forEach(function(el) {
@@ -3692,7 +4225,7 @@ function redirectWithMessage(url) {
 
                 var freeOpt = Array.from(document.querySelectorAll('button, a')).find(function(b) {
                     var txt = (b.textContent || '').trim().toLowerCase();
-                    return txt.indexOf(['free',' do','wnl','oa','d'].join('')) !== -1 || txt.indexOf('agree to download') !== -1;
+                    return txt.indexOf(['fre','e ','dow','nloa','d'].join('')) !== -1 || txt.indexOf('agree to download') !== -1;
                 });
                 if (freeOpt && freeOpt.offsetParent !== null) {
                     try { freeOpt.click(); } catch(_e) {}
@@ -3717,12 +4250,12 @@ function redirectWithMessage(url) {
             return;
         }
 
-        if (_p8.indexOf(['vpli','nk.i','n'].join('')) !== -1 || _p8.indexOf(['tech','mi','nt','.in'].join('')) !== -1) {
+        if (_p8.indexOf(['vpli','nk.i','n'].join('')) !== -1 || _p8.indexOf(['te','chm','int','.in'].join('')) !== -1) {
             var _pollVP = setInterval(function() {
 
-                if (_p8.indexOf(['tec','hmin','t.in'].join('')) !== -1) {
-                    var btn = document.querySelector(['#b','tn-m','ain'].join('')) ||
-                              document.querySelector(['#g','ot','oli','nk'].join('')) ||
+                if (_p8.indexOf(['tec','hmin','t.','in'].join('')) !== -1) {
+                    var btn = document.querySelector(['#btn','-mai','n'].join('')) ||
+                              document.querySelector(['#g','oto','lin','k'].join('')) ||
                               document.querySelector([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join('')) ||
                               document.querySelector('button.btn-primary');
                     if (btn && btn.offsetParent !== null) {
@@ -3740,7 +4273,7 @@ function redirectWithMessage(url) {
 
                 var vplink = document.querySelector('a.get-link:not(.disabled)') ||
                              document.querySelector([97,46,103,101,116,45,108,105,110,107].map(function(_c){return String.fromCharCode(_c)}).join('')) ||
-                             document.querySelector(['#b','tn-m','ain'].join(''));
+                             document.querySelector(['#bt','n-','ma','in'].join(''));
                 if (vplink && vplink.offsetParent !== null) {
                     clearInterval(_pollVP);
                     if (vplink.href && vplink.href.indexOf('javascript') === -1) _p17(vplink.href);
@@ -3751,7 +4284,7 @@ function redirectWithMessage(url) {
             return;
         }
 
-        if (_p8.indexOf('tpi.li') !== -1 || _p8.indexOf(['srn','ky.c','om'].join('')) !== -1 || _p8.indexOf('oii.la') !== -1) {
+        if (_p8.indexOf('tpi.li') !== -1 || _p8.indexOf(['srn','ky','.com'].join('')) !== -1 || _p8.indexOf('oii.la') !== -1) {
             var _pollTpi = setInterval(function() {
 
                 var m = document.documentElement.innerHTML.match(/aHR0c[a-zA-Z0-9+/=]+(?<!=)/);
@@ -3766,7 +4299,7 @@ function redirectWithMessage(url) {
                     } catch(_e) {}
                 }
                 var c = document.querySelector([105,110,112,117,116,91,110,97,109,101,61,34,99,102,45,116,117,114,110,115,116,105,108,101,45,114,101,115,112,111,110,115,101,34,93].map(function(_c){return String.fromCharCode(_c)}).join(''));
-                var b = document.querySelector(['#co','ntin','ue'].join('')) || document.querySelector([98,117,116,116,111,110,91,116,121,112,101,61,34,115,117,98,109,105,116,34,93].map(function(_c){return String.fromCharCode(_c)}).join('')) || document.querySelector([97,46,98,116,110,45,112,114,105,109,97,114,121].map(function(_c){return String.fromCharCode(_c)}).join(''));
+                var b = document.querySelector(['#c','on','tinu','e'].join('')) || document.querySelector([98,117,116,116,111,110,91,116,121,112,101,61,34,115,117,98,109,105,116,34,93].map(function(_c){return String.fromCharCode(_c)}).join('')) || document.querySelector([97,46,98,116,110,45,112,114,105,109,97,114,121].map(function(_c){return String.fromCharCode(_c)}).join(''));
                 if (c && c.value && b && b.offsetParent !== null) {
                     clearInterval(_pollTpi);
                     b.click();
@@ -3785,7 +4318,6 @@ function redirectWithMessage(url) {
             } catch(_e) {}
             var _jumpPsa = function() {
                 var form = document.forms && (document.forms.redirect || document.forms[0]);
-try{void(window.location&&window.location.protocol);}catch(_x){}
                 if (form && (form.action || form.querySelector('input'))) {
                     try { form.submit(); return true; } catch(_e) {}
                 }
@@ -3801,9 +4333,9 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
             return;
         }
 
-        if (_p8.indexOf(['fr','dl','.io'].join('')) !== -1 || _p8.indexOf('freedl.ink') !== -1 ||
+        if (_p8.indexOf(['frd','l.io'].join('')) !== -1 || _p8.indexOf('freedl.ink') !== -1 ||
             _p8.indexOf('fredl.ru') !== -1 || _p8.indexOf('frdl.is')    !== -1) {
-            var step1 = document.querySelector(['#do','wnl','oa','db','tn','free'].join(''));
+            var step1 = document.querySelector(['#do','wn','loa','db','tnfr','ee'].join(''));
             if (step1) {
                 step1.click();
                 setTimeout(function() {
@@ -3815,8 +4347,8 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
             return;
         }
 
-        if (_p8.indexOf(['jiou','pl','oa','d.c','om'].join('')) !== -1) {
-            var ch = document.querySelector(['#ch','all','enge'].join(''));
+        if (_p8.indexOf(['jio','uplo','ad.c','om'].join('')) !== -1) {
+            var ch = document.querySelector(['#ch','al','len','ge'].join(''));
             if (ch) {
                 var parts = (ch.textContent || '').replace(/[=?]/g,'')
                     .replace(/solve[\s]*:/i,'').trim().split(/[ ]+/);
@@ -3825,7 +4357,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
                     var ans = op==='+' ? a+b : op==='-' ? a-b :
                               (op==='*'||op==='×') ? a*b : null;
                     if (ans !== null) {
-                        var inp = document.querySelector(['#cap','tcha'].join(''));
+                        var inp = document.querySelector(['#c','apt','cha'].join(''));
                         if (inp) {
                             inp.value = String(ans);
                             inp.dispatchEvent(new Event('input',{bubbles:true}));
@@ -3912,7 +4444,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
                     if (n.nodeType !== 1) continue;
                     if (_p1.isReady(n)) {
                         var t = (n.innerText || '').toLowerCase();
-                        var words = [['get ','lin','k'].join(''),'continue','proceed','download','get'];
+                        var words = [['get ','li','nk'].join(''),'continue','proceed','download','get'];
                         if (words.some(function(w){return t.indexOf(w)!==-1;})) {
                             _p17(n); return;
                         }
@@ -3948,7 +4480,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
             if (_p7 && _p7.cooldownPatterns && document.body) {
                 var body = document.body.innerText || '';
                 if (_p7.cooldownPatterns.some(function(p){return p.test(body);})) {
-                    _p19('⏳ Server cooldown — wait and retry', ['#f','f980','0'].join(''));
+                    _p19('⏳ Server cooldown — wait and retry', ['#ff','980','0'].join(''));
                     setTimeout(function(){_p1a.style.opacity='0';}, 10000);
                     if (_p1c) _p1c.disconnect();
                     clearInterval(_p1d);
@@ -3980,7 +4512,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
 
             var maxWait = (_p7 && (_p7._pi || _p7._pj)) ? 120000 : 60000;
             if (_p1e >= maxWait) {
-                _p19('❌ Timed out', ['#f4','43','36'].join(''));
+                _p19('❌ Timed out', ['#f44','33','6'].join(''));
                 setTimeout(function(){_p1a.style.opacity='0';}, 7000);
                 if (_p1c) _p1c.disconnect();
                 clearInterval(_p1d);
@@ -4058,7 +4590,7 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
 
     if (/^https:\/\/paster\.so\/\w+/.test(window.location.href)) {
 
-        const excludedDomains = ['paster.so', ['goo','gle.','co','m'].join(''), ['clo','udf','lare','in','si','ghts','.co','m'].join(''), ['wi','kipe','dia','.co','m'].join(''), 'w3.org', ['hc','apt','cha.','com'].join(''), ['gsta','tic','.c','om'].join('')];
+        const excludedDomains = ['paster.so', ['go','og','le.','com'].join(''), ['clou','dfl','ar','ein','sig','ht','s.co','m'].join(''), ['wik','iped','ia','.co','m'].join(''), 'w3.org', ['hc','ap','tcha','.co','m'].join(''), ['gs','ta','tic.','co','m'].join('')];
 
         let overlayCreated = false;
 
@@ -4114,12 +4646,13 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
                     addURLsToOverlay(extractedURLs);
                     overlayCreated = true;
                 } else {
-                    redirect(`https:
+                    redirect(`https://adbypass.org/bypass?bypass=${encodeURIComponent(window.location.href)}`);
                 }
             }
         });
     }
 })();
+var _bspT=Date.now();void(_bspT>0);
 
 (function() {
     "use strict";
@@ -4200,8 +4733,6 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
             window.wT9882 = forcedTimerInitialValue;
             setInterval(setTimer, 1000);
 
-
-
             function protectButtons() {
                 const buttons = document.querySelectorAll("button");
                 buttons.forEach((button) => protectElement(button));
@@ -4280,3 +4811,4 @@ try{void(window.location&&window.location.protocol);}catch(_x){}
       }, 10);
     }
 })();
+var _bspH=window.history&&window.history.length;void(_bspH);
