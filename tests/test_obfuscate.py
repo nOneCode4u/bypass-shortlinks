@@ -734,6 +734,41 @@ class ObfuscateTests(unittest.TestCase):
         mid = "var a = 1; <!-- console.log(x\nvar b = 2;\n"
         self.assertEqual(obfuscate.strip_logs(mid), mid)
 
+    def test_strip_logs_preserves_division_after_class_expression_call_heritage(self):
+        for body in (
+            "0; console.log(class X extends base() {} / 2); globalThis.result = 2;\n",
+            "0; console.log(class extends mixin(A, B) {} / 2); globalThis.result = 2;\n",
+            "0; console.log(class X extends mixins[0] {} / 2); globalThis.result = 2;\n",
+        ):
+            out = obfuscate.strip_logs(body)
+            self.assertNotIn("console.log", out, body)
+            self.assertIn("globalThis.result = 2;", out, body)
+            self.assertEqual(out.count("(void 0)"), 1, body)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "sample.js"
+                path.write_text(out, encoding="utf-8")
+                result = node_check(path)
+                if result is not None:
+                    self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_regex_after_class_declaration_call_heritage(self):
+        body = (
+            "class X extends base() {}\n"
+            "/console.log(1)/.test('consoleXlog1') && (globalThis.result = 2);\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+
+    def test_strip_logs_recognizes_regex_after_async_function_declaration(self):
+        for body in (
+            "async function f() {}\n"
+            "/console.log(1)/.test('consoleXlog1') && (globalThis.result = 2);\n",
+            "async function* g() {}\n"
+            "/console.log(1)/.test('consoleXlog1') && (globalThis.result = 2);\n",
+        ):
+            out = obfuscate.strip_logs(body)
+            self.assertEqual(out, body)
+
 
 if __name__ == "__main__":
     unittest.main()

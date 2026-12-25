@@ -190,6 +190,52 @@ def _regex_open_back(s, close_idx):
         k -= 1
     return -1
 
+def _class_body_is_statement(s, open_idx):
+    """True for a class declaration's body, False for a class expression.
+
+    Walks the class heading before the '{' at open_idx, skipping balanced
+    groups inside a heritage expression (`extends base()`, `extends mixin(A)`,
+    `extends mixins[0]`, `extends a.b`). Returns None when no class heading
+    with an `extends` clause ends at that brace.
+    """
+    tokens = []
+    j = _skip_ws_back(s, open_idx - 1)
+    while j >= 0 and len(tokens) < 64:
+        c = s[j]
+        if c == ')':
+            k = _matching_open_paren(s, j)
+            if k < 0:
+                return None
+            tokens.append('()')
+            j = _skip_ws_back(s, k - 1)
+            continue
+        if c == ']':
+            k = _matching_open_bracket(s, j)
+            if k < 0:
+                return None
+            tokens.append('[]')
+            j = _skip_ws_back(s, k - 1)
+            continue
+        start, word = _previous_token(s, j)
+        if not word:
+            return None
+        tokens.append(word)
+        if word[0].isalnum() or word[0] in '_$':
+            j = _skip_ws_back(s, start)
+        else:
+            j = _skip_ws_back(s, j - 1)
+    if 'extends' not in tokens:
+        return None
+    rest = tokens[tokens.index('extends') + 1:]
+    if rest and rest[0] == 'class':
+        after_class = rest[1:]
+    elif rest and (rest[0][0].isalnum() or rest[0][0] in '_$') and len(rest) > 1 and rest[1] == 'class':
+        after_class = rest[2:]
+    else:
+        return None
+    prefix = after_class[0] if after_class else ''
+    return prefix in ('', ';', '{', '}', 'export', 'default')
+
 def _matching_open_brace(s, close_idx):
     depth = 0
     j = close_idx
@@ -254,15 +300,18 @@ def _closing_brace_is_block(s, close_idx):
                 if function_word == 'function':
                     before_function_word = ''
                     if before_function >= 0:
-                        _, before_function_word = _previous_token(s, before_function)
-                    if before_function_word == 'async' and before_function >= 0:
-                        # Check what precedes async in `x = async function f() {}`.
-                        # before_function is index before 'async'; find its start.
-                        j0 = before_function
-                        while j0 >= 0 and (s[j0].isalnum() or s[j0] in '_$'):
-                            j0 -= 1
-                        _, before_function_word = _previous_token(s, j0)
+                        before_async, before_function_word = _previous_token(s, before_function)
+                        if before_function_word == 'async':
+                            # Check what precedes async in `x = async function f() {}`.
+                            _, before_function_word = _previous_token(s, before_async)
                     return before_function_word in ('', ';', '{', '}')
+        # A class heading may end in a call (`extends base()`) or an index
+        # (`extends mixins[0]`), not just a name. A class declaration ends a
+        # statement; a class expression can be followed by a division.
+        if c in ')]':
+            class_statement = _class_body_is_statement(s, open_idx)
+            if class_statement is not None:
+                return class_statement
         return True
     if c == '>':
         # An arrow function body is an expression, not a statement block.
