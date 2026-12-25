@@ -135,11 +135,17 @@ def _matching_open_bracket(s, close_idx):
     return -1
 
 def _closing_paren_is_control(s, close_idx):
-    """True when the matching '(' belongs to if/while/for/with (...)."""
+    """True when the matching '(' belongs to if/while/for/for await/with (...)."""
     open_idx = _matching_open_paren(s, close_idx)
     if open_idx < 0:
         return False
     start, word = _previous_token(s, open_idx - 1)
+    if word == 'await':
+        for_start, for_word = _previous_token(s, start)
+        if for_word != 'for':
+            return False
+        before = _skip_ws_back(s, for_start)
+        return before < 0 or s[before] != '.'
     if word not in ('if', 'while', 'for', 'with'):
         return False
     before = _skip_ws_back(s, start)
@@ -276,6 +282,89 @@ def _closing_brace_is_arrow_body(s, close_idx):
     j = _skip_ws_back(s, open_idx - 1)
     return j > 0 and s[j] == '>' and s[j - 1] == '='
 
+def _open_brace_is_block(s, open_idx):
+    """True when the '{' at open_idx starts a statement block, not an object."""
+    j = _skip_ws_back(s, open_idx - 1)
+    if j < 0:
+        return True
+    c = s[j]
+    if c in ';{})':
+        return True
+    if c == ']':
+        return _class_body_is_statement(s, open_idx) is True
+    if c == '>':
+        return j > 0 and s[j - 1] == '='
+    if c.isalnum() or c in '_$':
+        k, word = _previous_token(s, j)
+        if word in ('else', 'try', 'finally', 'do', 'static'):
+            return True
+        before_keyword, previous_word = _previous_token(s, k - 1)
+        if previous_word in ('class', 'interface', 'enum', 'namespace'):
+            _, prefix = _previous_token(s, before_keyword - 1)
+            return prefix in ('', ';', '{', '}', 'export', 'default')
+        return False
+    return False
+
+
+def _colon_starts_statement(s, colon_idx):
+    """True when ':' at colon_idx ends a case/default clause or a statement label."""
+    j = _skip_ws_back(s, colon_idx - 1)
+    if j < 0:
+        return False
+    start, word = _previous_token(s, j)
+    # Case/default clause: scan the clause head at bracket depth 0.
+    k = j
+    depth_paren = 0
+    depth_bracket = 0
+    while k >= 0:
+        c = s[k]
+        if c == ')':
+            depth_paren += 1
+        elif c == '(':
+            if depth_paren == 0:
+                break
+            depth_paren -= 1
+        elif c == ']':
+            depth_bracket += 1
+        elif c == '[':
+            if depth_bracket == 0:
+                break
+            depth_bracket -= 1
+        elif depth_paren == 0 and depth_bracket == 0:
+            if c in ';{}':
+                break
+            if c.isalnum() or c in '_$':
+                ts, tw = _previous_token(s, k)
+                if tw in ('case', 'default'):
+                    pk = _skip_ws_back(s, ts)
+                    if pk < 0:
+                        return True
+                    p = s[pk]
+                    if p in ';}:':
+                        return True
+                    if p == '{':
+                        return _open_brace_is_block(s, pk)
+                    if p == ')' and _closing_paren_is_control(s, pk):
+                        return True
+                    break
+                k = ts
+                continue
+        k -= 1
+    # Statement label at the start of a statement.
+    if word and (word[0].isalnum() or word[0] in '_$'):
+        pk = _skip_ws_back(s, start)
+        if pk < 0:
+            return True
+        c = s[pk]
+        if c in ';}':
+            return True
+        if c == ':':
+            return _colon_starts_statement(s, pk)
+        if c == '{':
+            return _open_brace_is_block(s, pk)
+    return False
+
+
 def _closing_brace_is_block(s, close_idx):
     """True when '}' at close_idx ends a statement block, not an object literal."""
     open_idx = _matching_open_brace(s, close_idx)
@@ -321,6 +410,13 @@ def _closing_brace_is_block(s, close_idx):
             if class_statement is not None:
                 return class_statement
         return True
+    if c == ']':
+        class_statement = _class_body_is_statement(s, open_idx)
+        if class_statement is not None:
+            return class_statement
+        return False
+    if c == ':':
+        return _colon_starts_statement(s, j)
     if c == '>':
         # An arrow function body is an expression, not a statement block.
         if j > 0 and s[j - 1] == '=':

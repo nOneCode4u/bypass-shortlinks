@@ -804,6 +804,49 @@ class ObfuscateTests(unittest.TestCase):
                 if result is not None:
                     self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_recognizes_for_await_braceless_loop_before_else(self):
+        self._assert_strip_logs_stays_valid(
+            "async function f(){ if(true) for await (const x of [1])\n"
+            "console.log('x'); else globalThis.result=1; } f();\n",
+            "async function f(){ if(true) for await (const x of [1])\n"
+            "(void 0); else globalThis.result=1; } f();\n",
+        )
+
+    def test_strip_logs_recognizes_regex_after_indexed_class_declaration_heritage(self):
+        body = (
+            "class X extends [Object][0] {}\n"
+            "/console.log(1)/.test('consoleXlog1') && (globalThis.result = 2);\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+        self.assertTrue(obfuscate._regex_allowed(body, body.index("/console")))
+
+    def test_strip_logs_recognizes_regex_after_case_block(self):
+        for body in (
+            "switch(1){case 1: {} /console.log(1)/.test('consoleXlog1') "
+            "&& (globalThis.result=2);}\n",
+            "label: {} /console.log(1)/.test('consoleXlog1') "
+            "&& (globalThis.result=2);\n",
+        ):
+            out = obfuscate.strip_logs(body)
+            self.assertEqual(out, body)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "sample.js"
+                path.write_text(out, encoding="utf-8")
+                result = node_check(path)
+                if result is not None:
+                    self.assertEqual(result[0], 0, result[1])
+
+    def test_closing_brace_keeps_object_property_blocks_as_expressions(self):
+        for body in (
+            "const o = {a: {}};\n",
+            "const o = {default: {}};\n",
+            "const o = cond ? a : {};\n",
+        ):
+            inner_close = body.index('}')
+            self.assertFalse(
+                obfuscate._closing_brace_is_block(body, inner_close), body)
+
     def test_strip_logs_recognizes_regex_after_class_declaration_call_heritage(self):
         body = (
             "class X extends base() {}\n"
