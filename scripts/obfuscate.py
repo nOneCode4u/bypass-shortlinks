@@ -814,7 +814,13 @@ def _function_header_kind(s, open_idx):
         # Function declaration/expression: [async] function [*] [name] (...
         name_start, name = before_op, word
         if name and name not in ('function', '*'):
-            before_name, prev = _previous_token(s, before_op)
+            if before_op >= 0 and s[before_op] == '#':
+                # Private method: [async] [*] #name(...).  Skip the complete
+                # private name before looking for an `async` or `*` modifier.
+                name_start = before_op
+                before_name, prev = _previous_token(s, before_op - 1)
+            else:
+                before_name, prev = _previous_token(s, before_op)
         else:
             before_name, prev = before_op, word
         is_async = False

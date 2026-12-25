@@ -903,6 +903,40 @@ class ObfuscateTests(unittest.TestCase):
             "globalThis.result = 1 ^\nconsole.log('x'); globalThis.done=true;\n",
             "globalThis.result = 1 ^\n(void 0); globalThis.done=true;\n",
         )
+    def test_strip_logs_recognizes_await_regex_in_private_async_method(self):
+        body = (
+            "class C{async #m(){globalThis.result=await "
+            "/console.log(1)/.test('consoleXlog1');}run(){return this.#m();}}"
+            "new C().run();\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+        self.assertEqual(obfuscate._function_header_kind(body, body.index('{', body.index(')'))), 'async')
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_yield_regex_in_private_generator_methods(self):
+        bodies = (
+            "class C{*#g(){globalThis.result=yield /console.log(1)/.test('consoleXlog1');}"
+            "run(){return this.#g().next();}}new C().run();\n",
+            "class C{async *#g(){globalThis.result=await /console.log(1)/.test('consoleXlog1');}"
+            "run(){return this.#g();}}new C().run();\n",
+        )
+        for body, kind in zip(bodies, ('generator', 'async_generator')):
+            out = obfuscate.strip_logs(body)
+            self.assertEqual(out, body)
+            self.assertEqual(obfuscate._function_header_kind(body, body.index('{', body.index(')'))), kind)
+            with tempfile.TemporaryDirectory() as tmp:
+                path = Path(tmp) / "sample.js"
+                path.write_text(out, encoding="utf-8")
+                result = node_check(path)
+                if result is not None:
+                    self.assertEqual(result[0], 0, result[1])
+
 
 if __name__ == "__main__":
     unittest.main()
