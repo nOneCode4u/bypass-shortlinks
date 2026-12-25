@@ -480,11 +480,122 @@ def _inside_for_head(s, idx):
             depth += 1
         elif c == '(':
             if depth == 0:
-                _, word = _previous_token(s, j - 1)
-                return word == 'for'
+                start, word = _previous_token(s, j - 1)
+                if word == 'await':
+                    for_start, for_word = _previous_token(s, start)
+                    if for_word == 'for':
+                        before = _skip_ws_back(s, for_start)
+                        return before < 0 or s[before] != '.'
+                    return False
+                if word != 'for':
+                    return False
+                before = _skip_ws_back(s, start)
+                return before < 0 or s[before] != '.'
             depth -= 1
         j -= 1
     return False
+
+def _enclosing_for_open(s, idx):
+    """Index of the '(' of the enclosing for/for-await head, or -1.
+
+    idx must be at the head's top level, not inside a nested ()/[]/{} group.
+    """
+    depth = 0
+    j = idx
+    while j >= 0:
+        c = s[j]
+        if c in ('"', "'"):
+            k = _skip_quoted_back(s, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '`':
+            k = s.rfind('`', 0, j)
+            if k >= 0:
+                j = k - 1
+                continue
+        if c == '/' and j > 0 and s[j - 1] == '*':
+            k = s.rfind('/*', 0, j - 1)
+            j = (k - 1) if k >= 0 else -1
+            continue
+        if c == '/' and j > 0 and s[j - 1] == '/':
+            k = max(s.rfind(ch, 0, j - 1) for ch in _LINE_TERMINATORS)
+            j = k if k >= 0 else -1
+            continue
+        if c in ')]}':
+            depth += 1
+        elif c in '([{':
+            if c == '(' and depth == 0:
+                start, word = _previous_token(s, j - 1)
+                if word == 'await':
+                    for_start, for_word = _previous_token(s, start)
+                    if for_word == 'for':
+                        before = _skip_ws_back(s, for_start)
+                        if before < 0 or s[before] != '.':
+                            return j
+                    return -1
+                if word == 'for':
+                    before = _skip_ws_back(s, start)
+                    if before < 0 or s[before] != '.':
+                        return j
+                return -1
+            if depth == 0:
+                return -1
+            depth -= 1
+        j -= 1
+    return -1
+
+def _for_header_has_semicolon(s, open_idx):
+    """True when a for(...) head contains a top-level ';' (a C-style for)."""
+    depth = 0
+    i = open_idx + 1
+    n = len(s)
+    while i < n:
+        c = s[i]
+        if c in ('"', "'"):
+            i = _skip_string(s, i, c)
+            continue
+        if c == '`':
+            i = _skip_template(s, i)
+            continue
+        if c == '/' and i + 1 < n and s[i + 1] == '/':
+            j = _line_end(s, i)
+            i = n if j == -1 else j
+            continue
+        if c == '/' and i + 1 < n and s[i + 1] == '*':
+            j = s.find('*/', i + 2)
+            i = n if j == -1 else j + 2
+            continue
+        if c in '([{':
+            depth += 1
+        elif c in ')]}':
+            if c == ')' and depth == 0:
+                return False
+            depth -= 1
+        elif c == ';' and depth == 0:
+            return True
+        i += 1
+    return False
+
+def _for_of_separator(s, of_start):
+    """True when the 'of' at of_start is the separator of a for-of head."""
+    open_idx = _enclosing_for_open(s, of_start)
+    if open_idx < 0 or _for_header_has_semicolon(s, open_idx):
+        return False
+    prev = _skip_ws_back(s, of_start - 1)
+    if prev < 0 or s[prev] == '.':
+        return False
+    if not (s[prev].isalnum() or s[prev] in '_$]}'):
+        return False
+    start, word = _previous_token(s, prev)
+    if word in ('let', 'const', 'var'):
+        return False
+    i = of_start + 2
+    while i < len(s) and (s[i] in _JS_WHITESPACE or s[i] in _LINE_TERMINATORS):
+        i += 1
+    if i < len(s) and s[i] in '=.:':
+        return False
+    return True
 
 def _skip_string(s, i, quote):
     i += 1
@@ -584,7 +695,10 @@ def _regex_allowed(s, i):
     if j < 0:
         return True
     if s[j] in '+-' and j > 0 and s[j - 1] == s[j]:
-        return False
+        # `x++ / 2` is a postfix update followed by division; `++/re/` at the
+        # start of an expression is a prefix update whose operand is a regex.
+        p = _skip_ws_back(s, j - 2)
+        return not (p >= 0 and (s[p].isalnum() or s[p] in '_$)]}"\'`'))
     if s[j] in _REGEX_PREFIX_CHARS:
         return True
     if s[j] == '.' and j >= 2 and s[j - 1] == '.' and s[j - 2] == '.':
@@ -615,12 +729,7 @@ def _regex_allowed(s, i):
         k -= 1
     word = s[k + 1:j + 1]
     if word == 'of':
-        if not _inside_for_head(s, k):
-            return False
-        p = _skip_ws_back(s, k)
-        if p >= 0 and s[p] == '.':
-            return False
-        return True
+        return _for_of_separator(s, k + 1)
     if word in _REGEX_PREFIX_WORDS:
         p = _skip_ws_back(s, k)
         if p >= 0 and s[p] == '.':
@@ -990,7 +1099,7 @@ def _needs_asi_guard(s, idx):
     """True when a replacement at idx could join the previous line's expression."""
     j = idx - 1
     saw_newline = False
-    while j >= 0 and s[j] in ' \t\v\f\r\n\u2028\u2029':
+    while j >= 0 and (s[j] in _JS_WHITESPACE or s[j] in _LINE_TERMINATORS):
         if s[j] in _LINE_TERMINATORS:
             saw_newline = True
         j -= 1
@@ -1011,7 +1120,11 @@ def _needs_asi_guard(s, idx):
             before = _skip_ws_back(s, start)
             if before < 0 or s[before] != '.':
                 return False
-    return s[j] not in ';{}([,:=?&|+-*/%<>!~'
+    if s[j] == '/':
+        # A regex literal closes an expression (needs the guard); a slash that
+        # is a division operator continues the expression (no guard).
+        return _slash_closes_regex(s, j)
+    return s[j] not in ';{}([,:=?&|+-*/%<>!~^'
 
 
 def strip_logs(body):

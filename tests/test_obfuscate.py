@@ -866,5 +866,43 @@ class ObfuscateTests(unittest.TestCase):
             self.assertEqual(out, body)
 
 
+    def test_strip_logs_reads_of_in_classic_for_as_identifier(self):
+        self._assert_strip_logs_stays_valid(
+            "0; console.log((()=>{for (let of=8, x=of /2; x>0; x--){} "
+            "return 2;})()); globalThis.result=2;\n",
+            "0; (void 0); globalThis.result=2;\n",
+        )
+
+    def test_strip_logs_allows_regex_after_prefix_update(self):
+        self._assert_strip_logs_stays_valid(
+            "0; console.log(++/[console.log(]/.lastIndex); globalThis.result=2;\n",
+            "0; (void 0); globalThis.result=2;\n",
+        )
+
+    def test_strip_logs_guards_statement_after_regex_literal_initializer(self):
+        self._assert_strip_logs_stays_valid(
+            "const r=/x/\nconsole.log('x'); globalThis.result=2;\n",
+            "const r=/x/\n;(void 0); globalThis.result=2;\n",
+        )
+
+    def test_strip_logs_recognizes_regex_after_of_in_for_await_head(self):
+        body = (
+            "async function f(){ for await (const x of /console.log(1)/"
+            ".exec('consoleXlog1')) { globalThis.result = 2; } } f();\n"
+        )
+        self._assert_strip_logs_stays_valid(body, body)
+
+    def test_strip_logs_scans_ecmascript_whitespace_before_asi_guard(self):
+        self._assert_strip_logs_stays_valid(
+            "const x=8\n\u00a0console.log('x'); globalThis.result=x;\n",
+            "const x=8\n\u00a0;(void 0); globalThis.result=x;\n",
+        )
+
+    def test_strip_logs_keeps_xor_expression_continuation_without_guard(self):
+        self._assert_strip_logs_stays_valid(
+            "globalThis.result = 1 ^\nconsole.log('x'); globalThis.done=true;\n",
+            "globalThis.result = 1 ^\n(void 0); globalThis.done=true;\n",
+        )
+
 if __name__ == "__main__":
     unittest.main()
