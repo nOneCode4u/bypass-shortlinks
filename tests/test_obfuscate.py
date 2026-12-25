@@ -937,6 +937,13 @@ class ObfuscateTests(unittest.TestCase):
                 if result is not None:
                     self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_recognizes_regex_with_semicolon_in_for_of_head(self):
+        body = (
+            "for (const x of /console.log(1);/.exec('consoleXlog1;')) "
+            "{ globalThis.result = 2; }\n"
+        )
+        self._assert_strip_logs_stays_valid(body, body)
+
 
 if __name__ == "__main__":
     unittest.main()

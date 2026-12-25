@@ -566,6 +566,9 @@ def _for_header_has_semicolon(s, open_idx):
             j = s.find('*/', i + 2)
             i = n if j == -1 else j + 2
             continue
+        if c == '/' and _regex_allowed(s, i, in_for_header=True):
+            i = _skip_regex(s, i)
+            continue
         if c in '([{':
             depth += 1
         elif c in ')]}':
@@ -690,7 +693,7 @@ def _slash_closes_regex(s, j):
     return False
 
 
-def _regex_allowed(s, i):
+def _regex_allowed(s, i, in_for_header=False):
     j = _skip_ws_back(s, i - 1)
     if j < 0:
         return True
@@ -729,6 +732,8 @@ def _regex_allowed(s, i):
         k -= 1
     word = s[k + 1:j + 1]
     if word == 'of':
+        if in_for_header:
+            return True
         return _for_of_separator(s, k + 1)
     if word in _REGEX_PREFIX_WORDS:
         p = _skip_ws_back(s, k)
