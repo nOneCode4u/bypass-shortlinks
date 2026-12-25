@@ -717,6 +717,40 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def _assert_strip_logs_stays_valid(self, body, expected):
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, expected)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_class_header_scan_stops_at_earlier_statement(self):
+        body = (
+            "const C = class extends Object {}; if (true) {} "
+            "/console.log(1)/.test('consoleXlog1') && (globalThis.result = 2);\n"
+        )
+        self._assert_strip_logs_stays_valid(body, body)
+
+    def test_strip_logs_enclosing_function_scan_skips_regex_literals(self):
+        body = (
+            "async function f(){const r=/=>/; globalThis.result="
+            "await /console.log(1)/.test('consoleXlog1');} f();\n"
+        )
+        self._assert_strip_logs_stays_valid(body, body)
+
+    def test_strip_logs_does_not_split_keyword_operand_across_lines(self):
+        self._assert_strip_logs_stays_valid(
+            "globalThis.result = typeof\nconsole.log('x'); globalThis.done = true;\n",
+            "globalThis.result = typeof\n(void 0); globalThis.done = true;\n",
+        )
+        self._assert_strip_logs_stays_valid(
+            "async function f(){ return await\nconsole.log('x'); } f();\n",
+            "async function f(){ return await\n(void 0); } f();\n",
+        )
+
     def test_strip_logs_keeps_member_console_call_with_whitespace(self):
         body = "globalThis . console.log('x'); globalThis.result=2;\n"
         out = obfuscate.strip_logs(body)

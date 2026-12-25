@@ -220,10 +220,18 @@ def _class_body_is_statement(s, open_idx):
         if not word:
             return None
         tokens.append(word)
+        if word in (';', '{', '}'):
+            # A completed statement or block ends the heading: never reuse an
+            # `extends` clause that belongs to an earlier statement.
+            break
         if word[0].isalnum() or word[0] in '_$':
             j = _skip_ws_back(s, start)
         else:
             j = _skip_ws_back(s, j - 1)
+        if len(tokens) > 1 and tokens[-2] == 'class':
+            # One token before `class` decides declaration vs expression.
+            tokens.append(_previous_token(s, j)[1] if j >= 0 else '')
+            break
     if 'extends' not in tokens:
         return None
     rest = tokens[tokens.index('extends') + 1:]
@@ -734,6 +742,11 @@ def _enclosing_function_kind(s, idx):
             if k >= 0:
                 j = k - 1
                 continue
+        if c == '/':
+            k = _regex_open_back(s, j)
+            if k >= 0:
+                j = k - 1
+                continue
         if c == '>':
             if j > 0 and s[j - 1] == '=':
                 if skip_arrow_header:
@@ -871,6 +884,11 @@ def _match_paren(s, open_idx):
     return n
 
 
+_OPERAND_KEYWORDS = frozenset((
+    'typeof', 'void', 'delete', 'new', 'in', 'instanceof', 'of', 'await', 'yield', 'case', 'else', 'do',
+))
+
+
 def _needs_asi_guard(s, idx):
     """True when a replacement at idx could join the previous line's expression."""
     j = idx - 1
@@ -888,6 +906,10 @@ def _needs_asi_guard(s, idx):
         # expression (object/class/function initializer or arrow body) needs
         # the guard so the next line cannot be called as one.
         return not _closing_brace_is_block(s, j)
+    if s[j].isalnum() or s[j] in '_$':
+        # A keyword that takes an operand continues onto the next line.
+        if _previous_token(s, j)[1] in _OPERAND_KEYWORDS:
+            return False
     return s[j] not in ';{}([,:=?&|+-*/%<>!~'
 
 
