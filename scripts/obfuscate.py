@@ -142,7 +142,7 @@ def _closing_paren_is_control(s, close_idx):
     start, word = _previous_token(s, open_idx - 1)
     if word not in ('if', 'while', 'for', 'with'):
         return False
-    before = _skip_ws_back(s, start - 1)
+    before = _skip_ws_back(s, start)
     return before < 0 or s[before] != '.'
 
 def _skip_ws_back(s, j):
@@ -183,7 +183,9 @@ def _regex_open_back(s, close_idx):
                 backslashes += 1
                 m -= 1
             is_comment = k + 1 < len(s) and s[k + 1] in '/*'
-            if backslashes % 2 == 0 and not is_comment and _regex_allowed(s, k):
+            if (backslashes % 2 == 0 and not is_comment
+                    and _regex_allowed(s, k)
+                    and _skip_regex(s, k) == close_idx + 1):
                 return k
         k -= 1
     return -1
@@ -513,7 +515,22 @@ def _function_header_kind(s, open_idx):
             return None
         before_op, word = _previous_token(s, op - 1)
         if word in ('if', 'while', 'for', 'with', 'switch', 'catch'):
-            return None
+            # A keyword may also be a method name, e.g. `async if() {}` or
+            # `*while() {}`. Only a bare keyword is a control header.
+            _, modifier = _previous_token(s, before_op)
+            if modifier not in ('async', '*', 'static', 'get', 'set'):
+                return None
+        # Quoted method name: [async] [*] 'name'(...)
+        if word in ("'", '"'):
+            open_quote = _skip_quoted_back(s, before_op)
+            if open_quote >= 0:
+                prev_start, prev_word = _previous_token(s, open_quote - 1)
+                if prev_word == '*':
+                    _, prev2 = _previous_token(s, prev_start - 1)
+                    return 'async_generator' if prev2 == 'async' else 'generator'
+                if prev_word == 'async':
+                    return 'async'
+                return 'sync'
         # Computed method name: [async] [*] [expr](...)
         if word == ']':
             open_bracket = _matching_open_bracket(s, before_op)
@@ -595,6 +612,19 @@ def _concise_arrow_body_reaches(s, eq_idx, idx):
                 while k < idx and (s[k] in _JS_WHITESPACE or s[k] in _LINE_TERMINATORS):
                     k += 1
                 if k < idx:
+                    # A line break only inserts a semicolon when the next token
+                    # cannot continue this expression (e.g. `&&`, `+`, `(`).
+                    if s[k] in '.([`+-*/%&|^<>=?:':
+                        i += 1
+                        continue
+                    if s.startswith('in', k) and (
+                            k + 2 >= len(s) or not (s[k + 2].isalnum() or s[k + 2] in '_$')):
+                        i += 1
+                        continue
+                    if s.startswith('instanceof', k) and (
+                            k + 10 >= len(s) or not (s[k + 10].isalnum() or s[k + 10] in '_$')):
+                        i += 1
+                        continue
                     return False
             i += 1
             continue

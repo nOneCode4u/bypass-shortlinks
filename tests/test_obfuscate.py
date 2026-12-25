@@ -635,6 +635,61 @@ class ObfuscateTests(unittest.TestCase):
             if result is not None:
                 self.assertEqual(result[0], 0, result[1])
 
+    def test_strip_logs_preserves_division_after_keyword_named_member_call(self):
+        body = (
+            "const o={if(){return 8;}}; console.log(o.if()/2); "
+            "globalThis.result=2;\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertIn("globalThis.result=2;", out)
+        self.assertEqual(out.count("(void 0)"), 1)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_recognizes_regex_after_block_containing_division(self):
+        body = (
+            "const r=/a/; if(true){1/2;} "
+            "/console.log(1)/.test('consoleXlog1') && "
+            "(globalThis.result=2);\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertIn("/console.log(1)/", out)
+        self.assertNotIn("(void 0)", out)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.js"
+            path.write_text(out, encoding="utf-8")
+            result = node_check(path)
+            if result is not None:
+                self.assertEqual(result[0], 0, result[1])
+
+    def test_strip_logs_keeps_concise_arrow_context_across_continued_expression(self):
+        body = (
+            "const f = async () => true\n"
+            "&& await /console.log(1)/.test('consoleXlog1');\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+
+    def test_strip_logs_recognizes_await_regex_in_keyword_named_async_method(self):
+        body = (
+            "const o = {async if(){globalThis.result = "
+            "await /console.log(1)/.test('consoleXlog1');}}; o.if();\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+
+    def test_strip_logs_recognizes_await_regex_in_quoted_async_method(self):
+        body = (
+            "const o = {async 'm'(){globalThis.result = "
+            "await /console.log(1)/.test('consoleXlog1');}}; o.m();\n"
+        )
+        out = obfuscate.strip_logs(body)
+        self.assertEqual(out, body)
+
     def test_strip_logs_skips_html_open_comment_lines(self):
         body = "<!-- console.log(\nglobalThis.result = 2;\n"
         self.assertEqual(obfuscate.strip_logs(body), body)
