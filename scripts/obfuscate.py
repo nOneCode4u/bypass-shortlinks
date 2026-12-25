@@ -21,7 +21,7 @@ site owners from grepping for their own selector names, IDs, class names,
 or hostnames to find and patch bypass logic.
 """
 
-import sys, re, random, hashlib
+import functools, sys, re, random, hashlib
 from pathlib import Path
 
 if hasattr(sys.stdout, 'reconfigure'):
@@ -726,6 +726,7 @@ def _concise_arrow_body_reaches(s, eq_idx, idx):
     return True
 
 
+@functools.lru_cache(maxsize=8192)
 def _enclosing_function_kind(s, idx):
     """Nearest enclosing function kind at idx, or None at top level."""
     j = idx - 1
@@ -885,7 +886,7 @@ def _match_paren(s, open_idx):
 
 
 _OPERAND_KEYWORDS = frozenset((
-    'typeof', 'void', 'delete', 'new', 'in', 'instanceof', 'of', 'await', 'yield', 'case', 'else', 'do',
+    'typeof', 'void', 'delete', 'new', 'in', 'instanceof', 'await', 'yield', 'case', 'else', 'do',
 ))
 
 
@@ -908,8 +909,12 @@ def _needs_asi_guard(s, idx):
         return not _closing_brace_is_block(s, j)
     if s[j].isalnum() or s[j] in '_$':
         # A keyword that takes an operand continues onto the next line.
-        if _previous_token(s, j)[1] in _OPERAND_KEYWORDS:
-            return False
+        start, word = _previous_token(s, j)
+        if word in _OPERAND_KEYWORDS:
+            # `obj.new` or `obj.delete` is a property name, not an operator.
+            before = _skip_ws_back(s, start)
+            if before < 0 or s[before] != '.':
+                return False
     return s[j] not in ';{}([,:=?&|+-*/%<>!~'
 
 

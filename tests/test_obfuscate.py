@@ -751,6 +751,25 @@ class ObfuscateTests(unittest.TestCase):
             "async function f(){ return await\n(void 0); } f();\n",
         )
 
+    def test_strip_logs_guards_identifier_named_like_an_operand_keyword(self):
+        self._assert_strip_logs_stays_valid(
+            "const of=8; const x=of\nconsole.log('x'); globalThis.result=x;\n",
+            "const of=8; const x=of\n;(void 0); globalThis.result=x;\n",
+        )
+        self._assert_strip_logs_stays_valid(
+            "const o={new:3}; const y=o.new\nconsole.log('x'); globalThis.result=y;\n",
+            "const o={new:3}; const y=o.new\n;(void 0); globalThis.result=y;\n",
+        )
+
+    def test_strip_logs_repeated_await_regex_operands_stay_fast(self):
+        import time
+        body = "async function f(){" + "await /x/;" * 24 + "} f();\n"
+        start = time.monotonic()
+        out = obfuscate.strip_logs(body)
+        obfuscate.strip_comments(body)
+        self.assertEqual(out, body)
+        self.assertLess(time.monotonic() - start, 3.0)
+
     def test_strip_logs_keeps_member_console_call_with_whitespace(self):
         body = "globalThis . console.log('x'); globalThis.result=2;\n"
         out = obfuscate.strip_logs(body)
