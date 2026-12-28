@@ -1,8 +1,8 @@
-Daily reference check — 2026-12-27 14:07 UTC
+Daily reference check — 2026-12-28 17:25 UTC
 ============================================================
 
   ★ CHANGED: gorhill/uBlock: first check → release 1.78.2 (2026-12-23)
-  ★ CHANGED: Turtlecute33/toolz: first check → commit a07a5e53 (2026-12-10)
+  ★ CHANGED: Turtlecute33/toolz: first check → commit 5080431c (2026-12-27)
   ★ CHANGED: bogachenkove/fuckfuckadblock: first check → commit c7ca38e9 (2025-03-16)
   ★ CHANGED: reek/anti-adblock-killer: first check → commit a87431fb (2016-11-21)
   ★ CHANGED: SilverTke/go-away-fuckadblock: first check → commit 5e0a5351 (2026-03-11)
@@ -48,12 +48,12 @@ Daily reference check — 2026-12-27 14:07 UTC
   ★ CHANGED: greasyfork #431691 — Bypass All Shortlinks: first check → v96.8 (updated 2026-07-07)
   ✗ greasyfork #442019 — UploadHEaven: could not check
   ★ CHANGED: greasyfork #522735 — Bypass FREEdlink countdown: first check → v1.4.3 (updated 2025-09-03)
-  ★ CHANGED: nOneCode4u/apk-distributor: first check → commit 9a46cd09 (2026-12-27)
+  ✗ nOneCode4u/apk-distributor: could not check
   ★ CHANGED: rushiranpise/userscripts: first check → commit d93475de (2026-12-27)
   ★ CHANGED: rushiranpise/dl-site-scrubber: first check → commit 2991600e (2022-06-05)
-  ★ CHANGED: DandelionSprout/adfilt: first check → commit a4d1869b (2026-12-25)
+  ★ CHANGED: DandelionSprout/adfilt: first check → commit 8f732806 (2026-12-27)
   ★ CHANGED: everywall/ladder: first check → commit d8f8ce46 (2026-10-13)
-  ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.1.9 (sha e6319748)
+  ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.2.0 (sha 82c0aa12)
 
 ============================================================
-Total: 51 changed, 2 unchanged.
+Total: 50 changed, 3 unchanged.
