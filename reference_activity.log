@@ -1,4 +1,4 @@
-Daily reference check — 2026-12-31 14:59 UTC
+Daily reference check — 2027-01-01 15:29 UTC
 ============================================================
 
   ★ CHANGED: gorhill/uBlock: first check → release 1.78.2 (2026-12-23)
@@ -40,7 +40,7 @@ Daily reference check — 2026-12-31 14:59 UTC
   ★ CHANGED: solvercaptcha/solvecaptcha-php: first check → commit 0c0df881 (2026-03-05)
   ★ CHANGED: solvercaptcha/solvecaptcha-python: first check → commit 1cce37a6 (2025-09-23)
   ★ CHANGED: solvercaptcha/solvecaptcha-ruby: first check → commit b66d1b35 (2025-09-23)
-  ★ CHANGED: adsbypasser/adsbypasser: first check → commit a2bb43b3 (2026-12-31)
+  ★ CHANGED: adsbypasser/adsbypasser: first check → commit 36547d5c (2027-01-01)
   ★ CHANGED: amitsingh-007/bypass-links: first check → commit 13448b27 (2026-12-30)
   ★ CHANGED: bypass-vip/userscript: first check → commit 10a60f43 (2026-09-11)
   ✗ gongchandang49/bypass-all-shortlinks-debloated (PRIMARY): could not check
@@ -51,7 +51,7 @@ Daily reference check — 2026-12-31 14:59 UTC
   ✗ nOneCode4u/apk-distributor: could not check
   ★ CHANGED: rushiranpise/userscripts: first check → commit d93475de (2026-12-27)
   ★ CHANGED: rushiranpise/dl-site-scrubber: first check → commit 2991600e (2022-06-05)
-  ★ CHANGED: DandelionSprout/adfilt: first check → commit 2298dfe8 (2026-12-30)
+  ★ CHANGED: DandelionSprout/adfilt: first check → commit 63a03bd5 (2026-12-31)
   ★ CHANGED: everywall/ladder: first check → commit d8f8ce46 (2026-10-13)
   ★ CHANGED: magnolia1234/bypass-paywalls-clean-filters: first check → v4.5.2.3 (sha 0ec94010)
 
